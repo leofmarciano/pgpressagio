@@ -1,0 +1,25 @@
+[package]
+name = "pressagio-bench"
+description = "Open-loop load generator with an online per-key version checker for stale and future reads."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tokio.workspace = true
+tokio-postgres.workspace = true
+hdrhistogram = "7.5"
+redis = { version = "0.32", default-features = false, features = ["tokio-comp", "aio"] }
+serde_json.workspace = true
+pressagio-core = { workspace = true, features = ["os-clock"] }
+async-channel = "2"
+postgres-types = "0.2"
+pressagio-proto.workspace = true
+pressagio-pgwire.workspace = true
+bytes.workspace = true
+pressagio-shm.workspace = true
+rustix = { workspace = true, features = ["process"] }
+
+[lints]
+workspace = true
