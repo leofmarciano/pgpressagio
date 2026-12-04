@@ -1,0 +1,24 @@
+[package]
+name = "pressagio-cli"
+description = "The `pressagio` command: `advise` recommends, per table, whether to track it and in which lead class; `announcers` changes the lane membership of a quorum of announcers."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "pressagio"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace = true
+tokio-postgres.workspace = true
+pg_query.workspace = true
+pressagio-core = { workspace = true, features = ["os-clock"] }
+bytes.workspace = true
+pressagio-gate.workspace = true
+pressagio-proto.workspace = true
+pressagio-proxy.workspace = true
+
+[lints]
+workspace = true

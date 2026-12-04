@@ -1560,6 +1560,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "pressagio-cli"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "pg_query",
+ "pressagio-core",
+ "pressagio-gate",
+ "pressagio-proto",
+ "pressagio-proxy",
+ "tokio",
+ "tokio-postgres",
+]
+
+[[package]]
 name = "pressagio-core"
 version = "0.1.0"
 dependencies = [
