@@ -54,6 +54,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "bytes"
+version = "1.12.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+
+[[package]]
 name = "cast"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -392,6 +398,14 @@ dependencies = [
  "loom",
  "rustix",
  "sha2",
+]
+
+[[package]]
+name = "pressagio-pgwire"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "criterion",
 ]
 
 [[package]]

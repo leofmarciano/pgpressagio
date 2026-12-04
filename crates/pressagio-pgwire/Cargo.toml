@@ -1,0 +1,20 @@
+[package]
+name = "pressagio-pgwire"
+description = "PostgreSQL wire protocol 3.0/3.2 framing: tag + length, body passed through; decodes only the messages the proxies act on."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+bytes.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "pgwire"
+harness = false
+
+[lints]
+workspace = true
