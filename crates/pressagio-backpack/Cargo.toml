@@ -1,0 +1,24 @@
+[package]
+name = "pressagio-backpack"
+description = "Sealed, size-bounded cache-entry backpacks carried by HTTP clients between Pressagio Edges"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+getrandom = "0.3"
+zeroize = "1"
+zstd = "0.13"
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "backpack"
+harness = false
+
+[lints]
+workspace = true
