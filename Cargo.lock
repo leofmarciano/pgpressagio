@@ -1308,6 +1308,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "pressagio-relay"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "pressagio-core",
+ "pressagio-proto",
+ "pressagio-proxy",
+ "tokio",
+]
+
+[[package]]
 name = "pressagio-sql"
 version = "0.1.0"
 dependencies = [
