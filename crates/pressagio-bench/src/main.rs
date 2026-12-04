@@ -25,9 +25,11 @@
 //! pressagio-bench diff --edge URL --direct URL [--steps N] [--seed N] [--metrics HOST:PORT]
 //! pressagio-bench hit --url URL [--conns N] [--duration S] [--keys N] [--pid PID]   (closed loop)
 //! pressagio-bench fake-pg --listen HOST:PORT   (the floor `hit` is compared against)
+//! pressagio-bench fanout --mode direct|pods ...   (many simulated Edges; see fanout.rs)
 //! ```
 
 mod closed;
+mod fanout;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -1170,7 +1172,7 @@ async fn main() {
     let argv: Vec<String> = std::env::args().skip(1).collect();
     let Some(cmd) = argv.first().cloned() else {
         eprintln!(
-            "usage: pressagio-bench setup|run|diff|hit|fake-pg [options]  (see the crate docs)"
+            "usage: pressagio-bench setup|run|diff|hit|fake-pg|fanout [options]  (see the crate docs)"
         );
         std::process::exit(2);
     };
@@ -1179,6 +1181,7 @@ async fn main() {
         "setup" => setup(a).await,
         "run" => run(a).await,
         "diff" => diff(a).await,
+        "fanout" => fanout::fanout(a).await,
         "hit" => closed::hit(a).await,
         "fake-pg" => closed::fake_pg(a).await,
         _ => {
