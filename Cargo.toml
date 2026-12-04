@@ -10,6 +10,7 @@ rust-version = "1.90"
 
 [workspace.dependencies]
 bytes = "1"
+pg_query = "18.1.0"
 sha2 = "0.11"
 foldhash = "0.2"
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
@@ -17,6 +18,7 @@ rustix = { version = "1", features = ["time"] }
 pressagio-core = { path = "crates/pressagio-core" }
 pressagio-pgwire = { path = "crates/pressagio-pgwire" }
 pressagio-proto = { path = "crates/pressagio-proto" }
+pressagio-sql = { path = "crates/pressagio-sql" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

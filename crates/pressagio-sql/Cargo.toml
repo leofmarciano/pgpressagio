@@ -1,0 +1,25 @@
+[package]
+name = "pressagio-sql"
+description = "Statement classification and the recognizer of the cacheable query class, on the PostgreSQL 18 parser."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+# Deliberately broken token rules, used only by the mutation tests.
+mutations = []
+
+[dependencies]
+pg_query.workspace = true
+pressagio-core.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "sql"
+harness = false
+
+[lints]
+workspace = true
