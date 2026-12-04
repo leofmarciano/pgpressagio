@@ -1,0 +1,8 @@
+target
+**/fuzz/target
+**/fuzz/corpus
+**/fuzz/artifacts
+bench/results
+.git
+**/node_modules
+**/__pycache__

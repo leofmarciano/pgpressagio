@@ -1,0 +1,85 @@
+# Local development environment: PostgreSQL 18 for the integration tests and local runs, and
+# optionally a Gate and an Edge built from the Dockerfile.
+#
+#   docker compose -f deploy/dev/compose.yml up -d postgres   # PostgreSQL only, on 127.0.0.1:55432
+#   docker compose -f deploy/dev/compose.yml up -d --build    # postgres 18 + install + gate + edge
+#   psql "host=127.0.0.1 port=6432 user=postgres password=pressagio dbname=bench"   # via the Edge
+#
+# `install` applies sql/install.sql once (idempotent) before the Gate starts. Writes and DDL on
+# tracked tables are refused unless they come through the Gate, so migrations and
+# `SELECT pressagio.track(...)` go through port 6543 (or 6432).
+#
+# For native runs on the host (README "Quick start", `pressagio-bench chaos`, the integration
+# tests) start only the database and apply sql/install.sql with psql.
+name: pressagio
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: pressagio
+      POSTGRES_DB: bench
+    ports:
+      - "127.0.0.1:55432:5432"
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - max_connections=200
+      # Tripwire: logical decoding of the committed changes.
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=10
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bench"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  install:
+    image: postgres:18
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: pressagio
+    volumes:
+      - ../../sql:/sql:ro
+    entrypoint: ["psql", "-v", "ON_ERROR_STOP=1", "-q", "-h", "postgres", "-U", "postgres", "-d", "bench", "-f", "/sql/install.sql"]
+    restart: "no"
+
+  gate:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: pressagio:dev
+    command: ["pressagio-gate"]
+    depends_on:
+      install:
+        condition: service_completed_successfully
+    environment:
+      PRESSAGIO_UPSTREAM: postgres:5432
+      PRESSAGIO_CONTROL_URL: host=postgres port=5432 user=postgres password=pressagio dbname=bench
+      PRESSAGIO_GATE_LISTEN: 0.0.0.0:6543
+      PRESSAGIO_STREAM_LISTEN: 0.0.0.0:7432
+      PRESSAGIO_GATE_METRICS: 0.0.0.0:9187
+    ports:
+      - "127.0.0.1:6543:6543"
+      - "127.0.0.1:9187:9187"
+    restart: unless-stopped
+
+  edge:
+    image: pressagio:dev
+    command: ["pressagio-edge"]
+    depends_on:
+      - gate
+    environment:
+      PRESSAGIO_GATE: gate:6543
+      PRESSAGIO_STREAM: gate:7432
+      PRESSAGIO_EDGE_LISTEN: 0.0.0.0:6432
+      PRESSAGIO_EDGE_METRICS: 0.0.0.0:9188
+    ports:
+      - "127.0.0.1:6432:6432"
+      - "127.0.0.1:9188:9188"
+    restart: unless-stopped
