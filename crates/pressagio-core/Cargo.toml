@@ -24,5 +24,9 @@ loom = "0.7"
 [dev-dependencies]
 criterion.workspace = true
 
+[[bench]]
+name = "core"
+harness = false
+
 [lints]
 workspace = true

@@ -5,9 +5,13 @@
 //! production binaries.
 
 pub mod clock;
+pub mod edge;
 pub mod fence;
+pub mod frame;
 pub mod gate;
 pub mod ordering;
+pub mod quorum;
+pub mod sequencer;
 pub mod time_bound;
 pub mod token;
 pub mod touch;
