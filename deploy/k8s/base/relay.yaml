@@ -1,0 +1,137 @@
+# Relays: two independent sets, A and B, each spread over the zones. A node agent follows
+# one Relay of each set (`trafficDistribution: PreferClose`: one in its own zone when there is
+# one) and merges them by sequence number, so losing a Relay pod loses no frame. Every hop
+# forwards the frames byte for byte; a Relay that loses its upstream cuts its subscribers.
+apiVersion: v1
+kind: Service
+metadata:
+  name: pressagio-relay-a
+spec:
+  selector:
+    app.kubernetes.io/name: pressagio-relay
+    pressagio.io/relay-set: a
+  trafficDistribution: PreferClose
+  ports:
+    - name: stream
+      port: 7442
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pressagio-relay-b
+spec:
+  selector:
+    app.kubernetes.io/name: pressagio-relay
+    pressagio.io/relay-set: b
+  trafficDistribution: PreferClose
+  ports:
+    - name: stream
+      port: 7442
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pressagio-relay-a
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pressagio-relay
+      pressagio.io/relay-set: a
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pressagio-relay
+        pressagio.io/relay-set: a
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: pressagio-relay
+              pressagio.io/relay-set: a
+      containers:
+        - name: relay
+          image: pressagio
+          command: ["pressagio-relay"]
+          env:
+            - name: PRESSAGIO_RELAY_UPSTREAM
+              valueFrom:
+                configMapKeyRef:
+                  name: pressagio
+                  key: PRESSAGIO_SEQUENCER
+            - name: PRESSAGIO_RELAY_LISTEN
+              value: 0.0.0.0:7442
+            - name: PRESSAGIO_RELAY_METRICS
+              value: 0.0.0.0:9190
+          ports:
+            - name: stream
+              containerPort: 7442
+            - name: metrics
+              containerPort: 9190
+          readinessProbe:
+            tcpSocket:
+              port: stream
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: 500m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pressagio-relay-b
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pressagio-relay
+      pressagio.io/relay-set: b
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pressagio-relay
+        pressagio.io/relay-set: b
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: pressagio-relay
+              pressagio.io/relay-set: b
+      containers:
+        - name: relay
+          image: pressagio
+          command: ["pressagio-relay"]
+          env:
+            - name: PRESSAGIO_RELAY_UPSTREAM
+              valueFrom:
+                configMapKeyRef:
+                  name: pressagio
+                  key: PRESSAGIO_SEQUENCER
+            - name: PRESSAGIO_RELAY_LISTEN
+              value: 0.0.0.0:7442
+            - name: PRESSAGIO_RELAY_METRICS
+              value: 0.0.0.0:9190
+          ports:
+            - name: stream
+              containerPort: 7442
+            - name: metrics
+              containerPort: 9190
+          readinessProbe:
+            tcpSocket:
+              port: stream
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: 500m
+              memory: 128Mi
+            limits:
+              memory: 512Mi

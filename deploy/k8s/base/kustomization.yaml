@@ -1,0 +1,26 @@
+# Pressagio, high-availability topology: Sequencer (active + standby), stateless Gates, per-zone Relays (two
+# independent sets, so every node agent follows two different Relay pods), node agents
+# (DaemonSet) and an example application with the Edge as a sidecar.
+#
+#   kubectl kustomize deploy/k8s/overlays/example
+#
+# Prerequisites: PostgreSQL with sql/install.sql applied (wal_level = logical if the tripwire
+# is on); a Secret `pressagio-control` with key `url` (libpq connection string of the control
+# role, superuser: epoch fence, lease, backend termination) and key `upstream` (host:port of the
+# primary).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: pressagio
+    includeSelectors: false
+resources:
+  - config.yaml
+  - sequencer.yaml
+  - gate.yaml
+  - relay.yaml
+  - nodeagent.yaml
+images:
+  - name: pressagio
+    newName: pressagio
+    newTag: dev

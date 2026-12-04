@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pressagio
+data:
+  # tau, leads, lease: see docs/SPEC.md (the lease bounds how long a deposed Sequencer may
+  # still emit; a standby takes over after a lease period without renewals, then fences the old
+  # epoch's sessions and waits lease·(1+ρ) + (L+1)·τ before emitting).
+  PRESSAGIO_TAU_US: "250"
+  PRESSAGIO_LEAD: "8"
+  PRESSAGIO_LEASE_MS: "1000"
+  PRESSAGIO_RHO_PPM: "500"
+  # Both Sequencer pods, by their stable StatefulSet names: Gates and Relays follow whichever
+  # one is active (a standby does not listen until it holds the lease).
+  PRESSAGIO_SEQUENCER: "pressagio-sequencer-0.pressagio-sequencer:7432,pressagio-sequencer-1.pressagio-sequencer:7432"

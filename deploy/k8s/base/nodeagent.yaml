@@ -1,0 +1,45 @@
+# Node agent: one per node, follows one Relay of each set and keeps the node's touch table in
+# shared memory (/dev/shm/pressagio on the host) for the Edge sidecars of that node (pod mode).
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: pressagio-nodeagent
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pressagio-nodeagent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: pressagio-nodeagent
+    spec:
+      containers:
+        - name: agent
+          image: pressagio
+          command: ["pressagio-edge"]
+          env:
+            - name: PRESSAGIO_EDGE_MODE
+              value: agent
+            - name: PRESSAGIO_STREAM
+              value: pressagio-relay-a:7442,pressagio-relay-b:7442
+            - name: PRESSAGIO_SHM
+              value: /dev/shm/pressagio/agent
+            - name: PRESSAGIO_EDGE_METRICS
+              value: 0.0.0.0:9188
+          ports:
+            - name: metrics
+              containerPort: 9188
+          volumeMounts:
+            - name: shm
+              mountPath: /dev/shm/pressagio
+          resources:
+            requests:
+              cpu: 200m
+              memory: 192Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: shm
+          hostPath:
+            path: /dev/shm/pressagio
+            type: DirectoryOrCreate
