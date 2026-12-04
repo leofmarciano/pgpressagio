@@ -1,0 +1,24 @@
+[package]
+name = "pressagio-model"
+description = "Explicit-time model of the Pressagio protocol over pressagio-core: exhaustive checking (Stateright) and seeded random simulation."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+default = []
+# Deliberately broken rule variants; each must yield a counterexample.
+mutations = ["pressagio-core/mutations", "pressagio-sql/mutations", "pressagio-shm/mutations"]
+
+[dependencies]
+pressagio-core.workspace = true
+stateright = "0.31"
+
+[dev-dependencies]
+pressagio-sql.workspace = true
+pressagio-shm.workspace = true
+
+[lints]
+workspace = true
