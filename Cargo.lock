@@ -1425,6 +1425,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "pressagio-edge"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "console-subscriber",
+ "criterion",
+ "dhat",
+ "foldhash",
+ "pressagio-backpack",
+ "pressagio-core",
+ "pressagio-pgwire",
+ "pressagio-proto",
+ "pressagio-proxy",
+ "pressagio-shm",
+ "pressagio-sql",
+ "quick_cache",
+ "sha2",
+ "tokio",
+]
+
+[[package]]
 name = "pressagio-gate"
 version = "0.1.0"
 dependencies = [
@@ -1600,6 +1621,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f29a7c4c7a84cef41a53d338a2d10d4f1b043ea5c3dde26db22ee2c9c1b1c75b"
 dependencies = [
  "prost 0.14.6",
+]
+
+[[package]]
+name = "quick_cache"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "403c1a912fec895cafb223201e368234842acb9220aaf08ab042ae89ba5f135c"
+dependencies = [
+ "equivalent",
+ "foldhash",
+ "hashbrown",
+ "parking_lot",
 ]
 
 [[package]]

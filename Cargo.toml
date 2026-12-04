@@ -20,6 +20,7 @@ tokio = { version = "1.54", features = ["full"] }
 tokio-postgres = "0.7"
 pressagio-backpack = { path = "crates/pressagio-backpack" }
 pressagio-core = { path = "crates/pressagio-core" }
+pressagio-edge = { path = "crates/pressagio-edge" }
 pressagio-gate = { path = "crates/pressagio-gate" }
 pressagio-pgwire = { path = "crates/pressagio-pgwire" }
 pressagio-proto = { path = "crates/pressagio-proto" }
