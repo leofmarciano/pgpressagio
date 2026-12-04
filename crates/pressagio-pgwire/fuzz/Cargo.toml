@@ -1,0 +1,23 @@
+[package]
+name = "pressagio-pgwire-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+bytes = "1"
+pressagio-pgwire = { path = ".." }
+
+[[bin]]
+name = "pgwire_frames"
+path = "fuzz_targets/pgwire_frames.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]
