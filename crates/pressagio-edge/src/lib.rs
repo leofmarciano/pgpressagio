@@ -5,6 +5,7 @@
 
 pub mod certify;
 pub mod config;
+pub mod inproc;
 pub mod intercept;
 pub mod quorum;
 pub mod refresh;
