@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.90"
+
+[workspace.dependencies]
+sha2 = "0.11"
+foldhash = "0.2"
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+rustix = { version = "1", features = ["time"] }
+pressagio-core = { path = "crates/pressagio-core" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(loom)"] }
+
+[workspace.lints.clippy]
+disallowed_types = "deny"
+
+[profile.test]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+# Line tables and symbols stay for profiling and backtraces.
+debug = 1
+# Unwind, not abort: a panic in one client session ends that session's task only; the Gate,
+# the Edge and the Relay keep serving every other session.
+panic = "unwind"

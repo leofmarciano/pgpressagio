@@ -1,0 +1,28 @@
+[package]
+name = "pressagio-core"
+description = "Pressagio protocol core: types, Sequencer, Edge rules, touch tables, time bounds. No I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = []
+# Production clock (CLOCK_MONOTONIC_RAW via rustix). The protocol logic never needs it.
+os-clock = ["dep:rustix"]
+# Deliberately broken variants of normative rules, used only by the model's mutation tests.
+mutations = []
+
+[dependencies]
+sha2.workspace = true
+foldhash.workspace = true
+rustix = { workspace = true, optional = true }
+
+[target.'cfg(loom)'.dependencies]
+loom = "0.7"
+
+[dev-dependencies]
+criterion.workspace = true
+
+[lints]
+workspace = true

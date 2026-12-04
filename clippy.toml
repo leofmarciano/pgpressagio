@@ -1,0 +1,3 @@
+disallowed-types = [
+  { path = "std::time::Instant", reason = "protocol time must come from CLOCK_MONOTONIC_RAW (pressagio_core::clock), never std::time::Instant" },
+]

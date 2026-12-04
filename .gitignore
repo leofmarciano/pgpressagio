@@ -1,0 +1,12 @@
+/target
+**/fuzz/target
+**/fuzz/corpus
+**/fuzz/artifacts
+node_modules/
+/crates/pressagio-node/*.node
+__pycache__/
+*.pyc
+.DS_Store
+
+# BenchBase per-transaction samples (several GB); summaries stay in the results directories
+bench/results/**/*.raw.csv
