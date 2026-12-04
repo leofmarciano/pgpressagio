@@ -1,0 +1,21 @@
+[package]
+name = "pressagio-proxy"
+description = "Shared wire plumbing of the Pressagio binaries: PostgreSQL message I/O, client groups, response relaying, stream messages, configuration."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+# Fault injection for chaos tests (wall-clock offset and control file). Never in production builds.
+chaos = []
+
+[dependencies]
+bytes.workspace = true
+tokio.workspace = true
+pressagio-pgwire.workspace = true
+pressagio-core = { workspace = true, features = ["os-clock"] }
+pressagio-proto.workspace = true
+
+[lints]
+workspace = true

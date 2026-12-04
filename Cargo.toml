@@ -15,9 +15,11 @@ sha2 = "0.11"
 foldhash = "0.2"
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
 rustix = { version = "1", features = ["time"] }
+tokio = { version = "1.54", features = ["full"] }
 pressagio-core = { path = "crates/pressagio-core" }
 pressagio-pgwire = { path = "crates/pressagio-pgwire" }
 pressagio-proto = { path = "crates/pressagio-proto" }
+pressagio-proxy = { path = "crates/pressagio-proxy" }
 pressagio-sql = { path = "crates/pressagio-sql" }
 
 [workspace.lints.rust]
