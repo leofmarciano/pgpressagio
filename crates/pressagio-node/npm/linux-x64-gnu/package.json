@@ -1,0 +1,22 @@
+{
+  "name": "@pressagio/edge-native-linux-x64-gnu",
+  "version": "0.1.0",
+  "cpu": [
+    "x64"
+  ],
+  "main": "pressagio-node.linux-x64-gnu.node",
+  "files": [
+    "pressagio-node.linux-x64-gnu.node"
+  ],
+  "description": "The Pressagio Edge in process (napi-rs): prebuilt native binding used by @pressagio/node for the in-process pg path.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">= 20"
+  },
+  "os": [
+    "linux"
+  ],
+  "libc": [
+    "glibc"
+  ]
+}

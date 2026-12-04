@@ -1,0 +1,19 @@
+{
+  "name": "@pressagio/edge-native-darwin-arm64",
+  "version": "0.1.0",
+  "cpu": [
+    "arm64"
+  ],
+  "main": "pressagio-node.darwin-arm64.node",
+  "files": [
+    "pressagio-node.darwin-arm64.node"
+  ],
+  "description": "The Pressagio Edge in process (napi-rs): prebuilt native binding used by @pressagio/node for the in-process pg path.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">= 20"
+  },
+  "os": [
+    "darwin"
+  ]
+}
