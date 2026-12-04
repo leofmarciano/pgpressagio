@@ -23,6 +23,7 @@ pressagio-gate = { path = "crates/pressagio-gate" }
 pressagio-pgwire = { path = "crates/pressagio-pgwire" }
 pressagio-proto = { path = "crates/pressagio-proto" }
 pressagio-proxy = { path = "crates/pressagio-proxy" }
+pressagio-shm = { path = "crates/pressagio-shm" }
 pressagio-sql = { path = "crates/pressagio-sql" }
 
 [workspace.lints.rust]
