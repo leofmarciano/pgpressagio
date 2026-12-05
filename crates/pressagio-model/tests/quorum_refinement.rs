@@ -238,7 +238,8 @@ fn coordinator_refines_membership_model() {
         for seed in 0..3_000u64 {
             walk(
                 cfg.clone(),
-                seed * 0x9e37_79b9_7f4a_7c15 + i as u64 + 1,
+                seed.wrapping_mul(0x9e37_79b9_7f4a_7c15)
+                    .wrapping_add(i as u64 + 1),
                 &mut stats,
             );
         }
