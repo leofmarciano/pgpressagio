@@ -1,0 +1,359 @@
+# Design decisions
+
+This document records the design problems found while implementing the specification
+([`SPEC.md`](SPEC.md)) and how each was resolved. Every fix is a pure strengthening: it removes
+behaviors and never adds any. Code that implements a decision cites it by title, for example
+`(docs/DESIGN-DECISIONS.md, "Wait-or-go")`. Each entry gives the problem, its impact (stale read,
+liveness or cost), the decision as implemented, and the test, model mutation or preset that fails
+if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRACES=1`:
+
+    cargo test --release -p pressagio-model --features mutations -- --nocapture <test>
+
+## Horizon when the lead decreases
+
+- Problem: section 3.1 defines `horizon = tick(g) + L_max`, and a joining Edge takes it as its
+  floor. The join-coverage lemma assumes `L_max` never decreases, but the lead is tuned
+  automatically. An omen registered under the old lead can have `k` above the new horizon, so the
+  Edge joins without it.
+- Impact: the Edge certifies an entry below that omen and serves the old value after the commit is
+  visible: a stale read.
+- Decision: `horizon = max(tick(g) + L_max, largest k registered in this epoch)`, implemented in
+  `Sequencer::heartbeat`. It only raises the floor.
+- Guarded by: mutation `LiteralHorizon` (`literal_horizon_with_lead_drop_serves_stale_read` and
+  the two `..._breaks_join_coverage` tests); presets `lead_change` and `class_lead_change`.
+
+## Resets discard fills in flight; serving checks the join floor
+
+- Problem: the resynchronization rule says "zero everything" on a gap, but a fill already in flight
+  keeps a ticket taken against the old floor. After resubscribing, the touch table no longer holds
+  the omens between the two subscriptions.
+- Impact: the late fill is stored below the new floor and served stale.
+- Decision: every fill carries the Edge generation and epoch, and `Edge::complete_fill` drops it if
+  either changed. Serve-rule condition 1 also requires `c ≥ floor` (`Edge::check_serve`), which is
+  the assumption the recertification lemma already makes and what imported backpack entries need.
+- Guarded by: mutation `LiteralResetFills` in `literal_reset_fills_serve_stale_read`.
+
+## Touch-table slot overflow
+
+- Problem: the shared touch table stores 4-byte ticks. At `τ = 250 µs` an absolute tick passes `2³²`
+  after about 12.4 days, and nothing forces a new epoch before then.
+- Impact: a wrapped slot underestimates `touch(x)`, which breaks part (a) of the lossy-touch-table
+  theorem and allows a stale read.
+- Decision: ticks are stored relative to the epoch start and saturate at `u32::MAX`, read as `+∞`,
+  so the token refuses every entry until the next epoch (fail closed).
+- Guarded by: unit test `sketch_saturates_to_infinity` in `touch::MaxSketch`.
+
+## Zombie Sequencer after a Sequencer change: the sequencer lease
+
+- Problem: the epoch fence stops the old epoch's writers but not the old Sequencer's stream. A
+  deposed Sequencer can keep sending heartbeats to Edges that have not switched, while commits of
+  the new epoch are announced only in the new stream.
+- Impact: those Edges keep a valid `closed` and a valid ping and serve stale values.
+- Decision: the sequencer lease. A Sequencer emits heartbeats, answers pings and releases omens only
+  while it holds a lease. A new Sequencer, after the fence, waits `(lease + (L_max + 1)·τ)·(1 + ρ)`
+  from the last renewal it observed before emitting anything.
+- Guarded by: `zombie_sequencer_stream_serves_stale_read_without_lease` (counterexample without the
+  lease) and `zombie_sequencer_with_lease_is_safe` (exhaustive, ignored by default), both in
+  `tests/design_decisions.rs`.
+
+## The new epoch must be committed before the fence terminates backends
+
+- Problem: epoch-fence step (1) says "write the new epoch". If it is written inside an open
+  transaction, a zombie's new backend still reads the old epoch in its session-setup check.
+- Impact: the zombie session survives the fence and can commit unannounced writes.
+- Decision: step (1) is an autocommit statement completed before step (2) (`FenceStep::CommitEpoch`).
+- Guarded by: mutation `FenceEpochLast` in `fence_epoch_last_breaks_epoch_fence`.
+
+## A registration carries the backend identity
+
+- Problem: the resolution rule resolves an omen once the registering Gate's backend is gone, but the
+  specification never says what a registration contains. When the Gate is unreachable only the
+  Sequencer can check.
+- Impact: without the identity no one can confirm the backend is gone, so the omen can never be
+  resolved safely.
+- Decision: a registration carries `(gate, pid, backend_start)` (`Owner` in `Sequencer::register`).
+  A separate Sequencer process therefore keeps a database control session.
+- Guarded by: mutation `ResolveBeforeBackendGone` in
+  `resolve_before_backend_gone_breaks_applied_through`.
+
+## A ping reply is paired with its own send instant
+
+- Problem: `U_E(t) = G + (t − s)(1 + ρ)` is an upper bound only if `G` was read after `s`. With
+  several pings in flight, pairing a reply with a newer ping's send instant gives a bound below the
+  Sequencer clock.
+- Impact: an underestimated clock lowers `target` and allows a stale read.
+- Decision: each ping carries a nonce; a reply is accepted only for its own ping
+  (`TimeBound::on_pong`).
+- Guarded by: unit test `several_pings_in_flight` in `crates/pressagio-core/src/time_bound.rs`.
+
+## One closed per stream versus per-class serving
+
+- Problem: serve-rule condition 2 speaks of "every class the entry depends on", while the heartbeat
+  rule defines one `closed`. A per-class `closed_c` alone is unsafe: a transaction of a smaller-lead
+  class can get `k ≤ closed_c` for another class's tokens (a stale read).
+- Decision and guards: see [Per-class closed](#per-class-closed), which adds the missing
+  registration-rule change.
+
+## Registration at tick zero
+
+- Problem: with `L_min = 0` and `g < τ`, `closed` and `applied_through` would be `−1`.
+- Impact: unsigned ticks would wrap.
+- Decision: the core returns `ClockTooEarly` instead of emitting a heartbeat; the model starts
+  at `g = τ`.
+- Guarded by: the `SeqError::ClockTooEarly` check in `pressagio-core::sequencer`; no dedicated test.
+
+## Write budget when the Gate is not next to PostgreSQL
+
+- Problem: the lead-sweep budget allowed a write `Lτ + 0.3 ms` over direct, but an autocommit write
+  needs two flights to PostgreSQL: the `COMMIT` waits for the `RELEASE` of a footprint known only
+  after the seal.
+- Impact: cost only; the budget is unattainable when the Gate↔PostgreSQL round trip exceeds 0.3 ms.
+- Decision: the budget is `Lτ + RTT_gd + 0.3 ms`. No protocol change.
+- Guarded by: documentation only; measurements in docs/BENCH.md, "Write cost".
+
+## Arm check: a write misclassified as a read
+
+- Problem: mandatory passage relies on the classifier to decide which statements are sealed. A view,
+  a function found through `search_path`, or a builtin with side effects can make a `SELECT` write,
+  and every session through the Gate carries the mark the trigger checks.
+- Impact: a misclassified write commits with no omen, and Edges serve the old value.
+- Decision: the footprint trigger refuses a tracked write the Gate did not arm
+  (`pressagio.armed`, `sql/install.sql`). The Gate arms only statements it seals, so a
+  misclassified write fails with 42501. Functions outside
+  `crates/pressagio-sql/src/read_functions.txt` count as writes.
+- Guarded by: mutation `NoArmCheck` in `no_arm_check_serves_stale_read`.
+
+## Protecting pressagio.* settings from SET clauses
+
+- Problem: PostgreSQL applies settings from `CREATE FUNCTION … SET`, `ALTER ROLE/DATABASE … SET` and
+  `ALTER SYSTEM`. A function with `SET pressagio.fp = ''` restores the old footprint on return,
+  discarding the tokens it wrote. A role-level setting gives the Gate's mark to direct connections.
+- Impact: the seal reads an incomplete footprint (footprint correctness fails), so the commit is not
+  announced for those rows: a stale read.
+- Decision: the classifier refuses any statement with a `SET` or `RESET` of a `pressagio…` setting
+  anywhere in its parse tree; the Gate refuses startup parameters naming `pressagio`; a bound
+  `set_config($1, …)` name is checked at `Bind`.
+- Guarded by: classifier tests in `crates/pressagio-sql/src/lib.rs` (`set pressagio.fp`,
+  `reset pressagio.gate`, `set_config('pressagio.fp', …)`); listed in docs/COMPATIBILITY.md.
+
+## A coarse group that ends the transaction
+
+- Problem: the coarse path adds `ALL` at the commit of the surrounding transaction. A coarse group
+  such as `UPDATE …; COMMIT` ends that transaction itself, so the Gate never sees a commit to attach
+  `ALL` to.
+- Impact: the group commits with no seal and no omen: a stale read.
+- Decision: a coarse group that contains transaction control is handled as if outside a transaction:
+  register `ALL`, wait for `RELEASE`, forward, resolve at `ReadyForQuery('I')`.
+- Guarded by: `crates/pressagio-gate/tests/tripwire.rs`, which runs multi-statement groups ending in
+  `COMMIT` and expects every commit to be covered by an omen.
+
+## Autocommit writes in a pipeline without Sync
+
+- Problem: the autocommit-write rule sends the statement and the seal together, but an extended-
+  protocol client may send a write, `Flush`, wait for the result, and only then send `Sync`.
+- Impact: the specification gave no rule, and waiting for `Sync` before forwarding would deadlock
+  pipelining drivers.
+- Decision: the Gate injects `BEGIN` and the arm before the first segment with the write, forwards
+  segments as they come, and sends the seal with the client's `Sync`. Transaction control later in
+  the same pipeline is refused with 0A000.
+- Guarded by: the driver suites in docs/COMPATIBILITY.md; the refusal is listed there.
+
+## Per-class closed
+
+- Problem: lead classes let hot tables use `L = 0` while others keep a lead. With one
+  `closed = tick(g) + L_min − 1` per stream, a single `L = 0` table makes every read in the fleet
+  wait for the next heartbeat.
+- Impact: cost only; the `L = 0` class defeats the lead of every other class.
+- Decision: per-class promises in the registration rule. A footprint pays the largest lead among its
+  tables' classes (`ALL` pays `L_max`) and `k > promised_closed_c` for every class it touches. Each
+  heartbeat carries `closed_c` per class and `closed = min`. Serve-rule condition 2 takes the
+  minimum over the entry's classes; an unknown class is a miss. The class map changes only under the
+  Sequencer lock together with a catalog bump.
+- Guarded by: preset `classes`; mutation `FpClassMinLead` in
+  `fp_class_min_lead_breaks_class_closed_complete` and `fp_class_min_lead_serves_stale_read`;
+  mutation `EdgeMaxClassClosed` in `edge_max_class_closed_serves_stale_read`.
+
+## Exceptions with finite blocks
+
+- Problem: the exceptions rule as first written blocked tokens with `touch = ∞` and lowered them to
+  `applied_through + 1` on resolution. Lossy and shared-memory touch tables are max-only, so a slot
+  cannot go down without lowering unrelated tokens. Exceptions also make the applied-through lemma
+  false by design.
+- Impact: the rule was not implementable, and the lowering step would allow stale reads.
+- Decision: `EXC(id, b, F)` carries a finite block `b = closed + 1 + B`, applied as an ordinary max
+  update. The Sequencer renews the block before `closed` reaches `b − B/2` and emits `EXC` before
+  the heartbeat. `horizon` includes the largest block. `RES` is informational. The applied-through
+  lemma is replaced by the applied-through lemma with exceptions.
+- Guarded by: presets `stuck_commit` and `stuck_commit_join`; mutation `NoExceptions` in
+  `no_exceptions_stalls_stuck_commit`; `ExcNoBlock` in `exc_no_block_serves_stale_read`;
+  `HorizonIgnoresBlocks` in `horizon_ignores_blocks_serves_stale_read`.
+
+## What a draft verifies
+
+- Problem: draft consistency did not say which reads a draft verifies or what counts as an external
+  effect. Verifying only the uncertified answers lets a hit certified at one tick be combined with a
+  draft verified at another.
+- Impact: the request would observe a combination of values that never existed at one instant.
+- Decision: verify every entry answered in draft mode, including hits and the session's own fills,
+  at one `t_v`. A read answered by the database without an entry breaks the draft. Before any
+  statement is forwarded in draft mode the Edge verifies (automatic barrier); on failure the client
+  gets `40001` and nothing is sent.
+- Guarded by: preset `draft`; mutation `DraftEffectBeforeVerify` in
+  `draft_effect_before_verify_breaks_draft_consistency`.
+
+## Backpacks and a freshly started Edge
+
+- Problem: backpacks were expected to warm a cold start. A freshly started standalone Edge joins
+  with a floor above the `c` of every sealed entry, so serve-rule condition 1 rejects them all.
+- Impact: expectation only; the rejection is correct.
+- Decision: backpacks serve a running Edge that lacks a user's keys, or a new pod of a node agent,
+  which inherits the agent's floor. No rule change.
+- Guarded by: the backpack warm-start benchmark (`fresh-standalone-process` variant,
+  `bench/results/local-backpack-warm-start/`; docs/BENCH.md, "Backpack on a cold cache").
+
+## First-touch announcement
+
+- Problem: the Gate may register an explicit transaction's footprint as soon as its first write
+  completes, so the omen is often due by `COMMIT`. Two natural variants are wrong: letting the early
+  omen cover the whole transaction, and resolving it at its release.
+- Impact: the first misses later writes; the second lets `applied_through` pass an open transaction.
+  Both allow stale reads.
+- Decision: at `COMMIT` the Gate registers only the remainder of the footprint and waits for the
+  release of every omen of the transaction. The early omen is resolved with the commit omen, at the
+  end of the transaction.
+- Guarded by: presets `first_touch` and `first_touch_exc`; mutation `FirstTouchNoRemainder` in
+  `first_touch_no_remainder_serves_stale_read`; `FirstTouchResolveAtRelease` in
+  `first_touch_resolve_at_release_breaks_applied_through` and
+  `first_touch_resolve_at_release_serves_stale_read`. Latency effect:
+  `bench/results/local-first-touch`.
+
+## Tripwire for writes that bypass the Gate
+
+- Problem: mandatory passage is enforced by the database, but a superuser can forge the Gate's mark
+  and arm.
+- Impact: such writes are never announced; safety assumes they do not happen.
+- Decision: an optional detector (`PRESSAGIO_TRIPWIRE=on`, needs `wal_level = logical`) decodes the
+  WAL and checks that every commit to a tracked table is covered by an announced omen (`TABLE(R)` or
+  `ALL`). An uncovered commit raises `pressagio_gate_tripwire_alarms` and forces a new epoch. It
+  bounds the exposure; it is not part of the safety argument.
+- Guarded by: `crates/pressagio-gate/tests/tripwire.rs`.
+
+## Ping replies through a Relay
+
+- Problem: behind a Relay, an Edge's ping reaches a process with no Sequencer clock. The natural
+  reply, the `g` of the newest forwarded heartbeat, is a lower bound.
+- Impact: the Edge's `target` falls behind real time and it serves before an omen in flight arrives:
+  a stale read.
+- Decision: a Relay answers with its own upper bound `U_R(t)` at reception, only while it is valid
+  and only for the one stream it forwards. It cuts every subscriber when its upstream changes. An
+  Edge clears its time bound on every resubscription.
+- Guarded by: mutation `RelayPongForwardedG` in `relay_pong_with_forwarded_g_serves_stale_read`.
+
+## Separate Sequencer with standbys
+
+- Problem: the sequencer lease and the epoch fence describe a takeover but not who decides to take
+  over when the Sequencer runs as its own process with standbys.
+- Impact: liveness; a wrong takeover must not affect safety.
+- Decision: the lease is the epoch row, renewed every `lease/4`. A standby that sees no renewal for
+  `lease·(1 + ρ) + lease/4` bumps the epoch conditionally, so one standby wins. The winner runs the
+  epoch fence and the full sequencer-lease wait. A deposed Sequencer exits when its renewal is
+  refused. When a Gate's link drops, its omens are resolved only after its backends are gone.
+- Guarded by: presets `handover` and `handover3`; mutation `HandoverNoLeaseWait` in
+  `handover_without_lease_wait_serves_stale_read` and `handover_presets_catch_handover_mutations`;
+  the failover chaos topology described in docs/BENCH.md, "Other topologies".
+
+## Quorum of announcers: lane restarts and member replacement
+
+- Problem: the quorum argument needs a released commit and a served entry to share a lane with one
+  history. The specification gives no rule for restarting a lane or replacing a member; a lane
+  restarted without a fence, or a member swapped without a joint quorum, breaks that.
+- Impact: a stale read in both cases.
+- Decision (SPEC.md, section 5.3): a lane restarts only through the epoch fence inside the lane
+  (own epoch row `pressagio.lane_epoch`, lock namespace `lane_lock_key`, sequencer-lease wait). A
+  membership change moves Gates to a joint view that releases only with a majority of both
+  configurations, runs the drain, registers `CFG(V)` with footprint `{ALL}` at every new lane, and
+  lets Gates use `V` alone only after `CFG(V)` is released at a majority of `V−1`. An Edge accepts
+  a quorum with new lanes only if every old lane in it has `CFG(V)` due. Each step is necessary.
+- Guarded by: `replacement_and_restart_counterexamples` replays one trace per quorum mutation
+  (`QuorumNoDrain`, `QuorumCfgNoAll`, `QuorumEdgeNoCfgDue`, `QuorumEarlyStable`,
+  `QuorumReplaceWithoutJoint`, `QuorumRestartNoFence`, `QuorumGateReleaseOnOne`,
+  `QuorumEdgeServeOnOne`, `QuorumRestartEarlyCfg`, `QuorumNoViewFence`);
+  `coordinator_refines_membership_model`; the live replacement run
+  (`bench/results/local-quorum-replace/`, docs/BENCH.md, "Quorum of announcers").
+
+## What a restarting lane announces during a membership change
+
+- Problem: a restarted lane has a new stream without the old `Config` frames, so an Edge no longer
+  knows when `CFG(V)` was due there and can never again combine that lane with a new one. The
+  obvious fix, announcing `V` with `k = 0`, is unsafe while the drain is still running.
+- Impact: liveness without a fix; a stale read with the obvious fix (a commit decided under `V−1`
+  alone may not be visible yet).
+- Decision: a new incarnation reads the membership before its first heartbeat and announces `V` with
+  `k = 0` only if phase `cfg` or `stable` is committed, otherwise `V−1`. Phase `cfg` is committed
+  only after the drain. An epoch change inside a running lane resets the announced `k` to 0 for the
+  same reason.
+- Guarded by: mutation `QuorumRestartEarlyCfg` (replayed trace); scenario `replace_restart` in
+  `quorum_replace_restart_bounded`.
+
+## Fencing older views during a membership change
+
+- Problem: the membership change requires every Gate to switch to the joint view and acknowledge. A
+  Gate has many sessions, and a session inside a transaction keeps using the view it read. With a
+  live member being replaced, such a session can release under `V−1` alone after the drain's
+  snapshot.
+- Impact: a stale read.
+- Decision: the acknowledgement is a fence. Each Gate session holds the shared lock of the
+  membership `seq` its view comes from. After committing `joint`, the coordinator waits a grace
+  period, terminates the holders of older locks and takes them exclusively; the drain's snapshot
+  follows.
+- Guarded by: mutation `QuorumNoViewFence` (replayed trace); scenario `replace_live` in
+  `quorum_replace_live_bounded`.
+
+## Wait-or-go
+
+- Problem: serve-rule condition 2 lets a read wait up to `w_max` for `closed`, unrelated to the
+  cost of going to the database. Re-reading the clock at each re-check moves `target` with
+  `closed`, so a short read waits the full `w_max` and then misses anyway.
+- Impact: cost: reads at short leads become slower than direct (lead sweep,
+  `bench/results/aws-official/run-20261204T020842Z/summary.md`). Letting a coalesced read reuse its
+  leader's clock reading would be a stale read.
+- Decision: one clock reading `t₀` per read, after its arrival. The read waits only while the
+  expected wait fits before `arrival + min(w_max, M̂)`, where `M̂` estimates the cost of a fill, and
+  goes to the database at once when condition 3 already fails for good.
+- Guarded by: mutation `StaleWaitTarget` in `stale_wait_target_serves_stale_read`.
+
+## Refresh-ahead
+
+- Problem: the Edge may refill a hot entry on its own after a write touches it. Certifying the
+  refill at the tick of the omen that scheduled it is tempting, but the omen is applied before the
+  write commits.
+- Impact: a refill sent before the commit, certified at the omen's tick, is served after the commit:
+  a stale read.
+- Decision: the refill is an ordinary fill: the ticket `applied_through` is read before the query is
+  sent and the entry is stored with `c = ticket`. Refills start once `applied_through ≥ k`, take the
+  key's single flight, and run at most `PRESSAGIO_REFRESH_MAX` at a time.
+- Guarded by: preset `refresh`; mutation `RefreshCertifiedAtOmen` in
+  `refresh_certified_at_omen_serves_stale_read`.
+
+## Automatic lead and the lead floor
+
+- Problem: the lead was a fixed setting. Below the delivery bound reads lose their hits; above it
+  writes pay lead nobody uses. At `L = 0` a commit still waited for the next heartbeat.
+- Impact: cost only; any lead is safe.
+- Decision: automatic lead tuning is on by default and picks, per class, the lead of least total
+  cost (writes × `Lτ` plus each read's `min(shortfall, miss cost)`) from the Edges' slack reports;
+  it raises only after two consecutive rounds. A fixed lead below the measured delivery bound is
+  raised or reported (`PRESSAGIO_LEAD_FLOOR`). An omen already due at registration is released at
+  once.
+- Guarded by: `cheapest_lead_weighs_writes_against_reads` and `slack_quantile_is_the_lower_tail`
+  in `crates/pressagio-gate/src/state.rs`.
+
+## Not issues
+
+- Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.
+- Termination inside a commit: resolution waits for the backend to be gone, not for termination
+  to be requested (mutation `ResolveBeforeBackendGone`).
+- Two-tick table: serving when `t1(x) > target` and `t2(x) ≤ c` is sound by the
+  visible-only-after-release lemma (preset `two_ticks`, mutation `TwoTickIgnoreSecond`).
+- Catch-up delivery in the model is a sound reduction while the clock-rate hypothesis holds
+  (mutation `ClockRateViolation`).
