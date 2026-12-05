@@ -1,0 +1,40 @@
+{
+  "achieved_ops": 2000.0,
+  "checked_reads": 49545,
+  "conns": 32,
+  "dist": "zipf:0.99",
+  "dropped": 0,
+  "errors": 0,
+  "first_stale": null,
+  "future_reads": 0,
+  "keys": 10000,
+  "label": "read-latency rtt=1ms redis-inval",
+  "mode": "redis-cache-aside+invalidate",
+  "proxy_metrics_delta": {},
+  "read_errors": 0,
+  "reads": {
+    "count": 39638,
+    "max_us": 9642.0,
+    "mean_us": 509.4,
+    "p50_us": 305.2,
+    "p90_us": 1870.8,
+    "p999_us": 3647.5,
+    "p99_us": 2297.9
+  },
+  "seconds": 20.0,
+  "stale_reads": 0,
+  "target_rate": 2000.0,
+  "timeouts": 0,
+  "ttl_ms": 60000,
+  "write_errors": 0,
+  "write_ratio": 0.01,
+  "writes": {
+    "count": 362,
+    "max_us": 11567.1,
+    "mean_us": 2082.6,
+    "p50_us": 1973.2,
+    "p90_us": 2330.6,
+    "p999_us": 11567.1,
+    "p99_us": 3743.7
+  }
+}

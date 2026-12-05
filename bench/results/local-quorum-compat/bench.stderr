@@ -1,0 +1,4 @@
+pressagio-bench: 28200 ops/s, reads checked 267998 stale 0 future 0 dropped 0
+pressagio-bench: 28666 ops/s, reads checked 540294 stale 0 future 0 dropped 0
+pressagio-bench: 27538 ops/s, reads checked 801950 stale 0 future 0 dropped 0
+pressagio-bench: 28148.0 ops/s, read p50 117.2 us p99 3029.0 us, write p50 5214.2 us, checked 1002392 stale 0 future 0 dropped 0

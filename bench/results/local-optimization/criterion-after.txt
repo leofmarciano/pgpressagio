@@ -1,0 +1,73 @@
+backpack/seal_8x200B    time:   [9.6273 µs 9.6512 µs 9.6759 µs]
+                        change: [−8.2475% −6.2726% −4.5729%] (p = 0.00 < 0.05)
+backpack/open_8x200B    time:   [3.5388 µs 3.5536 µs 3.5685 µs]
+                        change: [−1.4191% −0.5682% +0.1098%] (p = 0.16 > 0.05)
+core/token_all          time:   [460.29 ps 460.99 ps 461.90 ps]
+                        change: [−99.621% −99.614% −99.608%] (p = 0.00 < 0.05)
+core/token_pk           time:   [36.625 ns 36.946 ns 37.226 ns]
+                        change: [−75.647% −75.256% −74.916%] (p = 0.00 < 0.05)
+core/exact_top2_100k    time:   [4.3032 ns 4.3240 ns 4.3448 ns]
+                        change: [−95.530% −95.305% −95.084%] (p = 0.00 < 0.05)
+core/exact_bump_100k    time:   [4.8556 ns 4.8789 ns 4.9024 ns]
+                        change: [−95.251% −94.931% −94.666%] (p = 0.00 < 0.05)
+core/sketch_get         time:   [3.6984 ns 3.7163 ns 3.7345 ns]
+                        change: [−39.144% −32.411% −25.622%] (p = 0.00 < 0.05)
+core/sketch_bump        time:   [3.3439 ns 3.3545 ns 3.3659 ns]
+                        change: [−15.221% −12.346% −9.8865%] (p = 0.00 < 0.05)
+core/e3_check_serve/1   time:   [16.435 ns 18.020 ns 19.844 ns]
+                        change: [−90.023% −89.641% −89.219%] (p = 0.00 < 0.05)
+core/e3_check_serve/4   time:   [20.713 ns 22.254 ns 24.011 ns]
+                        change: [−89.154% −88.863% −88.484%] (p = 0.00 < 0.05)
+core/e3_check_serve/16  time:   [30.166 ns 31.703 ns 33.462 ns]
+                        change: [−90.945% −90.522% −90.172%] (p = 0.00 < 0.05)
+core/certify_8_items    time:   [209.35 ns 213.70 ns 221.39 ns]
+                        change: [−86.553% −86.023% −85.226%] (p = 0.00 < 0.05)
+core/sequencer_register_resolve
+                        time:   [52.524 ns 52.925 ns 53.368 ns]
+                        change: [−68.001% −67.489% −67.056%] (p = 0.00 < 0.05)
+core/sequencer_heartbeat
+                        time:   [33.732 ns 34.128 ns 34.641 ns]
+                        change: [−11.673% −8.8185% −6.5681%] (p = 0.00 < 0.05)
+edge/cache_key_full_material
+                        time:   [236.09 ns 237.04 ns 238.13 ns]
+                        change: [−81.608% −81.398% −81.221%] (p = 0.00 < 0.05)
+edge/check              time:   [33.555 ns 33.658 ns 33.776 ns]
+                        change: [+16.643% +20.174% +23.589%] (p = 0.00 < 0.05)
+edge/cacheable_memo_hit time:   [9.0520 ns 9.0757 ns 9.1022 ns]
+                        change: [−41.603% −41.181% −40.804%] (p = 0.00 < 0.05)
+edge/hit_decision       time:   [376.34 ns 380.58 ns 386.18 ns]
+                        change: [−72.458% −72.056% −71.538%] (p = 0.00 < 0.05)
+pgwire/frame_bind_execute_sync
+                        time:   [38.797 ns 38.989 ns 39.188 ns]
+                        change: [−8.7066% −7.3799% −6.2013%] (p = 0.00 < 0.05)
+pgwire/decode_bind_execute_sync
+                        time:   [91.714 ns 92.993 ns 94.294 ns]
+                        change: [−2.4285% +0.7162% +3.8993%] (p = 0.66 > 0.05)
+pgwire/decode_parse     time:   [76.403 ns 78.818 ns 81.838 ns]
+                        change: [−3.7411% −0.0843% +4.3348%] (p = 0.97 > 0.05)
+pgwire/encode_group     time:   [10.465 ns 10.571 ns 10.685 ns]
+                        change: [−1.7550% −0.5044% +0.8658%] (p = 0.46 > 0.05)
+proto/encode_heartbeat  time:   [8.9023 ns 8.9300 ns 8.9655 ns]
+                        change: [−20.034% −15.766% −12.076%] (p = 0.00 < 0.05)
+proto/decode_heartbeat  time:   [16.930 ns 17.507 ns 18.464 ns]
+                        change: [−13.832% −9.9305% −5.9335%] (p = 0.00 < 0.05)
+proto/encode_omen_8_tokens
+                        time:   [11.465 ns 11.506 ns 11.569 ns]
+                        change: [−3.6995% −2.6457% −1.7692%] (p = 0.00 < 0.05)
+proto/decode_omen_8_tokens
+                        time:   [24.279 ns 24.309 ns 24.339 ns]
+                        change: [−3.3510% −2.8540% −2.3644%] (p = 0.00 < 0.05)
+shm/touch_get           time:   [3.4761 ns 3.5015 ns 3.5320 ns]
+                        change: [−26.724% −21.432% −16.426%] (p = 0.00 < 0.05)
+shm/touch_bump          time:   [3.9334 ns 3.9580 ns 3.9856 ns]
+                        change: [−9.2125% −7.6470% −6.1267%] (p = 0.00 < 0.05)
+shm/check_4_tokens      time:   [30.360 ns 30.489 ns 30.656 ns]
+                        change: [−79.898% −78.867% −78.248%] (p = 0.00 < 0.05)
+sql/classify_cold_read  time:   [14.398 µs 14.564 µs 14.776 µs]
+                        change: [−2.4512% +0.6121% +3.6899%] (p = 0.70 > 0.05)
+sql/classify_cold_write time:   [11.950 µs 12.103 µs 12.297 µs]
+                        change: [−4.3185% −0.3174% +3.5348%] (p = 0.88 > 0.05)
+sql/recognize_cold      time:   [5.5153 µs 5.5321 µs 5.5494 µs]
+                        change: [−3.1072% −1.8042% −0.7334%] (p = 0.00 < 0.05)
+sql/q1_tokens           time:   [257.91 ns 263.55 ns 269.74 ns]
+                        change: [−35.795% −34.433% −33.022%] (p = 0.00 < 0.05)

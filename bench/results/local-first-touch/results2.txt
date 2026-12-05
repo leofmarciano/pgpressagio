@@ -1,0 +1,18 @@
+first_touch=on think=0ms tps=1273.301603 txn_avg_ms=3.141 update_ms=0.341 commit_ms=2.581
+first_touch=on think=1ms tps=1289.796013 txn_avg_ms=3.101 update_ms=0.346 commit_ms=1.350
+first_touch=on think=2ms tps=864.745893 txn_avg_ms=4.626 update_ms=0.640 commit_ms=1.114
+first_touch=on think=5ms tps=442.732923 txn_avg_ms=9.035 update_ms=0.849 commit_ms=1.529
+pressagio_gate_commit_registered 58066
+pressagio_gate_release_wait_ns 49489319000
+pressagio_gate_releases 58068
+pressagio_gate_first_touch_announced 58066
+pressagio_gate_first_touch_skipped 0
+first_touch=off think=0ms tps=1153.731812 txn_avg_ms=3.467 update_ms=0.440 commit_ms=2.747
+first_touch=off think=1ms tps=775.983297 txn_avg_ms=5.155 update_ms=0.569 commit_ms=2.998
+first_touch=off think=2ms tps=579.769215 txn_avg_ms=6.899 update_ms=0.729 commit_ms=3.300
+first_touch=off think=5ms tps=329.223427 txn_avg_ms=12.150 update_ms=1.143 commit_ms=4.129
+pressagio_gate_commit_registered 42578
+pressagio_gate_release_wait_ns 85007368000
+pressagio_gate_releases 42580
+pressagio_gate_first_touch_announced 0
+pressagio_gate_first_touch_skipped 0

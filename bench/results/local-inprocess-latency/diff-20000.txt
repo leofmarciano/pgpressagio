@@ -1,0 +1,3 @@
+{"steps":20000,"compared":80000,"mismatches":0,"local_answers":42693,"fills":32183}
+ℹ pass 1
+ℹ fail 0

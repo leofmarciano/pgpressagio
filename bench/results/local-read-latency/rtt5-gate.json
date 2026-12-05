@@ -1,0 +1,45 @@
+{
+  "achieved_ops": 2000.0,
+  "checked_reads": 49543,
+  "conns": 32,
+  "dist": "zipf:0.99",
+  "dropped": 0,
+  "errors": 0,
+  "first_stale": null,
+  "future_reads": 0,
+  "keys": 10000,
+  "label": "read-latency rtt=5ms gate",
+  "mode": "prepared",
+  "proxy_metrics_delta": {
+    "pressagio_gate_commit_direct": 0.0,
+    "pressagio_gate_commit_registered": 457.0,
+    "pressagio_gate_release_wait_ns": 937825000.0,
+    "pressagio_gate_releases": 457.0
+  },
+  "read_errors": 0,
+  "reads": {
+    "count": 39637,
+    "max_us": 13320.2,
+    "mean_us": 5387.6,
+    "p50_us": 5353.5,
+    "p90_us": 5431.3,
+    "p999_us": 8544.3,
+    "p99_us": 6111.2
+  },
+  "seconds": 20.0,
+  "stale_reads": 0,
+  "target_rate": 2000.0,
+  "timeouts": 0,
+  "ttl_ms": null,
+  "write_errors": 0,
+  "write_ratio": 0.01,
+  "writes": {
+    "count": 363,
+    "max_us": 44564.5,
+    "mean_us": 8406.5,
+    "p50_us": 8261.6,
+    "p90_us": 8658.9,
+    "p999_us": 44564.5,
+    "p99_us": 9994.2
+  }
+}

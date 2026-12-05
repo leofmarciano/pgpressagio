@@ -1,0 +1,40 @@
+{
+  "achieved_ops": 1845.0,
+  "checked_reads": 46499,
+  "conns": 32,
+  "dist": "zipf:0.99",
+  "dropped": 3073,
+  "errors": 34,
+  "first_stale": "key 3: read version 40 via host=127.0.0.1 port=21004 user=postgres password=pressagio dbname=base, but 41 was acknowledged before the read started",
+  "future_reads": 0,
+  "keys": 10000,
+  "label": "read-latency rtt=0ms pgpool",
+  "mode": "prepared",
+  "proxy_metrics_delta": {},
+  "read_errors": 0,
+  "reads": {
+    "count": 36593,
+    "max_us": 2527068.2,
+    "mean_us": 386980.1,
+    "p50_us": 168951.8,
+    "p90_us": 1011875.8,
+    "p999_us": 2516582.4,
+    "p99_us": 2438987.8
+  },
+  "seconds": 20.0,
+  "stale_reads": 17691,
+  "target_rate": 2000.0,
+  "timeouts": 16,
+  "ttl_ms": null,
+  "write_errors": 18,
+  "write_ratio": 0.01,
+  "writes": {
+    "count": 300,
+    "max_us": 11660165.1,
+    "mean_us": 1467545.3,
+    "p50_us": 360710.1,
+    "p90_us": 5318377.5,
+    "p999_us": 11660165.1,
+    "p99_us": 9797894.1
+  }
+}

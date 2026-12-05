@@ -1,0 +1,19 @@
+{
+  "agents": 20,
+  "checks_per_s": 994786.7198960732,
+  "cpu_per_pod_pct": 0.01945434962617499,
+  "heartbeats_seen": 29810222,
+  "hit_ratio": 0.9913639692256494,
+  "mode": "pods",
+  "pods": 10000,
+  "process_cpu_cores": 1.9454349626174992,
+  "reads_per_pod_per_s": 100,
+  "secs": 30,
+  "visibility_delay_ms": {
+    "max": 20.824063,
+    "p50": 0.286207,
+    "p99": 1.082367,
+    "p99.9": 3.991551,
+    "p99.99": 11.911167
+  }
+}

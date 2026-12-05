@@ -1,0 +1,3 @@
+{"mode":"gate","reads_per_request":1,"requests":30,"p50_ms":41.69,"p99_ms":42.38,"mean_ms":41.73,"retries":0,"hits":0,"draft_reads":0,"fills":0,"miss_wait_timeout":0,"verify_ok":0,"verify_fail":0}
+{"mode":"edge","reads_per_request":1,"requests":30,"p50_ms":47.06,"p99_ms":47.57,"mean_ms":47.07,"retries":0,"hits":0,"draft_reads":0,"fills":30,"miss_wait_timeout":30,"verify_ok":0,"verify_fail":0}
+{"mode":"draft","reads_per_request":1,"requests":30,"p50_ms":40.41,"p99_ms":40.68,"mean_ms":40.42,"retries":0,"hits":0,"draft_reads":30,"fills":0,"miss_wait_timeout":0,"verify_ok":30,"verify_fail":0}

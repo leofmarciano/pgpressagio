@@ -1,0 +1,11 @@
+pressagio_edge_chaos_dropped_frames 1503
+pressagio_edge_fills 32578547
+pressagio_edge_forwarded 9248170
+pressagio_edge_hits 58551757
+pressagio_edge_miss_cold 863217
+pressagio_edge_miss_context 7169745
+pressagio_edge_miss_fenced 10620
+pressagio_edge_miss_touched 30418916
+pressagio_edge_miss_wait_timeout 3218
+pressagio_edge_not_cacheable 5835672
+pressagio_edge_resyncs 2155

@@ -1,0 +1,16 @@
+{
+  "conns": 16,
+  "cpu_s": -0.0,
+  "label": "direct-conns-16",
+  "max_us": 13541.375,
+  "mean_us": 506.1718761153796,
+  "ops": 316036,
+  "ops_per_cpu_s": null,
+  "ops_per_s": 31600.60110295533,
+  "p50_us": 473.087,
+  "p90_us": 671.231,
+  "p999_us": 2844.671,
+  "p99_us": 1088.511,
+  "seconds": 10.000949,
+  "simple": false
+}

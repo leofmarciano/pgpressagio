@@ -1,0 +1,14 @@
+pressagio_edge_fills 2703605
+pressagio_edge_forwarded 273409
+pressagio_edge_hits 7395008
+pressagio_edge_lane0_resyncs 40
+pressagio_edge_lane1_resyncs 46
+pressagio_edge_lane2_resyncs 36
+pressagio_edge_miss_coalesced 1355297
+pressagio_edge_miss_cold 6141
+pressagio_edge_miss_context 38345
+pressagio_edge_miss_fenced 4915
+pressagio_edge_miss_queued 0
+pressagio_edge_miss_touched 2919858
+pressagio_edge_miss_wait_timeout 585
+pressagio_edge_waits 22102

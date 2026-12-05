@@ -1,0 +1,301 @@
+   Compiling pressagio-edge v0.1.0 (crates/pressagio-edge)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 5.95s
+     Running benches/backpack.rs (target/release/deps/backpack-779673efdeab91a2)
+Benchmarking backpack/seal_8x200B
+Benchmarking backpack/seal_8x200B: Warming up for 1.0000 s
+Benchmarking backpack/seal_8x200B: Collecting 100 samples in estimated 3.0311 s (288k iterations)
+Benchmarking backpack/seal_8x200B: Analyzing
+backpack/seal_8x200B    time:   [10.080 µs 10.452 µs 10.945 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  1 (1.00%) high mild
+  4 (4.00%) high severe
+
+Benchmarking backpack/open_8x200B
+Benchmarking backpack/open_8x200B: Warming up for 1.0000 s
+Benchmarking backpack/open_8x200B: Collecting 100 samples in estimated 3.0036 s (813k iterations)
+Benchmarking backpack/open_8x200B: Analyzing
+backpack/open_8x200B    time:   [3.5651 µs 3.6172 µs 3.6888 µs]
+Found 7 outliers among 100 measurements (7.00%)
+  3 (3.00%) high mild
+  4 (4.00%) high severe
+
+     Running benches/core.rs (target/release/deps/core-77659a1dab34cb0f)
+Benchmarking core/token_all
+Benchmarking core/token_all: Warming up for 1.0000 s
+Benchmarking core/token_all: Collecting 100 samples in estimated 3.0000 s (26M iterations)
+Benchmarking core/token_all: Analyzing
+core/token_all          time:   [115.64 ns 116.25 ns 116.84 ns]
+Found 9 outliers among 100 measurements (9.00%)
+  1 (1.00%) low mild
+  4 (4.00%) high mild
+  4 (4.00%) high severe
+
+Benchmarking core/token_pk
+Benchmarking core/token_pk: Warming up for 1.0000 s
+Benchmarking core/token_pk: Collecting 100 samples in estimated 3.0005 s (20M iterations)
+Benchmarking core/token_pk: Analyzing
+core/token_pk           time:   [146.00 ns 147.27 ns 148.77 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high severe
+
+Benchmarking core/exact_top2_100k
+Benchmarking core/exact_top2_100k: Warming up for 1.0000 s
+Benchmarking core/exact_top2_100k: Collecting 100 samples in estimated 3.0002 s (37M iterations)
+Benchmarking core/exact_top2_100k: Analyzing
+core/exact_top2_100k    time:   [91.996 ns 97.934 ns 104.66 ns]
+Found 8 outliers among 100 measurements (8.00%)
+  5 (5.00%) high mild
+  3 (3.00%) high severe
+
+Benchmarking core/exact_bump_100k
+Benchmarking core/exact_bump_100k: Warming up for 1.0000 s
+Benchmarking core/exact_bump_100k: Collecting 100 samples in estimated 3.0002 s (36M iterations)
+Benchmarking core/exact_bump_100k: Analyzing
+core/exact_bump_100k    time:   [94.939 ns 102.32 ns 112.51 ns]
+Found 4 outliers among 100 measurements (4.00%)
+  3 (3.00%) high mild
+  1 (1.00%) high severe
+
+Benchmarking core/sketch_get
+Benchmarking core/sketch_get: Warming up for 1.0000 s
+Benchmarking core/sketch_get: Collecting 100 samples in estimated 3.0000 s (545M iterations)
+Benchmarking core/sketch_get: Analyzing
+core/sketch_get         time:   [4.3641 ns 4.5533 ns 4.7941 ns]
+Found 10 outliers among 100 measurements (10.00%)
+  8 (8.00%) high mild
+  2 (2.00%) high severe
+
+Benchmarking core/sketch_bump
+Benchmarking core/sketch_bump: Warming up for 1.0000 s
+Benchmarking core/sketch_bump: Collecting 100 samples in estimated 3.0000 s (743M iterations)
+Benchmarking core/sketch_bump: Analyzing
+core/sketch_bump        time:   [3.7368 ns 3.8786 ns 4.0865 ns]
+Found 12 outliers among 100 measurements (12.00%)
+  4 (4.00%) high mild
+  8 (8.00%) high severe
+
+Benchmarking core/e3_check_serve/1
+Benchmarking core/e3_check_serve/1: Warming up for 1.0000 s
+Benchmarking core/e3_check_serve/1: Collecting 100 samples in estimated 3.0006 s (18M iterations)
+Benchmarking core/e3_check_serve/1: Analyzing
+core/e3_check_serve/1   time:   [164.68 ns 168.65 ns 173.19 ns]
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+Benchmarking core/e3_check_serve/4
+Benchmarking core/e3_check_serve/4: Warming up for 1.0000 s
+Benchmarking core/e3_check_serve/4: Collecting 100 samples in estimated 3.0002 s (15M iterations)
+Benchmarking core/e3_check_serve/4: Analyzing
+core/e3_check_serve/4   time:   [186.47 ns 187.69 ns 189.15 ns]
+Benchmarking core/e3_check_serve/16
+Benchmarking core/e3_check_serve/16: Warming up for 1.0000 s
+Benchmarking core/e3_check_serve/16: Collecting 100 samples in estimated 3.0013 s (9.6M iterations)
+Benchmarking core/e3_check_serve/16: Analyzing
+core/e3_check_serve/16  time:   [319.21 ns 334.63 ns 359.45 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high severe
+
+Benchmarking core/certify_8_items
+Benchmarking core/certify_8_items: Warming up for 1.0000 s
+Benchmarking core/certify_8_items: Collecting 100 samples in estimated 3.0023 s (2.0M iterations)
+Benchmarking core/certify_8_items: Analyzing
+core/certify_8_items    time:   [1.5319 µs 1.5720 µs 1.6440 µs]
+Found 6 outliers among 100 measurements (6.00%)
+  2 (2.00%) high mild
+  4 (4.00%) high severe
+
+Benchmarking core/sequencer_register_resolve
+Benchmarking core/sequencer_register_resolve: Warming up for 1.0000 s
+Benchmarking core/sequencer_register_resolve: Collecting 100 samples in estimated 3.0007 s (19M iterations)
+Benchmarking core/sequencer_register_resolve: Analyzing
+core/sequencer_register_resolve
+                        time:   [164.48 ns 168.66 ns 173.83 ns]
+Found 11 outliers among 100 measurements (11.00%)
+  4 (4.00%) high mild
+  7 (7.00%) high severe
+
+Benchmarking core/sequencer_heartbeat
+Benchmarking core/sequencer_heartbeat: Warming up for 1.0000 s
+Benchmarking core/sequencer_heartbeat: Collecting 100 samples in estimated 3.0000 s (80M iterations)
+Benchmarking core/sequencer_heartbeat: Analyzing
+core/sequencer_heartbeat
+                        time:   [35.624 ns 36.687 ns 38.613 ns]
+Found 5 outliers among 100 measurements (5.00%)
+  4 (4.00%) high mild
+  1 (1.00%) high severe
+
+     Running benches/edge.rs (target/release/deps/edge-4528753147f9bade)
+Benchmarking edge/cache_key_full_material
+Benchmarking edge/cache_key_full_material: Warming up for 1.0000 s
+Benchmarking edge/cache_key_full_material: Collecting 100 samples in estimated 3.0025 s (2.3M iterations)
+Benchmarking edge/cache_key_full_material: Analyzing
+edge/cache_key_full_material
+                        time:   [1.2708 µs 1.2756 µs 1.2826 µs]
+Found 7 outliers among 100 measurements (7.00%)
+  2 (2.00%) high mild
+  5 (5.00%) high severe
+
+Benchmarking edge/check
+Benchmarking edge/check: Warming up for 1.0000 s
+Benchmarking edge/check: Collecting 100 samples in estimated 3.0001 s (98M iterations)
+Benchmarking edge/check: Analyzing
+edge/check              time:   [29.374 ns 29.687 ns 30.193 ns]
+Found 7 outliers among 100 measurements (7.00%)
+  3 (3.00%) low mild
+  1 (1.00%) high mild
+  3 (3.00%) high severe
+
+Benchmarking edge/cacheable_memo_hit
+Benchmarking edge/cacheable_memo_hit: Warming up for 1.0000 s
+Benchmarking edge/cacheable_memo_hit: Collecting 100 samples in estimated 3.0000 s (195M iterations)
+Benchmarking edge/cacheable_memo_hit: Analyzing
+edge/cacheable_memo_hit time:   [15.465 ns 15.655 ns 15.871 ns]
+Found 9 outliers among 100 measurements (9.00%)
+  6 (6.00%) high mild
+  3 (3.00%) high severe
+
+Benchmarking edge/hit_decision
+Benchmarking edge/hit_decision: Warming up for 1.0000 s
+Benchmarking edge/hit_decision: Collecting 100 samples in estimated 3.0030 s (2.2M iterations)
+Benchmarking edge/hit_decision: Analyzing
+edge/hit_decision       time:   [1.3608 µs 1.3689 µs 1.3790 µs]
+Found 6 outliers among 100 measurements (6.00%)
+  2 (2.00%) high mild
+  4 (4.00%) high severe
+
+     Running benches/pgwire.rs (target/release/deps/pgwire-b9c9d2b343b85bc3)
+Benchmarking pgwire/frame_bind_execute_sync
+Benchmarking pgwire/frame_bind_execute_sync: Warming up for 1.0000 s
+Benchmarking pgwire/frame_bind_execute_sync: Collecting 100 samples in estimated 3.0002 s (75M iterations)
+Benchmarking pgwire/frame_bind_execute_sync: Analyzing
+pgwire/frame_bind_execute_sync
+                        time:   [41.159 ns 41.715 ns 42.409 ns]
+Found 6 outliers among 100 measurements (6.00%)
+  4 (4.00%) high mild
+  2 (2.00%) high severe
+
+Benchmarking pgwire/decode_bind_execute_sync
+Benchmarking pgwire/decode_bind_execute_sync: Warming up for 1.0000 s
+Benchmarking pgwire/decode_bind_execute_sync: Collecting 100 samples in estimated 3.0000 s (36M iterations)
+Benchmarking pgwire/decode_bind_execute_sync: Analyzing
+pgwire/decode_bind_execute_sync
+                        time:   [92.082 ns 93.539 ns 95.049 ns]
+
+Benchmarking pgwire/decode_parse
+Benchmarking pgwire/decode_parse: Warming up for 1.0000 s
+Benchmarking pgwire/decode_parse: Collecting 100 samples in estimated 3.0000 s (42M iterations)
+Benchmarking pgwire/decode_parse: Analyzing
+pgwire/decode_parse     time:   [80.172 ns 82.252 ns 84.561 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) low mild
+  2 (2.00%) high mild
+
+Benchmarking pgwire/encode_group
+Benchmarking pgwire/encode_group: Warming up for 1.0000 s
+Benchmarking pgwire/encode_group: Collecting 100 samples in estimated 3.0000 s (268M iterations)
+Benchmarking pgwire/encode_group: Analyzing
+pgwire/encode_group     time:   [10.727 ns 10.818 ns 10.910 ns]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+     Running benches/proto.rs (target/release/deps/proto-52b97d6e9660f075)
+Benchmarking proto/encode_heartbeat
+Benchmarking proto/encode_heartbeat: Warming up for 1.0000 s
+Benchmarking proto/encode_heartbeat: Collecting 100 samples in estimated 3.0000 s (324M iterations)
+Benchmarking proto/encode_heartbeat: Analyzing
+proto/encode_heartbeat  time:   [9.9842 ns 10.257 ns 10.591 ns]
+Found 12 outliers among 100 measurements (12.00%)
+  9 (9.00%) high mild
+  3 (3.00%) high severe
+
+Benchmarking proto/decode_heartbeat
+Benchmarking proto/decode_heartbeat: Warming up for 1.0000 s
+Benchmarking proto/decode_heartbeat: Collecting 100 samples in estimated 3.0000 s (156M iterations)
+Benchmarking proto/decode_heartbeat: Analyzing
+proto/decode_heartbeat  time:   [18.131 ns 18.492 ns 18.906 ns]
+Found 7 outliers among 100 measurements (7.00%)
+  5 (5.00%) high mild
+  2 (2.00%) high severe
+
+Benchmarking proto/encode_omen_8_tokens
+Benchmarking proto/encode_omen_8_tokens: Warming up for 1.0000 s
+Benchmarking proto/encode_omen_8_tokens: Collecting 100 samples in estimated 3.0001 s (216M iterations)
+Benchmarking proto/encode_omen_8_tokens: Analyzing
+proto/encode_omen_8_tokens
+                        time:   [11.757 ns 11.872 ns 12.013 ns]
+Found 7 outliers among 100 measurements (7.00%)
+  3 (3.00%) high mild
+  4 (4.00%) high severe
+
+Benchmarking proto/decode_omen_8_tokens
+Benchmarking proto/decode_omen_8_tokens: Warming up for 1.0000 s
+Benchmarking proto/decode_omen_8_tokens: Collecting 100 samples in estimated 3.0001 s (117M iterations)
+Benchmarking proto/decode_omen_8_tokens: Analyzing
+proto/decode_omen_8_tokens
+                        time:   [24.927 ns 25.090 ns 25.277 ns]
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) high mild
+  1 (1.00%) high severe
+
+     Running benches/shm.rs (target/release/deps/shm-e446e45cb92be229)
+Benchmarking shm/touch_get
+Benchmarking shm/touch_get: Warming up for 1.0000 s
+Benchmarking shm/touch_get: Collecting 100 samples in estimated 3.0000 s (711M iterations)
+Benchmarking shm/touch_get: Analyzing
+shm/touch_get           time:   [4.5832 ns 5.0909 ns 5.7481 ns]
+Found 10 outliers among 100 measurements (10.00%)
+  9 (9.00%) high mild
+  1 (1.00%) high severe
+
+Benchmarking shm/touch_bump
+Benchmarking shm/touch_bump: Warming up for 1.0000 s
+Benchmarking shm/touch_bump: Collecting 100 samples in estimated 3.0000 s (573M iterations)
+Benchmarking shm/touch_bump: Analyzing
+shm/touch_bump          time:   [4.1607 ns 4.2109 ns 4.2698 ns]
+Found 7 outliers among 100 measurements (7.00%)
+  3 (3.00%) high mild
+  4 (4.00%) high severe
+
+Benchmarking shm/check_4_tokens
+Benchmarking shm/check_4_tokens: Warming up for 1.0000 s
+Benchmarking shm/check_4_tokens: Collecting 100 samples in estimated 3.0005 s (22M iterations)
+Benchmarking shm/check_4_tokens: Analyzing
+shm/check_4_tokens      time:   [140.12 ns 145.65 ns 156.82 ns]
+Found 4 outliers among 100 measurements (4.00%)
+  1 (1.00%) high mild
+  3 (3.00%) high severe
+
+     Running benches/sql.rs (target/release/deps/sql-0b39ddcfe7e7547f)
+Benchmarking sql/classify_cold_read
+Benchmarking sql/classify_cold_read: Warming up for 1.0000 s
+Benchmarking sql/classify_cold_read: Collecting 100 samples in estimated 3.1058 s (136k iterations)
+Benchmarking sql/classify_cold_read: Analyzing
+sql/classify_cold_read  time:   [14.343 µs 14.570 µs 14.852 µs]
+Found 18 outliers among 100 measurements (18.00%)
+  1 (1.00%) high mild
+  17 (17.00%) high severe
+
+Benchmarking sql/classify_cold_write
+Benchmarking sql/classify_cold_write: Warming up for 1.0000 s
+Benchmarking sql/classify_cold_write: Collecting 100 samples in estimated 3.0020 s (258k iterations)
+Benchmarking sql/classify_cold_write: Analyzing
+sql/classify_cold_write time:   [11.839 µs 12.067 µs 12.359 µs]
+Found 19 outliers among 100 measurements (19.00%)
+  1 (1.00%) high mild
+  18 (18.00%) high severe
+
+Benchmarking sql/recognize_cold
+Benchmarking sql/recognize_cold: Warming up for 1.0000 s
+Benchmarking sql/recognize_cold: Collecting 100 samples in estimated 3.0103 s (520k iterations)
+Benchmarking sql/recognize_cold: Analyzing
+sql/recognize_cold      time:   [5.6223 µs 5.6413 µs 5.6658 µs]
+Found 6 outliers among 100 measurements (6.00%)
+  3 (3.00%) high mild
+  3 (3.00%) high severe
+
+Benchmarking sql/q1_tokens
+Benchmarking sql/q1_tokens: Warming up for 1.0000 s
+Benchmarking sql/q1_tokens: Collecting 100 samples in estimated 3.0014 s (8.0M iterations)
+Benchmarking sql/q1_tokens: Analyzing
+sql/q1_tokens           time:   [391.64 ns 396.22 ns 401.67 ns]
+
+done

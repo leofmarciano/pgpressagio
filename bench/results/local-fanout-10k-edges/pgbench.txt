@@ -1,0 +1,15 @@
+pgbench (16.13 (Homebrew), server 18.7 (Debian 18.7-1.pgdg13+5))
+transaction type: /tmp/prs-b8m7/full/w.sql
+scaling factor: 1
+query mode: simple
+number of clients: 8
+number of threads: 4
+maximum number of tries: 1
+duration: 35 s
+number of transactions actually processed: 35217
+number of failed transactions: 0 (0.000%)
+latency average = 6.812 ms
+latency stddev = 10.284 ms
+rate limit schedule lag: avg 2.784 (max 154.270) ms
+initial connection time = 40.647 ms
+tps = 1007.247134 (without initial connection time)

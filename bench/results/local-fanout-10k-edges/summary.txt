@@ -1,0 +1,45 @@
+agents=20 pods=10000 writes=1000 secs=30 reads_per_pod=100 wall=36
+{
+  "agents": 20,
+  "checks_per_s": 994786.7198960732,
+  "cpu_per_pod_pct": 0.01945434962617499,
+  "heartbeats_seen": 29810222,
+  "hit_ratio": 0.9913639692256494,
+  "mode": "pods",
+  "pods": 10000,
+  "process_cpu_cores": 1.9454349626174992,
+  "reads_per_pod_per_s": 100,
+  "secs": 30,
+  "visibility_delay_ms": {
+    "max": 20.824063,
+    "p50": 0.286207,
+    "p99": 1.082367,
+    "p99.9": 3.991551,
+    "p99.99": 11.911167
+  }
+}
+number of transactions actually processed: 35217
+tps = 1007.247134 (without initial connection time)
+relay-1 egress 6.33 MB/s
+relay-2 egress 6.33 MB/s
+SEQ cpu 18.4 %
+GATE cpu 12.2 %
+RELAY1 cpu 45.0 %
+RELAY2 cpu 44.8 %
+agent cpu avg 8.74 % max 8.78 %
+agent-1 pressagio_edge_resyncs 0
+agent-1 pressagio_edge_upstream_joins 2
+agent-1 pressagio_edge_duplicate_frames 181932
+agent-1 pressagio_edge_merge_gaps 0
+agent-1 pressagio_edge_frames 181932
+agent-20 pressagio_edge_resyncs 0
+agent-20 pressagio_edge_upstream_joins 2
+agent-20 pressagio_edge_duplicate_frames 181725
+agent-20 pressagio_edge_merge_gaps 0
+agent-20 pressagio_edge_frames 181726
+relay-1 pressagio_relay_cuts 0
+relay-1 pressagio_relay_frames 184044
+relay-1 pressagio_relay_subscribers 20
+relay-2 pressagio_relay_cuts 0
+relay-2 pressagio_relay_frames 184074
+relay-2 pressagio_relay_subscribers 20
