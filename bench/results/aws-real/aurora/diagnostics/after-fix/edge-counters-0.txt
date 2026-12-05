@@ -1,0 +1,9 @@
+pressagio_edge_sessions 1
+pressagio_edge_upstream_joins 1
+pressagio_edge_frames 12869
+pressagio_edge_pings 537
+pressagio_edge_subscribed 1
+pressagio_edge_epoch 4
+pressagio_edge_closed 58772267
+pressagio_edge_applied_through 58772267
+pressagio_edge_floor 58759400

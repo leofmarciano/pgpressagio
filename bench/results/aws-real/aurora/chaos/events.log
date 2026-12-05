@@ -1,0 +1,23 @@
+03:15:09 checker started (420 s, 2000 ops/s, 32 conns, 1000 keys, Zipf 1.1, 5 % writes)
+03:16:41 reboot-db-instance pressagio-bench-writer
+rebooting
+03:16:43 writer status: rebooting
+03:16:53 gate process exited; restarting it (supervisor action)
+{"started": "gate", "pid": 12870, "ready": true}
+03:17:36 writer status: available
+03:22:16 gate restarts: 1
+pressagio-gate: epoch 2 fenced; waiting 1016 ms for the previous lease
+pressagio-gate: epoch 2 serving on 0.0.0.0:6543 (stream 0.0.0.0:7432), tau 250 us, leads [8] (auto)
+pressagio-gate: class 0: no cached reads for 30 s; lead -> 0
+pressagio-gate: TRIPWIRE: transaction 9343 changed tracked tables ["public.items"] without an announced omen; starting a new epoch
+pressagio-gate: forced epoch change to 3
+pressagio-gate: class 0: no cached reads for 30 s; lead -> 0
+pressagio-gate: class 0: no cached reads for 30 s; lead -> 0
+pressagio-gate: class 0: no cached reads for 30 s; lead -> 0
+pressagio-gate: control connection ended: connection closed; exiting
+pressagio-gate: waiting for the database: error connecting to server
+pressagio-gate: waiting for the database: error connecting to server
+pressagio-gate: waiting for the database: db error
+pressagio-gate: waiting for the database: db error
+pressagio-gate: epoch 4 fenced; waiting 1016 ms for the previous lease
+pressagio-gate: epoch 4 serving on 0.0.0.0:6543 (stream 0.0.0.0:7432), tau 250 us, leads [8] (auto)

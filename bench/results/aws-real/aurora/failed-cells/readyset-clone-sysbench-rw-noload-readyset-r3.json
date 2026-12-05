@@ -1,0 +1,125 @@
+{
+ "t_start_ms": 1796506369949,
+ "t_end_ms": 1796506399973,
+ "queries": null,
+ "qps": null,
+ "transactions": null,
+ "tps": null,
+ "errors": null,
+ "reconnects": null,
+ "lat_min_ms": null,
+ "lat_avg_ms": null,
+ "lat_max_ms": null,
+ "lat_p95_ms": null,
+ "per_second_qps": [],
+ "db_delta": {
+  "xact_commit": 38549,
+  "xact_rollback": 4868424,
+  "blks_hit": 1454436,
+  "blks_read": 42,
+  "tup_returned": 2947400,
+  "tup_fetched": 386613,
+  "tup_updated": 25716,
+  "tup_inserted": 30,
+  "tup_deleted": 30
+ },
+ "db_top_statements": [
+  {
+   "query": "UPDATE kv SET ver = ver + $2 WHERE id = $1 RETURNING ver",
+   "calls": 23206,
+   "total_ms": 1561.8,
+   "rows": 23206,
+   "shared_blks_hit": 119553,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0673
+  },
+  {
+   "query": "SELECT name, setting FROM pg_settings WHERE name IN ($1, $2)",
+   "calls": 41,
+   "total_ms": 73.5,
+   "rows": 82,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 1.7927
+  },
+  {
+   "query": "SELECT pg_current_wal_flush_lsn()::text",
+   "calls": 1171,
+   "total_ms": 28.8,
+   "rows": 1171,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0246
+  },
+  {
+   "query": "SELECT viewname, md5(pg_get_viewdef($1 || viewname)::text) FROM pg_views WHERE schemaname = $2 ORDER BY viewname",
+   "calls": 2,
+   "total_ms": 27.1,
+   "rows": 130,
+   "shared_blks_hit": 520,
+   "shared_blks_read": 0,
+   "mean_ms": 13.55
+  },
+  {
+   "query": "SELECT f.oid, md5(n.nspname || $1 || f.proname || $2 || f.provolatile::text || $3 || f.prosecdef::text || $4 || coalesce(string_agg( DISTINCT d.refclassid::text",
+   "calls": 20,
+   "total_ms": 14.1,
+   "rows": 160,
+   "shared_blks_hit": 2439,
+   "shared_blks_read": 0,
+   "mean_ms": 0.705
+  },
+  {
+   "query": "---- DO $$ BEGIN IF readyset.is_pre14() THEN CREATE TABLE IF NOT EXISTS readyset.ddl_replication_log AS WITH t (ddl) AS (VALUES ('')) SELECT * FROM t; ALTER TAB",
+   "calls": 1,
+   "total_ms": 5.2,
+   "rows": 0,
+   "shared_blks_hit": 141,
+   "shared_blks_read": 0,
+   "mean_ms": 5.2
+  },
+  {
+   "query": "SELECT aurora_get_dirsize($1)",
+   "calls": 42,
+   "total_ms": 4.1,
+   "rows": 42,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0976
+  },
+  {
+   "query": "select estimated_fixed_memory from apg_aco_get_estimated_memory($1)",
+   "calls": 21,
+   "total_ms": 3.9,
+   "rows": 21,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.1857
+  }
+ ],
+ "checker": {
+  "checked_reads": 210794,
+  "stale_reads": 54394,
+  "future_reads": 0,
+  "errors": 0,
+  "timeouts": 0,
+  "reads": {
+   "count": 205383,
+   "max_us": 1234174.0,
+   "mean_us": 2547.1,
+   "p50_us": 240.1,
+   "p90_us": 328.2,
+   "p999_us": 205389.8,
+   "p99_us": 86769.7
+  },
+  "writes": {
+   "count": 22617,
+   "max_us": 1177550.8,
+   "mean_us": 4517.7,
+   "p50_us": 2140.2,
+   "p90_us": 2637.8,
+   "p999_us": 209715.2,
+   "p99_us": 93782.0
+  }
+ }
+}

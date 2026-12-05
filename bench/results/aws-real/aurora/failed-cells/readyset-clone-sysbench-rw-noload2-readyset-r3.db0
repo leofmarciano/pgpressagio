@@ -1,0 +1,1 @@
+{"xact_commit" : 40977038, "xact_rollback" : 6094505, "blks_hit" : 505736599, "blks_read" : 3528191, "tup_returned" : 2187260136, "tup_fetched" : 2085069024, "tup_updated" : 3158101, "tup_inserted" : 1461881, "tup_deleted" : 1461856}

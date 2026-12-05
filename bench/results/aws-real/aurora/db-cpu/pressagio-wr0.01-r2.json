@@ -1,0 +1,327 @@
+{
+ "achieved_ops": 8000.0,
+ "checked_reads": 2132447,
+ "conns": 64,
+ "dist": "zipf:0.99",
+ "dropped": 6112,
+ "errors": 0,
+ "first_stale": null,
+ "future_reads": 0,
+ "keys": 100000,
+ "label": "db-cpu pressagio writes=0.01 run 2",
+ "max_write_gap_ms": 140,
+ "mode": "prepared",
+ "proxy_metrics_delta": {
+  "pressagio_edge_backpack_hits": 0.0,
+  "pressagio_edge_fills": 92901.0,
+  "pressagio_edge_forwarded": 21697.0,
+  "pressagio_edge_hits": 2039546.0,
+  "pressagio_edge_miss_coalesced": 2100.0,
+  "pressagio_edge_miss_cold": 72275.0,
+  "pressagio_edge_miss_context": 0.0,
+  "pressagio_edge_miss_fenced": 47.0,
+  "pressagio_edge_miss_queued": 0.0,
+  "pressagio_edge_miss_touched": 16286.0,
+  "pressagio_edge_miss_wait_skipped": 4937.0,
+  "pressagio_edge_miss_wait_timeout": 247.0,
+  "pressagio_edge_not_cacheable": 0.0,
+  "pressagio_edge_refresh_dropped": 3309.0,
+  "pressagio_edge_refresh_indexed": 63453.0,
+  "pressagio_edge_refresh_ready": 13940.0,
+  "pressagio_edge_refresh_rejected": 1143.0,
+  "pressagio_edge_refresh_scheduled": 13951.0,
+  "pressagio_edge_refreshes": 9269.0,
+  "pressagio_edge_resyncs": 0.0,
+  "pressagio_edge_waited_hits": 1984.0,
+  "pressagio_edge_waits": 2928.0,
+  "pressagio_gate_class_lead_bound{class=\"0\"}": 0.0,
+  "pressagio_gate_class_lead_floor{class=\"0\"}": 0.0,
+  "pressagio_gate_commit_direct": 0.0,
+  "pressagio_gate_commit_registered": 21441.0,
+  "pressagio_gate_lead_below_floor": 0.0,
+  "pressagio_gate_lead_changes": 0.0,
+  "pressagio_gate_lead_idle_zero": 0.0,
+  "pressagio_gate_lead_raised": 0.0,
+  "pressagio_gate_release_wait_ns": 14743789435.0,
+  "pressagio_gate_releases": 21442.0
+ },
+ "read_errors": 0,
+ "reads": {
+  "count": 1900819,
+  "max_us": 39977.0,
+  "mean_us": 103.7,
+  "p50_us": 71.7,
+  "p90_us": 91.6,
+  "p999_us": 2480.1,
+  "p99_us": 629.2
+ },
+ "seconds": 240.0,
+ "stale_reads": 0,
+ "target_rate": 8000.0,
+ "timeouts": 0,
+ "ttl_ms": null,
+ "write_errors": 0,
+ "write_ratio": 0.01,
+ "write_stalls": [
+  {
+   "end_unix_ms": 1796439027714,
+   "gap_ms": 106
+  },
+  {
+   "end_unix_ms": 1796439050828,
+   "gap_ms": 111
+  },
+  {
+   "end_unix_ms": 1796439051437,
+   "gap_ms": 104
+  },
+  {
+   "end_unix_ms": 1796439062453,
+   "gap_ms": 140
+  },
+  {
+   "end_unix_ms": 1796439082516,
+   "gap_ms": 121
+  },
+  {
+   "end_unix_ms": 1796439133594,
+   "gap_ms": 127
+  },
+  {
+   "end_unix_ms": 1796439137191,
+   "gap_ms": 102
+  },
+  {
+   "end_unix_ms": 1796439159608,
+   "gap_ms": 102
+  },
+  {
+   "end_unix_ms": 1796439168991,
+   "gap_ms": 113
+  },
+  {
+   "end_unix_ms": 1796439182393,
+   "gap_ms": 120
+  },
+  {
+   "end_unix_ms": 1796439195305,
+   "gap_ms": 117
+  },
+  {
+   "end_unix_ms": 1796439198517,
+   "gap_ms": 104
+  },
+  {
+   "end_unix_ms": 1796439228516,
+   "gap_ms": 100
+  },
+  {
+   "end_unix_ms": 1796439230845,
+   "gap_ms": 106
+  },
+  {
+   "end_unix_ms": 1796439270185,
+   "gap_ms": 102
+  },
+  {
+   "end_unix_ms": 1796439280090,
+   "gap_ms": 102
+  }
+ ],
+ "writes": {
+  "count": 19181,
+  "max_us": 26509.3,
+  "mean_us": 4105.5,
+  "p50_us": 3862.5,
+  "p90_us": 4612.1,
+  "p999_us": 15769.6,
+  "p99_us": 9003.0
+ },
+ "t_start_ms": 1796439014984,
+ "t_end_ms": 1796439285287,
+ "exit": 0,
+ "hit_pct_start": 99.1,
+ "hit_pct_end": 94.7,
+ "db_delta": {
+  "xact_commit": 144625,
+  "xact_rollback": 14,
+  "blks_hit": 7225527,
+  "blks_read": 0,
+  "tup_returned": 4702955,
+  "tup_fetched": 3126688,
+  "tup_updated": 22998,
+  "tup_inserted": 0,
+  "tup_deleted": 0
+ },
+ "db_top_statements": [
+  {
+   "query": "UPDATE kv SET ver = ver + $2 WHERE id = $1 RETURNING ver",
+   "calls": 21441,
+   "total_ms": 23448.7,
+   "rows": 21441,
+   "shared_blks_hit": 219151,
+   "shared_blks_read": 0,
+   "mean_ms": 1.0936
+  },
+  {
+   "query": "SELECT lsn::text, xid::text::int8, data FROM pg_logical_slot_get_changes($1, $2, $3, $4, $5, $6, $7)",
+   "calls": 2377,
+   "total_ms": 12915.7,
+   "rows": 67530,
+   "shared_blks_hit": 706787,
+   "shared_blks_read": 0,
+   "mean_ms": 5.4336
+  },
+  {
+   "query": "SELECT quote_ident(n.nspname) || $1 || quote_ident(r.relname), t.id FROM pressagio.tracked t JOIN pg_class r ON r.oid = t.root OR coalesce(pg_partition_root(r.o",
+   "calls": 2377,
+   "total_ms": 4675.1,
+   "rows": 21393,
+   "shared_blks_hit": 3434765,
+   "shared_blks_read": 0,
+   "mean_ms": 1.9668
+  },
+  {
+   "query": "SELECT ver FROM kv WHERE id = $1",
+   "calls": 102170,
+   "total_ms": 2062.9,
+   "rows": 102170,
+   "shared_blks_hit": 310515,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0202
+  },
+  {
+   "query": "SELECT pg_backend_pid(), (extract($1 from a.backend_start) * $2)::int8, current_setting($3, $4) FROM pg_stat_activity a WHERE a.pid = pg_backend_pid()",
+   "calls": 129,
+   "total_ms": 993.0,
+   "rows": 129,
+   "shared_blks_hit": 129,
+   "shared_blks_read": 0,
+   "mean_ms": 7.6977
+  },
+  {
+   "query": "SET CONSTRAINTS ALL IMMEDIATE",
+   "calls": 21441,
+   "total_ms": 452.0,
+   "rows": 0,
+   "shared_blks_hit": 21441,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0211
+  },
+  {
+   "query": "SELECT set_config($1, $2, $3)",
+   "calls": 21443,
+   "total_ms": 140.5,
+   "rows": 21443,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0066
+  },
+  {
+   "query": "SELECT pg_advisory_lock_shared($1::int8)",
+   "calls": 129,
+   "total_ms": 131.4,
+   "rows": 129,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 1.0186
+  }
+ ],
+ "cache_metrics_delta": {
+  "pressagio_edge_sessions": 129.0,
+  "pressagio_edge_groups": 2154147.0,
+  "pressagio_edge_hits": 2039546.0,
+  "pressagio_edge_miss_cold": 72276.0,
+  "pressagio_edge_miss_touched": 16286.0,
+  "pressagio_edge_miss_fenced": 47.0,
+  "pressagio_edge_miss_wait_timeout": 247.0,
+  "pressagio_edge_miss_wait_skipped": 4937.0,
+  "pressagio_edge_waits": 2928.0,
+  "pressagio_edge_waited_hits": 1984.0,
+  "pressagio_edge_refresh_indexed": 63453.0,
+  "pressagio_edge_refresh_scheduled": 13951.0,
+  "pressagio_edge_refresh_ready": 13940.0,
+  "pressagio_edge_refreshes": 9269.0,
+  "pressagio_edge_refresh_rejected": 1143.0,
+  "pressagio_edge_refresh_dropped": 3309.0,
+  "pressagio_edge_fills": 92901.0,
+  "pressagio_edge_miss_coalesced": 2100.0,
+  "pressagio_edge_fill_rejected": 1.0,
+  "pressagio_edge_forwarded": 21699.0,
+  "pressagio_edge_analyze_requests": 16.0,
+  "pressagio_edge_probes": 129.0,
+  "pressagio_edge_frames": 1103865.0,
+  "pressagio_edge_pings": 45094.0,
+  "pressagio_edge_fill_cost_ns": -11749.0,
+  "pressagio_edge_closed": 1082424.0,
+  "pressagio_edge_applied_through": 1082424.0,
+  "pressagio_edge_cache_entries": 72261.0,
+  "pressagio_edge_cache_bytes": 14307678.0
+ },
+ "cache_metrics_end": {
+  "pressagio_edge_sessions": 375.0,
+  "pressagio_edge_groups": 4946092.0,
+  "pressagio_edge_hits": 4681957.0,
+  "pressagio_edge_miss_cold": 174800.0,
+  "pressagio_edge_miss_touched": 33423.0,
+  "pressagio_edge_miss_context": 0.0,
+  "pressagio_edge_miss_fenced": 138.0,
+  "pressagio_edge_miss_wait_timeout": 522.0,
+  "pressagio_edge_miss_wait_skipped": 12029.0,
+  "pressagio_edge_waits": 13271.0,
+  "pressagio_edge_waited_hits": 8494.0,
+  "pressagio_edge_refresh_indexed": 163581.0,
+  "pressagio_edge_fill_not_replayable": 667.0,
+  "pressagio_edge_refresh_scheduled": 27078.0,
+  "pressagio_edge_refresh_ready": 27056.0,
+  "pressagio_edge_refreshes": 19440.0,
+  "pressagio_edge_refresh_rejected": 1143.0,
+  "pressagio_edge_refresh_dropped": 6254.0,
+  "pressagio_edge_fills": 219114.0,
+  "pressagio_edge_miss_coalesced": 4541.0,
+  "pressagio_edge_miss_queued": 6.0,
+  "pressagio_edge_fill_rejected": 2.0,
+  "pressagio_edge_not_cacheable": 0.0,
+  "pressagio_edge_forwarded": 45019.0,
+  "pressagio_edge_lazy_begin": 0.0,
+  "pressagio_edge_lazy_end_local": 0.0,
+  "pressagio_edge_lazy_opened": 0.0,
+  "pressagio_edge_analyze_requests": 194.0,
+  "pressagio_edge_probes": 1942.0,
+  "pressagio_edge_opaque_sessions": 0.0,
+  "pressagio_edge_resyncs": 0.0,
+  "pressagio_edge_upstream_other_stream": 0.0,
+  "pressagio_edge_upstream_joins": 1.0,
+  "pressagio_edge_duplicate_frames": 0.0,
+  "pressagio_edge_merge_gaps": 0.0,
+  "pressagio_edge_frames": 9526451.0,
+  "pressagio_edge_pings": 395058.0,
+  "pressagio_edge_wall_fenced": 0.0,
+  "pressagio_edge_chaos_dropped_frames": 0.0,
+  "pressagio_edge_drafts": 0.0,
+  "pressagio_edge_draft_verify_ok": 0.0,
+  "pressagio_edge_draft_verify_fail": 0.0,
+  "pressagio_edge_draft_broken": 0.0,
+  "pressagio_edge_certify_requests": 0.0,
+  "pressagio_edge_certify_ok": 0.0,
+  "pressagio_edge_certify_fail": 0.0,
+  "pressagio_edge_backpack_opened": 0.0,
+  "pressagio_edge_backpack_imported": 0.0,
+  "pressagio_edge_backpack_rejected": 0.0,
+  "pressagio_edge_backpack_sealed": 0.0,
+  "pressagio_edge_backpack_items": 0.0,
+  "pressagio_edge_backpack_hits": 0.0,
+  "pressagio_edge_draft_reads": 0.0,
+  "pressagio_edge_forbidden": 0.0,
+  "pressagio_edge_paused_segments": 0.0,
+  "pressagio_edge_replication_sessions": 0.0,
+  "pressagio_edge_fill_cost_ns": 527935.0,
+  "pressagio_edge_subscribed": 1.0,
+  "pressagio_edge_epoch": 3.0,
+  "pressagio_edge_closed": 30470231.0,
+  "pressagio_edge_applied_through": 30470231.0,
+  "pressagio_edge_floor": 20987945.0,
+  "pressagio_edge_cache_entries": 174711.0,
+  "pressagio_edge_cache_bytes": 35437759.0
+ }
+}

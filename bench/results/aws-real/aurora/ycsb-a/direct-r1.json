@@ -1,0 +1,106 @@
+{
+ "t_start_ms": 1796502334715,
+ "t_end_ms": 1796504145597,
+ "t_measure_start_ms": 1796502934715,
+ "hit_pct_start": null,
+ "hit_pct_end": null,
+ "throughput": 3000.805169073407,
+ "goodput": 4540.367204155608,
+ "measured_requests": 3603967,
+ "lat_us": {
+  "95th Percentile Latency": 13316,
+  "Maximum Latency": 183802,
+  "Median Latency": 4611,
+  "Minimum Latency": 477,
+  "25th Percentile Latency": 904,
+  "90th Percentile Latency": 10643,
+  "99th Percentile Latency": 23142,
+  "75th Percentile Latency": 8339,
+  "Average Latency": 5331
+ },
+ "db_delta": {
+  "xact_commit": 5491044,
+  "xact_rollback": 92,
+  "blks_hit": 65965945,
+  "blks_read": 0,
+  "tup_returned": 17124009,
+  "tup_fetched": 7366335,
+  "tup_updated": 2735619,
+  "tup_inserted": 2700,
+  "tup_deleted": 2700
+ },
+ "db_top_statements": [
+  {
+   "query": "UPDATE usertable SET FIELD1=$1,FIELD2=$2,FIELD3=$3,FIELD4=$4,FIELD5=$5,FIELD6=$6,FIELD7=$7,FIELD8=$8,FIELD9=$9,FIELD10=$10 WHERE YCSB_KEY=$11",
+   "calls": 2724987,
+   "total_ms": 2484360.6,
+   "rows": 2724987,
+   "shared_blks_hit": 40741984,
+   "shared_blks_read": 0,
+   "mean_ms": 0.9117
+  },
+  {
+   "query": "SELECT lsn::text, xid::text::int8, data FROM pg_logical_slot_get_changes($1, $2, $3, $4, $5, $6, $7)",
+   "calls": 1351,
+   "total_ms": 1644923.8,
+   "rows": 20916,
+   "shared_blks_hit": 291147,
+   "shared_blks_read": 0,
+   "mean_ms": 1217.5602
+  },
+  {
+   "query": "SELECT * FROM usertable WHERE YCSB_KEY=$1",
+   "calls": 2727994,
+   "total_ms": 76359.3,
+   "rows": 2727994,
+   "shared_blks_hit": 14569399,
+   "shared_blks_read": 0,
+   "mean_ms": 0.028
+  },
+  {
+   "query": "SELECT quote_ident(n.nspname) || $1 || quote_ident(r.relname), t.id FROM pressagio.tracked t JOIN pg_class r ON r.oid = t.root OR coalesce(pg_partition_root(r.o",
+   "calls": 1351,
+   "total_ms": 5847.1,
+   "rows": 1351,
+   "shared_blks_hit": 2997869,
+   "shared_blks_read": 0,
+   "mean_ms": 4.328
+  },
+  {
+   "query": "UPDATE pressagio.epoch SET lease_renewals = lease_renewals + $2 WHERE current = $1",
+   "calls": 6977,
+   "total_ms": 676.5,
+   "rows": 6977,
+   "shared_blks_hit": 20952,
+   "shared_blks_read": 0,
+   "mean_ms": 0.097
+  },
+  {
+   "query": "SELECT name, setting FROM pg_settings WHERE name IN ($1, $2)",
+   "calls": 60,
+   "total_ms": 334.4,
+   "rows": 120,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 5.5733
+  },
+  {
+   "query": "SELECT viewname, md5(pg_get_viewdef($1 || viewname)::text) FROM pg_views WHERE schemaname = $2 ORDER BY viewname",
+   "calls": 3,
+   "total_ms": 95.8,
+   "rows": 195,
+   "shared_blks_hit": 780,
+   "shared_blks_read": 0,
+   "mean_ms": 31.9333
+  },
+  {
+   "query": "select estimated_fixed_memory from apg_aco_get_estimated_memory($1)",
+   "calls": 30,
+   "total_ms": 30.8,
+   "rows": 30,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 1.0267
+  }
+ ]
+}

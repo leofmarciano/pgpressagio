@@ -1,0 +1,20 @@
+18:03:25 before chaos run 2: 267 MB
+18:08:29 before chaos run 3: 267 MB
+18:13:30 before sysbench ro direct run 1: 267 MB
+18:18:32 before sysbench ro pressagio run 1: 267 MB
+18:18:32 before sysbench rw direct run 1: 267 MB
+18:23:32 before sysbench rw pressagio run 1: 273 MB
+18:23:32 before sysbench ro direct run 2: 273 MB
+18:28:33 before sysbench ro pressagio run 2: 273 MB
+18:28:33 before sysbench rw direct run 2: 273 MB
+18:33:34 before sysbench rw pressagio run 2: 279 MB
+18:33:34 before sysbench ro direct run 3: 279 MB
+18:38:35 before sysbench ro pressagio run 3: 279 MB
+18:38:35 before sysbench rw direct run 3: 279 MB
+18:43:36 before sysbench rw pressagio run 3: 279 MB
+18:45:13 before sysbench ro pressagio run 1: 279 MB
+18:50:14 before sysbench rw pressagio run 1: 279 MB
+18:55:15 before sysbench ro pressagio run 2: 285 MB
+19:00:16 before sysbench rw pressagio run 2: 285 MB
+19:05:17 before sysbench ro pressagio run 3: 291 MB
+19:10:17 before sysbench rw pressagio run 3: 291 MB

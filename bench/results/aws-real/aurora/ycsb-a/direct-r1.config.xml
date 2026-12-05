@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- BenchBase YCSB, managed-database run (docs/BENCH.md, "Real managed databases (AWS)").
+     Values used in this run: jdbc:postgresql://pressagio-bench-ycsb.cluster-REDACTED.us-west-2.rds.amazonaws.com:5432/ycsbbase?sslmode=disable&amp;ApplicationName=ycsb&amp;reWriteBatchedInserts=true REDACTED 50,0,0,50,0,0 16
+     600 1200. Standard YCSB core mixes over BenchBase's transaction types
+     (ReadRecord, InsertRecord, ScanRecord, UpdateRecord, DeleteRecord, ReadModifyWriteRecord):
+       A = 50,0,0,50,0,0   B = 95,0,0,5,0,0   C = 100,0,0,0,0,0
+     Scale factor 1000 = 1 000 000 rows of 10 x 100-byte fields (BenchBase default field size),
+     Zipfian keys (BenchBase default skew). READ COMMITTED for every target. -->
+<parameters>
+    <type>POSTGRES</type>
+    <driver>org.postgresql.Driver</driver>
+    <url>jdbc:postgresql://pressagio-bench-ycsb.cluster-REDACTED.us-west-2.rds.amazonaws.com:5432/ycsbbase?sslmode=disable&amp;ApplicationName=ycsb&amp;reWriteBatchedInserts=true</url>
+    <username>postgres</username>
+    <password>REDACTED</password>
+    <reconnectOnConnectionFailure>true</reconnectOnConnectionFailure>
+    <isolation>TRANSACTION_READ_COMMITTED</isolation>
+    <batchsize>128</batchsize>
+    <scalefactor>1000</scalefactor>
+    <terminals>16</terminals>
+    <works>
+        <work>
+            <warmup>600</warmup>
+            <time>1200</time>
+            <rate>unlimited</rate>
+            <weights>50,0,0,50,0,0</weights>
+        </work>
+    </works>
+    <transactiontypes>
+        <transactiontype><name>ReadRecord</name></transactiontype>
+        <transactiontype><name>InsertRecord</name></transactiontype>
+        <transactiontype><name>ScanRecord</name></transactiontype>
+        <transactiontype><name>UpdateRecord</name></transactiontype>
+        <transactiontype><name>DeleteRecord</name></transactiontype>
+        <transactiontype><name>ReadModifyWriteRecord</name></transactiontype>
+    </transactiontypes>
+</parameters>

@@ -1,0 +1,106 @@
+{
+ "t_start_ms": 1796506548680,
+ "t_end_ms": 1796508406041,
+ "t_measure_start_ms": 1796507148680,
+ "hit_pct_start": 87.6,
+ "hit_pct_end": null,
+ "throughput": 22196.374888111775,
+ "goodput": 33111.783166422356,
+ "measured_requests": 26635650,
+ "lat_us": {
+  "95th Percentile Latency": 1290,
+  "Maximum Latency": 33546,
+  "Median Latency": 644,
+  "Minimum Latency": 455,
+  "25th Percentile Latency": 602,
+  "90th Percentile Latency": 1210,
+  "99th Percentile Latency": 1389,
+  "75th Percentile Latency": 694,
+  "Average Latency": 720
+ },
+ "db_delta": {
+  "xact_commit": 5222447,
+  "xact_rollback": 92,
+  "blks_hit": 77030812,
+  "blks_read": 0,
+  "tup_returned": 33756248,
+  "tup_fetched": 23025466,
+  "tup_updated": 10591,
+  "tup_inserted": 0,
+  "tup_deleted": 0
+ },
+ "db_top_statements": [
+  {
+   "query": "SELECT lsn::text, xid::text::int8, data FROM pg_logical_slot_get_changes($1, $2, $3, $4, $5, $6, $7)",
+   "calls": 16476,
+   "total_ms": 65200.3,
+   "rows": 22014,
+   "shared_blks_hit": 1757382,
+   "shared_blks_read": 0,
+   "mean_ms": 3.9573
+  },
+  {
+   "query": "SELECT * FROM usertable WHERE YCSB_KEY=$1",
+   "calls": 5091691,
+   "total_ms": 64984.4,
+   "rows": 5091691,
+   "shared_blks_hit": 20390885,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0128
+  },
+  {
+   "query": "SELECT quote_ident(n.nspname) || $1 || quote_ident(r.relname), t.id FROM pressagio.tracked t JOIN pg_class r ON r.oid = t.root OR coalesce(pg_partition_root(r.o",
+   "calls": 16476,
+   "total_ms": 30548.3,
+   "rows": 16476,
+   "shared_blks_hit": 36560244,
+   "shared_blks_read": 0,
+   "mean_ms": 1.8541
+  },
+  {
+   "query": "UPDATE pressagio.epoch SET lease_renewals = lease_renewals + $2 WHERE current = $1",
+   "calls": 7339,
+   "total_ms": 552.8,
+   "rows": 7339,
+   "shared_blks_hit": 22139,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0753
+  },
+  {
+   "query": "SELECT name, setting FROM pg_settings WHERE name IN ($1, $2)",
+   "calls": 62,
+   "total_ms": 123.9,
+   "rows": 124,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 1.9984
+  },
+  {
+   "query": "SELECT pg_current_wal_insert_lsn()::text",
+   "calls": 16476,
+   "total_ms": 77.5,
+   "rows": 16476,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0047
+  },
+  {
+   "query": "SELECT viewname, md5(pg_get_viewdef($1 || viewname)::text) FROM pg_views WHERE schemaname = $2 ORDER BY viewname",
+   "calls": 3,
+   "total_ms": 54.8,
+   "rows": 195,
+   "shared_blks_hit": 780,
+   "shared_blks_read": 0,
+   "mean_ms": 18.2667
+  },
+  {
+   "query": "SELECT count(*) FROM pg_show_all_settings() WHERE name = $1 AND setting SIMILAR TO $2",
+   "calls": 3,
+   "total_ms": 10.7,
+   "rows": 3,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 3.5667
+  }
+ ]
+}

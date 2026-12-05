@@ -10,3 +10,9 @@ __pycache__/
 
 # BenchBase per-transaction samples (several GB); summaries stay in the results directories
 bench/results/**/*.raw.csv
+
+# Event logs that the benchmark report cites as evidence. Tracked on purpose, even where a
+# user-wide ignore file excludes *.log.
+!bench/results/aws-real/aurora/chaos/events.log
+!bench/results/aws-real/supabase/chaos/events-r*.log
+!bench/results/aws-real/supabase/db-size.log

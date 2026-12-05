@@ -1,0 +1,1520 @@
+sysbench 1.0.20 (using system LuaJIT 2.1.0-beta3)
+
+Running the test with following options:
+Number of threads: 64
+Report intermediate results every 1 second(s)
+Initializing random number generator from current time
+
+
+Initializing worker threads...
+
+Threads started!
+
+[ 1s ] thds: 64 tps: 116.83 qps: 2085.05 (r/w/o: 2085.05/0.00/0.00) lat (ms,95%): 787.74 err/s: 0.00 reconn/s: 0.00
+[ 2s ] thds: 64 tps: 274.13 qps: 3860.81 (r/w/o: 3860.81/0.00/0.00) lat (ms,95%): 314.45 err/s: 0.00 reconn/s: 0.00
+[ 3s ] thds: 64 tps: 306.00 qps: 4356.97 (r/w/o: 4356.97/0.00/0.00) lat (ms,95%): 350.33 err/s: 0.00 reconn/s: 0.00
+[ 4s ] thds: 64 tps: 380.99 qps: 5300.92 (r/w/o: 5300.92/0.00/0.00) lat (ms,95%): 257.95 err/s: 0.00 reconn/s: 0.00
+[ 5s ] thds: 64 tps: 427.01 qps: 5942.18 (r/w/o: 5942.18/0.00/0.00) lat (ms,95%): 200.47 err/s: 0.00 reconn/s: 0.00
+[ 6s ] thds: 64 tps: 451.00 qps: 6257.98 (r/w/o: 6257.98/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 7s ] thds: 64 tps: 469.00 qps: 6630.02 (r/w/o: 6630.02/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 8s ] thds: 64 tps: 471.99 qps: 6634.88 (r/w/o: 6634.88/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 9s ] thds: 64 tps: 462.00 qps: 6378.01 (r/w/o: 6378.01/0.00/0.00) lat (ms,95%): 235.74 err/s: 0.00 reconn/s: 0.00
+[ 10s ] thds: 64 tps: 450.00 qps: 6433.07 (r/w/o: 6433.07/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 11s ] thds: 64 tps: 499.00 qps: 6899.99 (r/w/o: 6899.99/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 12s ] thds: 64 tps: 407.00 qps: 5564.06 (r/w/o: 5564.06/0.00/0.00) lat (ms,95%): 287.38 err/s: 0.00 reconn/s: 0.00
+[ 13s ] thds: 64 tps: 502.00 qps: 7113.00 (r/w/o: 7113.00/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 14s ] thds: 64 tps: 419.99 qps: 5897.85 (r/w/o: 5897.85/0.00/0.00) lat (ms,95%): 235.74 err/s: 0.00 reconn/s: 0.00
+[ 15s ] thds: 64 tps: 474.00 qps: 6626.03 (r/w/o: 6626.03/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 16s ] thds: 64 tps: 518.01 qps: 7362.20 (r/w/o: 7362.20/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 17s ] thds: 64 tps: 515.98 qps: 7195.78 (r/w/o: 7195.78/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 18s ] thds: 64 tps: 483.99 qps: 6727.90 (r/w/o: 6727.90/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 19s ] thds: 64 tps: 503.02 qps: 7022.22 (r/w/o: 7022.22/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 20s ] thds: 64 tps: 515.00 qps: 7310.03 (r/w/o: 7310.03/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 21s ] thds: 64 tps: 541.99 qps: 7430.81 (r/w/o: 7430.81/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 22s ] thds: 64 tps: 521.00 qps: 7364.05 (r/w/o: 7364.05/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 23s ] thds: 64 tps: 538.00 qps: 7626.02 (r/w/o: 7626.02/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 24s ] thds: 64 tps: 506.00 qps: 6967.00 (r/w/o: 6967.00/0.00/0.00) lat (ms,95%): 211.60 err/s: 0.00 reconn/s: 0.00
+[ 25s ] thds: 64 tps: 495.01 qps: 7050.07 (r/w/o: 7050.07/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 26s ] thds: 64 tps: 511.00 qps: 7088.93 (r/w/o: 7088.93/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 27s ] thds: 64 tps: 545.01 qps: 7468.10 (r/w/o: 7468.10/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 28s ] thds: 64 tps: 523.99 qps: 7440.92 (r/w/o: 7440.92/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 29s ] thds: 64 tps: 496.00 qps: 6950.98 (r/w/o: 6950.98/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 30s ] thds: 64 tps: 523.01 qps: 7366.08 (r/w/o: 7366.08/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 31s ] thds: 64 tps: 521.01 qps: 7266.09 (r/w/o: 7266.09/0.00/0.00) lat (ms,95%): 186.54 err/s: 0.00 reconn/s: 0.00
+[ 32s ] thds: 64 tps: 527.99 qps: 7324.91 (r/w/o: 7324.91/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 33s ] thds: 64 tps: 524.00 qps: 7389.01 (r/w/o: 7389.01/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 34s ] thds: 64 tps: 497.00 qps: 6992.06 (r/w/o: 6992.06/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 35s ] thds: 64 tps: 524.00 qps: 7407.95 (r/w/o: 7407.95/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 36s ] thds: 64 tps: 520.00 qps: 7265.94 (r/w/o: 7265.94/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 37s ] thds: 64 tps: 521.00 qps: 7239.03 (r/w/o: 7239.03/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 38s ] thds: 64 tps: 538.00 qps: 7531.07 (r/w/o: 7531.07/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 39s ] thds: 64 tps: 434.00 qps: 6136.01 (r/w/o: 6136.01/0.00/0.00) lat (ms,95%): 240.02 err/s: 0.00 reconn/s: 0.00
+[ 40s ] thds: 64 tps: 502.99 qps: 6876.93 (r/w/o: 6876.93/0.00/0.00) lat (ms,95%): 207.82 err/s: 0.00 reconn/s: 0.00
+[ 41s ] thds: 64 tps: 548.00 qps: 7771.95 (r/w/o: 7771.95/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 42s ] thds: 64 tps: 543.00 qps: 7601.02 (r/w/o: 7601.02/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 43s ] thds: 64 tps: 562.00 qps: 7852.02 (r/w/o: 7852.02/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 44s ] thds: 64 tps: 498.00 qps: 6946.95 (r/w/o: 6946.95/0.00/0.00) lat (ms,95%): 196.89 err/s: 0.00 reconn/s: 0.00
+[ 45s ] thds: 64 tps: 528.00 qps: 7416.01 (r/w/o: 7416.01/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 46s ] thds: 64 tps: 550.01 qps: 7726.10 (r/w/o: 7726.10/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 47s ] thds: 64 tps: 529.01 qps: 7418.11 (r/w/o: 7418.11/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 48s ] thds: 64 tps: 536.99 qps: 7530.90 (r/w/o: 7530.90/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 49s ] thds: 64 tps: 517.00 qps: 7176.04 (r/w/o: 7176.04/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 50s ] thds: 64 tps: 515.99 qps: 7316.81 (r/w/o: 7316.81/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 51s ] thds: 64 tps: 558.00 qps: 7747.04 (r/w/o: 7747.04/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 52s ] thds: 64 tps: 544.00 qps: 7657.03 (r/w/o: 7657.03/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 53s ] thds: 64 tps: 556.00 qps: 7730.00 (r/w/o: 7730.00/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 54s ] thds: 64 tps: 519.00 qps: 7258.03 (r/w/o: 7258.03/0.00/0.00) lat (ms,95%): 196.89 err/s: 0.00 reconn/s: 0.00
+[ 55s ] thds: 64 tps: 527.01 qps: 7393.10 (r/w/o: 7393.10/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 56s ] thds: 64 tps: 540.00 qps: 7626.96 (r/w/o: 7626.96/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 57s ] thds: 64 tps: 570.99 qps: 7896.83 (r/w/o: 7896.83/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 58s ] thds: 64 tps: 551.00 qps: 7745.06 (r/w/o: 7745.06/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 59s ] thds: 64 tps: 534.01 qps: 7503.07 (r/w/o: 7503.07/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 60s ] thds: 64 tps: 554.00 qps: 7747.97 (r/w/o: 7747.97/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 61s ] thds: 64 tps: 560.00 qps: 7798.05 (r/w/o: 7798.05/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 62s ] thds: 64 tps: 549.00 qps: 7772.02 (r/w/o: 7772.02/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 63s ] thds: 64 tps: 524.99 qps: 7339.86 (r/w/o: 7339.86/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 64s ] thds: 64 tps: 505.01 qps: 7032.10 (r/w/o: 7032.10/0.00/0.00) lat (ms,95%): 207.82 err/s: 0.00 reconn/s: 0.00
+[ 65s ] thds: 64 tps: 533.98 qps: 7385.75 (r/w/o: 7385.75/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 66s ] thds: 64 tps: 522.01 qps: 7401.19 (r/w/o: 7401.19/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 67s ] thds: 64 tps: 561.00 qps: 7814.00 (r/w/o: 7814.00/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 68s ] thds: 64 tps: 560.00 qps: 7851.01 (r/w/o: 7851.01/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 69s ] thds: 64 tps: 539.00 qps: 7495.99 (r/w/o: 7495.99/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 70s ] thds: 64 tps: 549.00 qps: 7787.00 (r/w/o: 7787.00/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 71s ] thds: 64 tps: 572.00 qps: 7995.00 (r/w/o: 7995.00/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 72s ] thds: 64 tps: 458.00 qps: 6420.96 (r/w/o: 6420.96/0.00/0.00) lat (ms,95%): 287.38 err/s: 0.00 reconn/s: 0.00
+[ 73s ] thds: 64 tps: 601.01 qps: 8383.11 (r/w/o: 8383.11/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 74s ] thds: 64 tps: 511.00 qps: 7254.97 (r/w/o: 7254.97/0.00/0.00) lat (ms,95%): 211.60 err/s: 0.00 reconn/s: 0.00
+[ 75s ] thds: 64 tps: 545.00 qps: 7522.00 (r/w/o: 7522.00/0.00/0.00) lat (ms,95%): 196.89 err/s: 0.00 reconn/s: 0.00
+[ 76s ] thds: 64 tps: 576.00 qps: 8058.99 (r/w/o: 8058.99/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 77s ] thds: 64 tps: 577.01 qps: 8011.14 (r/w/o: 8011.14/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 78s ] thds: 64 tps: 441.00 qps: 6244.97 (r/w/o: 6244.97/0.00/0.00) lat (ms,95%): 235.74 err/s: 0.00 reconn/s: 0.00
+[ 79s ] thds: 64 tps: 575.00 qps: 8040.01 (r/w/o: 8040.01/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 80s ] thds: 64 tps: 593.98 qps: 8354.79 (r/w/o: 8354.79/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 81s ] thds: 64 tps: 587.01 qps: 8147.10 (r/w/o: 8147.10/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 82s ] thds: 64 tps: 596.00 qps: 8539.01 (r/w/o: 8539.01/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 83s ] thds: 64 tps: 612.00 qps: 8384.01 (r/w/o: 8384.01/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 84s ] thds: 64 tps: 562.00 qps: 7837.02 (r/w/o: 7837.02/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 85s ] thds: 64 tps: 596.00 qps: 8415.97 (r/w/o: 8415.97/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 86s ] thds: 64 tps: 607.99 qps: 8466.89 (r/w/o: 8466.89/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 87s ] thds: 64 tps: 602.01 qps: 8432.08 (r/w/o: 8432.08/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 88s ] thds: 64 tps: 597.99 qps: 8319.82 (r/w/o: 8319.82/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 89s ] thds: 64 tps: 572.02 qps: 8061.27 (r/w/o: 8061.27/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 90s ] thds: 64 tps: 590.99 qps: 8303.91 (r/w/o: 8303.91/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 91s ] thds: 64 tps: 604.99 qps: 8462.92 (r/w/o: 8462.92/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 92s ] thds: 64 tps: 593.02 qps: 8278.21 (r/w/o: 8278.21/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 93s ] thds: 64 tps: 597.99 qps: 8402.80 (r/w/o: 8402.80/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 94s ] thds: 64 tps: 570.01 qps: 7912.19 (r/w/o: 7912.19/0.00/0.00) lat (ms,95%): 186.54 err/s: 0.00 reconn/s: 0.00
+[ 95s ] thds: 64 tps: 612.00 qps: 8724.95 (r/w/o: 8724.95/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 96s ] thds: 64 tps: 602.99 qps: 8366.88 (r/w/o: 8366.88/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 97s ] thds: 64 tps: 581.99 qps: 8213.87 (r/w/o: 8213.87/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 98s ] thds: 64 tps: 564.99 qps: 7876.91 (r/w/o: 7876.91/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 99s ] thds: 64 tps: 551.01 qps: 7637.14 (r/w/o: 7637.14/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 100s ] thds: 64 tps: 506.01 qps: 7074.09 (r/w/o: 7074.09/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 101s ] thds: 64 tps: 594.99 qps: 8417.85 (r/w/o: 8417.85/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 102s ] thds: 64 tps: 604.01 qps: 8420.13 (r/w/o: 8420.13/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 103s ] thds: 64 tps: 594.01 qps: 8332.08 (r/w/o: 8332.08/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 104s ] thds: 64 tps: 542.00 qps: 7534.97 (r/w/o: 7534.97/0.00/0.00) lat (ms,95%): 200.47 err/s: 0.00 reconn/s: 0.00
+[ 105s ] thds: 64 tps: 528.00 qps: 7401.00 (r/w/o: 7401.00/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 106s ] thds: 64 tps: 617.95 qps: 8601.29 (r/w/o: 8601.29/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 107s ] thds: 64 tps: 583.05 qps: 8245.66 (r/w/o: 8245.66/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 108s ] thds: 64 tps: 597.99 qps: 8315.92 (r/w/o: 8315.92/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 109s ] thds: 64 tps: 574.00 qps: 8001.98 (r/w/o: 8001.98/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 110s ] thds: 64 tps: 575.00 qps: 8161.04 (r/w/o: 8161.04/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 111s ] thds: 64 tps: 601.00 qps: 8446.04 (r/w/o: 8446.04/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 112s ] thds: 64 tps: 582.99 qps: 8086.92 (r/w/o: 8086.92/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 113s ] thds: 64 tps: 623.02 qps: 8647.22 (r/w/o: 8647.22/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 114s ] thds: 64 tps: 551.00 qps: 7837.00 (r/w/o: 7837.00/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 115s ] thds: 64 tps: 575.98 qps: 8070.75 (r/w/o: 8070.75/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 116s ] thds: 64 tps: 577.01 qps: 8123.08 (r/w/o: 8123.08/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 117s ] thds: 64 tps: 608.00 qps: 8343.00 (r/w/o: 8343.00/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 118s ] thds: 64 tps: 600.00 qps: 8359.97 (r/w/o: 8359.97/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 119s ] thds: 64 tps: 563.98 qps: 8042.78 (r/w/o: 8042.78/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 120s ] thds: 64 tps: 591.03 qps: 8292.40 (r/w/o: 8292.40/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 121s ] thds: 64 tps: 503.99 qps: 6959.85 (r/w/o: 6959.85/0.00/0.00) lat (ms,95%): 219.36 err/s: 0.00 reconn/s: 0.00
+[ 122s ] thds: 64 tps: 599.00 qps: 8428.01 (r/w/o: 8428.01/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 123s ] thds: 64 tps: 594.00 qps: 8441.06 (r/w/o: 8441.06/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 124s ] thds: 64 tps: 582.00 qps: 8001.02 (r/w/o: 8001.02/0.00/0.00) lat (ms,95%): 207.82 err/s: 0.00 reconn/s: 0.00
+[ 125s ] thds: 64 tps: 550.99 qps: 7829.84 (r/w/o: 7829.84/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 126s ] thds: 64 tps: 623.98 qps: 8533.77 (r/w/o: 8533.77/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 127s ] thds: 64 tps: 618.01 qps: 8805.14 (r/w/o: 8805.14/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 128s ] thds: 64 tps: 597.00 qps: 8373.04 (r/w/o: 8373.04/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 129s ] thds: 64 tps: 574.01 qps: 7988.17 (r/w/o: 7988.17/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 130s ] thds: 64 tps: 608.00 qps: 8478.98 (r/w/o: 8478.98/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 131s ] thds: 64 tps: 599.99 qps: 8465.81 (r/w/o: 8465.81/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 132s ] thds: 64 tps: 471.01 qps: 6615.12 (r/w/o: 6615.12/0.00/0.00) lat (ms,95%): 272.27 err/s: 0.00 reconn/s: 0.00
+[ 133s ] thds: 64 tps: 614.01 qps: 8528.08 (r/w/o: 8528.08/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 134s ] thds: 64 tps: 484.00 qps: 6897.00 (r/w/o: 6897.00/0.00/0.00) lat (ms,95%): 253.35 err/s: 0.00 reconn/s: 0.00
+[ 135s ] thds: 64 tps: 588.00 qps: 8076.97 (r/w/o: 8076.97/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 136s ] thds: 64 tps: 618.01 qps: 8629.20 (r/w/o: 8629.20/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 137s ] thds: 64 tps: 615.99 qps: 8742.84 (r/w/o: 8742.84/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 138s ] thds: 64 tps: 569.99 qps: 7820.88 (r/w/o: 7820.88/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 139s ] thds: 64 tps: 593.01 qps: 8364.14 (r/w/o: 8364.14/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 140s ] thds: 64 tps: 628.01 qps: 8826.11 (r/w/o: 8826.11/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 141s ] thds: 64 tps: 625.00 qps: 8775.97 (r/w/o: 8775.97/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 142s ] thds: 64 tps: 614.00 qps: 8616.93 (r/w/o: 8616.93/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 143s ] thds: 64 tps: 618.00 qps: 8610.95 (r/w/o: 8610.95/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 144s ] thds: 64 tps: 580.00 qps: 8093.04 (r/w/o: 8093.04/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 145s ] thds: 64 tps: 615.98 qps: 8617.66 (r/w/o: 8617.66/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 146s ] thds: 64 tps: 609.01 qps: 8497.19 (r/w/o: 8497.19/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 147s ] thds: 64 tps: 613.97 qps: 8762.60 (r/w/o: 8762.60/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 148s ] thds: 64 tps: 637.04 qps: 8792.53 (r/w/o: 8792.53/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 149s ] thds: 64 tps: 585.00 qps: 8167.01 (r/w/o: 8167.01/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 150s ] thds: 64 tps: 615.00 qps: 8659.96 (r/w/o: 8659.96/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 151s ] thds: 64 tps: 617.00 qps: 8611.05 (r/w/o: 8611.05/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 152s ] thds: 64 tps: 610.99 qps: 8517.91 (r/w/o: 8517.91/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 153s ] thds: 64 tps: 600.99 qps: 8394.92 (r/w/o: 8394.92/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 154s ] thds: 64 tps: 591.02 qps: 8308.22 (r/w/o: 8308.22/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 155s ] thds: 64 tps: 625.98 qps: 8761.68 (r/w/o: 8761.68/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 156s ] thds: 64 tps: 622.03 qps: 8661.41 (r/w/o: 8661.41/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 157s ] thds: 64 tps: 619.99 qps: 8809.87 (r/w/o: 8809.87/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 158s ] thds: 64 tps: 614.00 qps: 8591.95 (r/w/o: 8591.95/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 159s ] thds: 64 tps: 587.99 qps: 8127.83 (r/w/o: 8127.83/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 160s ] thds: 64 tps: 550.01 qps: 7718.19 (r/w/o: 7718.19/0.00/0.00) lat (ms,95%): 200.47 err/s: 0.00 reconn/s: 0.00
+[ 161s ] thds: 64 tps: 620.99 qps: 8836.88 (r/w/o: 8836.88/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 162s ] thds: 64 tps: 641.00 qps: 8912.01 (r/w/o: 8912.01/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 163s ] thds: 64 tps: 635.00 qps: 8877.98 (r/w/o: 8877.98/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 164s ] thds: 64 tps: 542.01 qps: 7509.07 (r/w/o: 7509.07/0.00/0.00) lat (ms,95%): 196.89 err/s: 0.00 reconn/s: 0.00
+[ 165s ] thds: 64 tps: 579.00 qps: 8176.98 (r/w/o: 8176.98/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 166s ] thds: 64 tps: 608.00 qps: 8516.96 (r/w/o: 8516.96/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 167s ] thds: 64 tps: 623.01 qps: 8783.15 (r/w/o: 8783.15/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 168s ] thds: 64 tps: 621.99 qps: 8643.88 (r/w/o: 8643.88/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 169s ] thds: 64 tps: 601.01 qps: 8410.10 (r/w/o: 8410.10/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 170s ] thds: 64 tps: 620.99 qps: 8611.91 (r/w/o: 8611.91/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 171s ] thds: 64 tps: 629.99 qps: 8932.79 (r/w/o: 8932.79/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 172s ] thds: 64 tps: 617.02 qps: 8682.26 (r/w/o: 8682.26/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 173s ] thds: 64 tps: 629.99 qps: 8640.91 (r/w/o: 8640.91/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 174s ] thds: 64 tps: 575.01 qps: 8218.13 (r/w/o: 8218.13/0.00/0.00) lat (ms,95%): 186.54 err/s: 0.00 reconn/s: 0.00
+[ 175s ] thds: 64 tps: 563.00 qps: 7726.97 (r/w/o: 7726.97/0.00/0.00) lat (ms,95%): 219.36 err/s: 0.00 reconn/s: 0.00
+[ 176s ] thds: 64 tps: 555.99 qps: 7894.87 (r/w/o: 7894.87/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 177s ] thds: 64 tps: 534.01 qps: 7473.11 (r/w/o: 7473.11/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 178s ] thds: 64 tps: 611.99 qps: 8524.84 (r/w/o: 8524.84/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 179s ] thds: 64 tps: 585.00 qps: 8211.06 (r/w/o: 8211.06/0.00/0.00) lat (ms,95%): 196.89 err/s: 0.00 reconn/s: 0.00
+[ 180s ] thds: 64 tps: 601.01 qps: 8424.18 (r/w/o: 8424.18/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 181s ] thds: 64 tps: 631.00 qps: 8851.97 (r/w/o: 8851.97/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 182s ] thds: 64 tps: 629.00 qps: 8775.94 (r/w/o: 8775.94/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 183s ] thds: 64 tps: 623.99 qps: 8725.92 (r/w/o: 8725.92/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 184s ] thds: 64 tps: 594.00 qps: 8304.06 (r/w/o: 8304.06/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 185s ] thds: 64 tps: 637.00 qps: 8987.06 (r/w/o: 8987.06/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 186s ] thds: 64 tps: 633.01 qps: 8756.10 (r/w/o: 8756.10/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 187s ] thds: 64 tps: 642.99 qps: 8950.92 (r/w/o: 8950.92/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 188s ] thds: 64 tps: 619.00 qps: 8820.00 (r/w/o: 8820.00/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 189s ] thds: 64 tps: 601.00 qps: 8289.05 (r/w/o: 8289.05/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 190s ] thds: 64 tps: 575.00 qps: 8126.98 (r/w/o: 8126.98/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 191s ] thds: 64 tps: 640.00 qps: 8924.99 (r/w/o: 8924.99/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 192s ] thds: 64 tps: 511.00 qps: 7276.04 (r/w/o: 7276.04/0.00/0.00) lat (ms,95%): 253.35 err/s: 0.00 reconn/s: 0.00
+[ 193s ] thds: 64 tps: 638.01 qps: 8882.08 (r/w/o: 8882.08/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 194s ] thds: 64 tps: 534.98 qps: 7537.76 (r/w/o: 7537.76/0.00/0.00) lat (ms,95%): 215.44 err/s: 0.00 reconn/s: 0.00
+[ 195s ] thds: 64 tps: 619.01 qps: 8662.13 (r/w/o: 8662.13/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 196s ] thds: 64 tps: 649.00 qps: 9070.96 (r/w/o: 9070.96/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 197s ] thds: 64 tps: 651.00 qps: 8993.98 (r/w/o: 8993.98/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 198s ] thds: 64 tps: 601.01 qps: 8519.19 (r/w/o: 8519.19/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 199s ] thds: 64 tps: 632.99 qps: 8820.81 (r/w/o: 8820.81/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 200s ] thds: 64 tps: 604.01 qps: 8427.18 (r/w/o: 8427.18/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 201s ] thds: 64 tps: 645.98 qps: 9072.78 (r/w/o: 9072.78/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 202s ] thds: 64 tps: 655.00 qps: 9114.93 (r/w/o: 9114.93/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 203s ] thds: 64 tps: 628.01 qps: 8842.13 (r/w/o: 8842.13/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 204s ] thds: 64 tps: 595.00 qps: 8274.01 (r/w/o: 8274.01/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 205s ] thds: 64 tps: 621.99 qps: 8750.85 (r/w/o: 8750.85/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 206s ] thds: 64 tps: 627.00 qps: 8837.04 (r/w/o: 8837.04/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 207s ] thds: 64 tps: 638.00 qps: 8883.99 (r/w/o: 8883.99/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 208s ] thds: 64 tps: 657.00 qps: 9165.99 (r/w/o: 9165.99/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 209s ] thds: 64 tps: 603.02 qps: 8488.21 (r/w/o: 8488.21/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 210s ] thds: 64 tps: 494.99 qps: 6834.90 (r/w/o: 6834.90/0.00/0.00) lat (ms,95%): 227.40 err/s: 0.00 reconn/s: 0.00
+[ 211s ] thds: 64 tps: 393.01 qps: 5533.12 (r/w/o: 5533.12/0.00/0.00) lat (ms,95%): 253.35 err/s: 0.00 reconn/s: 0.00
+[ 212s ] thds: 64 tps: 563.99 qps: 7955.82 (r/w/o: 7955.82/0.00/0.00) lat (ms,95%): 223.34 err/s: 0.00 reconn/s: 0.00
+[ 213s ] thds: 64 tps: 636.00 qps: 8832.06 (r/w/o: 8832.06/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 214s ] thds: 64 tps: 594.99 qps: 8438.92 (r/w/o: 8438.92/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 215s ] thds: 64 tps: 636.01 qps: 8912.20 (r/w/o: 8912.20/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 216s ] thds: 64 tps: 635.98 qps: 8831.77 (r/w/o: 8831.77/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 217s ] thds: 64 tps: 621.00 qps: 8734.03 (r/w/o: 8734.03/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 218s ] thds: 64 tps: 604.00 qps: 8446.02 (r/w/o: 8446.02/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 219s ] thds: 64 tps: 573.00 qps: 7963.07 (r/w/o: 7963.07/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 220s ] thds: 64 tps: 546.00 qps: 7654.95 (r/w/o: 7654.95/0.00/0.00) lat (ms,95%): 196.89 err/s: 0.00 reconn/s: 0.00
+[ 221s ] thds: 64 tps: 632.99 qps: 8921.93 (r/w/o: 8921.93/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 222s ] thds: 64 tps: 624.00 qps: 8669.04 (r/w/o: 8669.04/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 223s ] thds: 64 tps: 603.00 qps: 8493.01 (r/w/o: 8493.01/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 224s ] thds: 64 tps: 537.00 qps: 7585.01 (r/w/o: 7585.01/0.00/0.00) lat (ms,95%): 211.60 err/s: 0.00 reconn/s: 0.00
+[ 225s ] thds: 64 tps: 600.01 qps: 8378.13 (r/w/o: 8378.13/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 226s ] thds: 64 tps: 620.99 qps: 8631.88 (r/w/o: 8631.88/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 227s ] thds: 64 tps: 613.01 qps: 8541.16 (r/w/o: 8541.16/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 228s ] thds: 64 tps: 599.00 qps: 8435.95 (r/w/o: 8435.95/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 229s ] thds: 64 tps: 599.99 qps: 8422.86 (r/w/o: 8422.86/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 230s ] thds: 64 tps: 634.01 qps: 8914.11 (r/w/o: 8914.11/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 231s ] thds: 64 tps: 630.99 qps: 8820.91 (r/w/o: 8820.91/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 232s ] thds: 64 tps: 647.00 qps: 8948.05 (r/w/o: 8948.05/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 233s ] thds: 64 tps: 633.99 qps: 8946.93 (r/w/o: 8946.93/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 234s ] thds: 64 tps: 609.00 qps: 8454.01 (r/w/o: 8454.01/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 235s ] thds: 64 tps: 617.99 qps: 8616.89 (r/w/o: 8616.89/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 236s ] thds: 64 tps: 626.01 qps: 8884.16 (r/w/o: 8884.16/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 237s ] thds: 64 tps: 657.98 qps: 9179.71 (r/w/o: 9179.71/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 238s ] thds: 64 tps: 642.01 qps: 8999.19 (r/w/o: 8999.19/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 239s ] thds: 64 tps: 601.00 qps: 8426.99 (r/w/o: 8426.99/0.00/0.00) lat (ms,95%): 186.54 err/s: 0.00 reconn/s: 0.00
+[ 240s ] thds: 64 tps: 657.00 qps: 9142.97 (r/w/o: 9142.97/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 241s ] thds: 64 tps: 632.01 qps: 8864.18 (r/w/o: 8864.18/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 242s ] thds: 64 tps: 629.00 qps: 8935.03 (r/w/o: 8935.03/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 243s ] thds: 64 tps: 646.00 qps: 8905.98 (r/w/o: 8905.98/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 244s ] thds: 64 tps: 620.98 qps: 8791.78 (r/w/o: 8791.78/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 245s ] thds: 64 tps: 672.00 qps: 9340.06 (r/w/o: 9340.06/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 246s ] thds: 64 tps: 648.01 qps: 9041.10 (r/w/o: 9041.10/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 247s ] thds: 64 tps: 656.00 qps: 9319.97 (r/w/o: 9319.97/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 248s ] thds: 64 tps: 643.99 qps: 8965.82 (r/w/o: 8965.82/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 249s ] thds: 64 tps: 603.99 qps: 8386.86 (r/w/o: 8386.86/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 250s ] thds: 64 tps: 640.00 qps: 8949.01 (r/w/o: 8949.01/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 251s ] thds: 64 tps: 648.01 qps: 9125.18 (r/w/o: 9125.18/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 252s ] thds: 64 tps: 512.01 qps: 7114.19 (r/w/o: 7114.19/0.00/0.00) lat (ms,95%): 244.38 err/s: 0.00 reconn/s: 0.00
+[ 253s ] thds: 64 tps: 644.96 qps: 9010.43 (r/w/o: 9010.43/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 254s ] thds: 64 tps: 513.03 qps: 7273.37 (r/w/o: 7273.37/0.00/0.00) lat (ms,95%): 227.40 err/s: 0.00 reconn/s: 0.00
+[ 255s ] thds: 64 tps: 604.01 qps: 8434.07 (r/w/o: 8434.07/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 256s ] thds: 64 tps: 648.00 qps: 9098.97 (r/w/o: 9098.97/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 257s ] thds: 64 tps: 654.99 qps: 9146.92 (r/w/o: 9146.92/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 258s ] thds: 64 tps: 612.00 qps: 8606.05 (r/w/o: 8606.05/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 259s ] thds: 64 tps: 636.99 qps: 8898.89 (r/w/o: 8898.89/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 260s ] thds: 64 tps: 664.01 qps: 9249.10 (r/w/o: 9249.10/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 261s ] thds: 64 tps: 647.00 qps: 9139.01 (r/w/o: 9139.01/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 262s ] thds: 64 tps: 614.01 qps: 8507.09 (r/w/o: 8507.09/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 263s ] thds: 64 tps: 657.00 qps: 9239.96 (r/w/o: 9239.96/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 264s ] thds: 64 tps: 637.98 qps: 8775.72 (r/w/o: 8775.72/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 265s ] thds: 64 tps: 650.02 qps: 9215.22 (r/w/o: 9215.22/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 266s ] thds: 64 tps: 642.01 qps: 9015.12 (r/w/o: 9015.12/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 267s ] thds: 64 tps: 662.99 qps: 9324.83 (r/w/o: 9324.83/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 268s ] thds: 64 tps: 644.00 qps: 8945.03 (r/w/o: 8945.03/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 269s ] thds: 64 tps: 612.99 qps: 8628.86 (r/w/o: 8628.86/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 270s ] thds: 64 tps: 659.00 qps: 9199.99 (r/w/o: 9199.99/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 271s ] thds: 64 tps: 652.02 qps: 9075.22 (r/w/o: 9075.22/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 272s ] thds: 64 tps: 637.99 qps: 9056.92 (r/w/o: 9056.92/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 273s ] thds: 64 tps: 643.98 qps: 8967.74 (r/w/o: 8967.74/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 274s ] thds: 64 tps: 625.02 qps: 8719.21 (r/w/o: 8719.21/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 275s ] thds: 64 tps: 650.01 qps: 9147.16 (r/w/o: 9147.16/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 276s ] thds: 64 tps: 657.98 qps: 9198.78 (r/w/o: 9198.78/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 277s ] thds: 64 tps: 665.01 qps: 9283.17 (r/w/o: 9283.17/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 278s ] thds: 64 tps: 641.99 qps: 8947.93 (r/w/o: 8947.93/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 279s ] thds: 64 tps: 620.02 qps: 8648.21 (r/w/o: 8648.21/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 280s ] thds: 64 tps: 573.99 qps: 8172.92 (r/w/o: 8172.92/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 281s ] thds: 64 tps: 646.99 qps: 8924.84 (r/w/o: 8924.84/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 282s ] thds: 64 tps: 632.01 qps: 8968.11 (r/w/o: 8968.11/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 283s ] thds: 64 tps: 647.00 qps: 9094.98 (r/w/o: 9094.98/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 284s ] thds: 64 tps: 542.00 qps: 7460.94 (r/w/o: 7460.94/0.00/0.00) lat (ms,95%): 227.40 err/s: 0.00 reconn/s: 0.00
+[ 285s ] thds: 64 tps: 631.01 qps: 8820.09 (r/w/o: 8820.09/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 286s ] thds: 64 tps: 654.01 qps: 9150.08 (r/w/o: 9150.08/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 287s ] thds: 64 tps: 643.99 qps: 9090.91 (r/w/o: 9090.91/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 288s ] thds: 64 tps: 635.00 qps: 8900.06 (r/w/o: 8900.06/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 289s ] thds: 64 tps: 618.99 qps: 8643.93 (r/w/o: 8643.93/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 290s ] thds: 64 tps: 649.00 qps: 9066.05 (r/w/o: 9066.05/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 291s ] thds: 64 tps: 661.01 qps: 9252.13 (r/w/o: 9252.13/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 292s ] thds: 64 tps: 628.00 qps: 8809.03 (r/w/o: 8809.03/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 293s ] thds: 64 tps: 609.99 qps: 8612.79 (r/w/o: 8612.79/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 294s ] thds: 64 tps: 598.01 qps: 8275.13 (r/w/o: 8275.13/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 295s ] thds: 64 tps: 614.98 qps: 8637.74 (r/w/o: 8637.74/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 296s ] thds: 64 tps: 638.01 qps: 8997.20 (r/w/o: 8997.20/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 297s ] thds: 64 tps: 640.00 qps: 8947.99 (r/w/o: 8947.99/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 298s ] thds: 64 tps: 627.99 qps: 8733.89 (r/w/o: 8733.89/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 299s ] thds: 64 tps: 603.99 qps: 8434.89 (r/w/o: 8434.89/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 300s ] thds: 64 tps: 640.01 qps: 9044.21 (r/w/o: 9044.21/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 301s ] thds: 64 tps: 624.00 qps: 8621.95 (r/w/o: 8621.95/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 302s ] thds: 64 tps: 625.01 qps: 8859.11 (r/w/o: 8859.11/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 303s ] thds: 64 tps: 613.00 qps: 8542.05 (r/w/o: 8542.05/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 304s ] thds: 64 tps: 590.99 qps: 8264.93 (r/w/o: 8264.93/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 305s ] thds: 64 tps: 636.99 qps: 8867.88 (r/w/o: 8867.88/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 306s ] thds: 64 tps: 614.01 qps: 8631.08 (r/w/o: 8631.08/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 307s ] thds: 64 tps: 611.00 qps: 8557.03 (r/w/o: 8557.03/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 308s ] thds: 64 tps: 626.01 qps: 8813.11 (r/w/o: 8813.11/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 309s ] thds: 64 tps: 588.00 qps: 8203.98 (r/w/o: 8203.98/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 310s ] thds: 64 tps: 636.99 qps: 8866.88 (r/w/o: 8866.88/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 311s ] thds: 64 tps: 635.99 qps: 8897.90 (r/w/o: 8897.90/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 312s ] thds: 64 tps: 535.00 qps: 7456.99 (r/w/o: 7456.99/0.00/0.00) lat (ms,95%): 248.83 err/s: 0.00 reconn/s: 0.00
+[ 313s ] thds: 64 tps: 645.01 qps: 9125.15 (r/w/o: 9125.15/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 314s ] thds: 64 tps: 575.99 qps: 8033.90 (r/w/o: 8033.90/0.00/0.00) lat (ms,95%): 196.89 err/s: 0.00 reconn/s: 0.00
+[ 315s ] thds: 64 tps: 594.01 qps: 8291.14 (r/w/o: 8291.14/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 316s ] thds: 64 tps: 616.99 qps: 8688.91 (r/w/o: 8688.91/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 317s ] thds: 64 tps: 634.01 qps: 8886.12 (r/w/o: 8886.12/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 318s ] thds: 64 tps: 589.99 qps: 8249.82 (r/w/o: 8249.82/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 319s ] thds: 64 tps: 597.01 qps: 8408.14 (r/w/o: 8408.14/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 320s ] thds: 64 tps: 630.99 qps: 8726.92 (r/w/o: 8726.92/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 321s ] thds: 64 tps: 622.01 qps: 8829.09 (r/w/o: 8829.09/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 322s ] thds: 64 tps: 646.00 qps: 8980.02 (r/w/o: 8980.02/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 323s ] thds: 64 tps: 635.00 qps: 8817.95 (r/w/o: 8817.95/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 324s ] thds: 64 tps: 594.99 qps: 8328.79 (r/w/o: 8328.79/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 325s ] thds: 64 tps: 641.00 qps: 8965.04 (r/w/o: 8965.04/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 326s ] thds: 64 tps: 640.00 qps: 8959.98 (r/w/o: 8959.98/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 327s ] thds: 64 tps: 666.02 qps: 9361.32 (r/w/o: 9361.32/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 328s ] thds: 64 tps: 637.99 qps: 8986.89 (r/w/o: 8986.89/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 329s ] thds: 64 tps: 610.00 qps: 8518.05 (r/w/o: 8518.05/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 330s ] thds: 64 tps: 646.99 qps: 9094.90 (r/w/o: 9094.90/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 331s ] thds: 64 tps: 657.01 qps: 9155.18 (r/w/o: 9155.18/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 332s ] thds: 64 tps: 651.99 qps: 9142.86 (r/w/o: 9142.86/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 333s ] thds: 64 tps: 641.00 qps: 9000.03 (r/w/o: 9000.03/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 334s ] thds: 64 tps: 625.99 qps: 8755.83 (r/w/o: 8755.83/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 335s ] thds: 64 tps: 665.98 qps: 9317.78 (r/w/o: 9317.78/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 336s ] thds: 64 tps: 640.02 qps: 8882.32 (r/w/o: 8882.32/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 337s ] thds: 64 tps: 627.00 qps: 8873.95 (r/w/o: 8873.95/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 338s ] thds: 64 tps: 641.97 qps: 8909.59 (r/w/o: 8909.59/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 339s ] thds: 64 tps: 618.02 qps: 8681.32 (r/w/o: 8681.32/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 340s ] thds: 64 tps: 590.01 qps: 8264.14 (r/w/o: 8264.14/0.00/0.00) lat (ms,95%): 186.54 err/s: 0.00 reconn/s: 0.00
+[ 341s ] thds: 64 tps: 663.98 qps: 9321.66 (r/w/o: 9321.66/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 342s ] thds: 64 tps: 675.02 qps: 9433.35 (r/w/o: 9433.35/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 343s ] thds: 64 tps: 657.00 qps: 9196.98 (r/w/o: 9196.98/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 344s ] thds: 64 tps: 584.00 qps: 8162.05 (r/w/o: 8162.05/0.00/0.00) lat (ms,95%): 186.54 err/s: 0.00 reconn/s: 0.00
+[ 345s ] thds: 64 tps: 629.01 qps: 8780.13 (r/w/o: 8780.13/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 346s ] thds: 64 tps: 638.00 qps: 9004.95 (r/w/o: 9004.95/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 347s ] thds: 64 tps: 654.97 qps: 9038.62 (r/w/o: 9038.62/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 348s ] thds: 64 tps: 651.03 qps: 9143.39 (r/w/o: 9143.39/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 349s ] thds: 64 tps: 652.99 qps: 9221.80 (r/w/o: 9221.80/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 350s ] thds: 64 tps: 637.00 qps: 8900.98 (r/w/o: 8900.98/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 351s ] thds: 64 tps: 643.00 qps: 8987.97 (r/w/o: 8987.97/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 352s ] thds: 64 tps: 647.00 qps: 9053.07 (r/w/o: 9053.07/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 353s ] thds: 64 tps: 653.00 qps: 9220.02 (r/w/o: 9220.02/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 354s ] thds: 64 tps: 617.01 qps: 8644.13 (r/w/o: 8644.13/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 355s ] thds: 64 tps: 631.01 qps: 8723.07 (r/w/o: 8723.07/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 356s ] thds: 64 tps: 626.97 qps: 8853.62 (r/w/o: 8853.62/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 357s ] thds: 64 tps: 649.02 qps: 9076.31 (r/w/o: 9076.31/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 358s ] thds: 64 tps: 625.00 qps: 8707.00 (r/w/o: 8707.00/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 359s ] thds: 64 tps: 626.00 qps: 8764.94 (r/w/o: 8764.94/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 360s ] thds: 64 tps: 691.99 qps: 9749.89 (r/w/o: 9749.89/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 361s ] thds: 64 tps: 684.01 qps: 9514.12 (r/w/o: 9514.12/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 362s ] thds: 64 tps: 664.00 qps: 9390.99 (r/w/o: 9390.99/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 363s ] thds: 64 tps: 643.99 qps: 8929.86 (r/w/o: 8929.86/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 364s ] thds: 64 tps: 625.01 qps: 8715.07 (r/w/o: 8715.07/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 365s ] thds: 64 tps: 668.00 qps: 9427.98 (r/w/o: 9427.98/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 366s ] thds: 64 tps: 655.01 qps: 9084.10 (r/w/o: 9084.10/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 367s ] thds: 64 tps: 666.00 qps: 9354.99 (r/w/o: 9354.99/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 368s ] thds: 64 tps: 622.00 qps: 8760.95 (r/w/o: 8760.95/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 369s ] thds: 64 tps: 605.00 qps: 8463.97 (r/w/o: 8463.97/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 370s ] thds: 64 tps: 646.00 qps: 8944.04 (r/w/o: 8944.04/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 371s ] thds: 64 tps: 644.00 qps: 9136.96 (r/w/o: 9136.96/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 372s ] thds: 64 tps: 545.01 qps: 7619.09 (r/w/o: 7619.09/0.00/0.00) lat (ms,95%): 244.38 err/s: 0.00 reconn/s: 0.00
+[ 373s ] thds: 64 tps: 650.00 qps: 9097.00 (r/w/o: 9097.00/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 374s ] thds: 64 tps: 462.00 qps: 6429.93 (r/w/o: 6429.93/0.00/0.00) lat (ms,95%): 262.64 err/s: 0.00 reconn/s: 0.00
+[ 375s ] thds: 64 tps: 620.00 qps: 8569.01 (r/w/o: 8569.01/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 376s ] thds: 64 tps: 652.99 qps: 9300.84 (r/w/o: 9300.84/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 377s ] thds: 64 tps: 670.02 qps: 9300.28 (r/w/o: 9300.28/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 378s ] thds: 64 tps: 627.99 qps: 8823.79 (r/w/o: 8823.79/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 379s ] thds: 64 tps: 634.01 qps: 8834.10 (r/w/o: 8834.10/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 380s ] thds: 64 tps: 662.00 qps: 9360.95 (r/w/o: 9360.95/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 381s ] thds: 64 tps: 661.01 qps: 9227.07 (r/w/o: 9227.07/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 382s ] thds: 64 tps: 687.00 qps: 9586.98 (r/w/o: 9586.98/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 383s ] thds: 64 tps: 673.99 qps: 9411.88 (r/w/o: 9411.88/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 384s ] thds: 64 tps: 640.01 qps: 8983.08 (r/w/o: 8983.08/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 385s ] thds: 64 tps: 678.99 qps: 9448.86 (r/w/o: 9448.86/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 386s ] thds: 64 tps: 663.02 qps: 9385.28 (r/w/o: 9385.28/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 387s ] thds: 64 tps: 693.00 qps: 9615.97 (r/w/o: 9615.97/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 388s ] thds: 64 tps: 662.99 qps: 9382.92 (r/w/o: 9382.92/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 389s ] thds: 64 tps: 625.98 qps: 8742.79 (r/w/o: 8742.79/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 390s ] thds: 64 tps: 692.01 qps: 9590.11 (r/w/o: 9590.11/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 391s ] thds: 64 tps: 683.02 qps: 9717.21 (r/w/o: 9717.21/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 392s ] thds: 64 tps: 694.00 qps: 9547.05 (r/w/o: 9547.05/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 393s ] thds: 64 tps: 675.99 qps: 9551.84 (r/w/o: 9551.84/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 394s ] thds: 64 tps: 639.00 qps: 9082.97 (r/w/o: 9082.97/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 395s ] thds: 64 tps: 712.99 qps: 9763.93 (r/w/o: 9763.93/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 396s ] thds: 64 tps: 682.01 qps: 9595.07 (r/w/o: 9595.07/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 397s ] thds: 64 tps: 688.01 qps: 9736.11 (r/w/o: 9736.11/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 398s ] thds: 64 tps: 681.01 qps: 9512.12 (r/w/o: 9512.12/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 399s ] thds: 64 tps: 643.97 qps: 9003.64 (r/w/o: 9003.64/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 400s ] thds: 64 tps: 607.01 qps: 8476.16 (r/w/o: 8476.16/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 401s ] thds: 64 tps: 672.00 qps: 9305.02 (r/w/o: 9305.02/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 402s ] thds: 64 tps: 710.99 qps: 10064.92 (r/w/o: 10064.92/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 403s ] thds: 64 tps: 683.02 qps: 9643.25 (r/w/o: 9643.25/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 404s ] thds: 64 tps: 609.99 qps: 8430.81 (r/w/o: 8430.81/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 405s ] thds: 64 tps: 636.01 qps: 8927.12 (r/w/o: 8927.12/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 406s ] thds: 64 tps: 685.00 qps: 9600.95 (r/w/o: 9600.95/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 407s ] thds: 64 tps: 708.00 qps: 9814.94 (r/w/o: 9814.94/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 408s ] thds: 64 tps: 662.00 qps: 9347.01 (r/w/o: 9347.01/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 409s ] thds: 64 tps: 669.01 qps: 9380.09 (r/w/o: 9380.09/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 410s ] thds: 64 tps: 684.94 qps: 9566.19 (r/w/o: 9566.19/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 411s ] thds: 64 tps: 711.05 qps: 9956.76 (r/w/o: 9956.76/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 412s ] thds: 64 tps: 700.01 qps: 9799.10 (r/w/o: 9799.10/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 413s ] thds: 64 tps: 687.99 qps: 9621.87 (r/w/o: 9621.87/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 414s ] thds: 64 tps: 652.00 qps: 9137.01 (r/w/o: 9137.01/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 415s ] thds: 64 tps: 663.99 qps: 9291.82 (r/w/o: 9291.82/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 416s ] thds: 64 tps: 680.01 qps: 9456.16 (r/w/o: 9456.16/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 417s ] thds: 64 tps: 698.02 qps: 9838.25 (r/w/o: 9838.25/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 418s ] thds: 64 tps: 670.00 qps: 9504.93 (r/w/o: 9504.93/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 419s ] thds: 64 tps: 609.98 qps: 8376.73 (r/w/o: 8376.73/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 420s ] thds: 64 tps: 695.01 qps: 9635.11 (r/w/o: 9635.11/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 421s ] thds: 64 tps: 696.98 qps: 9813.65 (r/w/o: 9813.65/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 422s ] thds: 64 tps: 700.03 qps: 9836.39 (r/w/o: 9836.39/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 423s ] thds: 64 tps: 687.01 qps: 9685.17 (r/w/o: 9685.17/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 424s ] thds: 64 tps: 667.98 qps: 9282.77 (r/w/o: 9282.77/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 425s ] thds: 64 tps: 712.01 qps: 9956.08 (r/w/o: 9956.08/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 426s ] thds: 64 tps: 698.99 qps: 9727.89 (r/w/o: 9727.89/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 427s ] thds: 64 tps: 693.02 qps: 9847.31 (r/w/o: 9847.31/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 428s ] thds: 64 tps: 670.00 qps: 9418.96 (r/w/o: 9418.96/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 429s ] thds: 64 tps: 657.98 qps: 9097.76 (r/w/o: 9097.76/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 430s ] thds: 64 tps: 651.01 qps: 9130.09 (r/w/o: 9130.09/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 431s ] thds: 64 tps: 686.00 qps: 9651.00 (r/w/o: 9651.00/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 432s ] thds: 64 tps: 565.00 qps: 7869.97 (r/w/o: 7869.97/0.00/0.00) lat (ms,95%): 231.53 err/s: 0.00 reconn/s: 0.00
+[ 433s ] thds: 64 tps: 650.00 qps: 9105.00 (r/w/o: 9105.00/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 434s ] thds: 64 tps: 573.01 qps: 8033.11 (r/w/o: 8033.11/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 435s ] thds: 64 tps: 628.99 qps: 8837.79 (r/w/o: 8837.79/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 436s ] thds: 64 tps: 679.00 qps: 9465.07 (r/w/o: 9465.07/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 437s ] thds: 64 tps: 668.99 qps: 9388.87 (r/w/o: 9388.87/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 438s ] thds: 64 tps: 612.02 qps: 8581.34 (r/w/o: 8581.34/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 439s ] thds: 64 tps: 641.99 qps: 9001.89 (r/w/o: 9001.89/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 440s ] thds: 64 tps: 659.00 qps: 9307.96 (r/w/o: 9307.96/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 441s ] thds: 64 tps: 683.99 qps: 9421.88 (r/w/o: 9421.88/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 442s ] thds: 64 tps: 681.00 qps: 9606.03 (r/w/o: 9606.03/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 443s ] thds: 64 tps: 657.00 qps: 9141.97 (r/w/o: 9141.97/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 444s ] thds: 64 tps: 641.01 qps: 8998.13 (r/w/o: 8998.13/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 445s ] thds: 64 tps: 671.01 qps: 9382.10 (r/w/o: 9382.10/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 446s ] thds: 64 tps: 653.98 qps: 9257.71 (r/w/o: 9257.71/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 447s ] thds: 64 tps: 696.01 qps: 9676.07 (r/w/o: 9676.07/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 448s ] thds: 64 tps: 675.00 qps: 9410.94 (r/w/o: 9410.94/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 449s ] thds: 64 tps: 642.01 qps: 8969.13 (r/w/o: 8969.13/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 450s ] thds: 64 tps: 666.99 qps: 9449.91 (r/w/o: 9449.91/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 451s ] thds: 64 tps: 683.01 qps: 9443.18 (r/w/o: 9443.18/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 452s ] thds: 64 tps: 683.00 qps: 9626.95 (r/w/o: 9626.95/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 453s ] thds: 64 tps: 670.99 qps: 9398.93 (r/w/o: 9398.93/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 454s ] thds: 64 tps: 655.00 qps: 9182.97 (r/w/o: 9182.97/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 455s ] thds: 64 tps: 677.01 qps: 9411.12 (r/w/o: 9411.12/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 456s ] thds: 64 tps: 669.00 qps: 9365.05 (r/w/o: 9365.05/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 457s ] thds: 64 tps: 692.00 qps: 9672.97 (r/w/o: 9672.97/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 458s ] thds: 64 tps: 650.99 qps: 9106.85 (r/w/o: 9106.85/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 459s ] thds: 64 tps: 639.99 qps: 9009.85 (r/w/o: 9009.85/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 460s ] thds: 64 tps: 590.01 qps: 8306.19 (r/w/o: 8306.19/0.00/0.00) lat (ms,95%): 200.47 err/s: 0.00 reconn/s: 0.00
+[ 461s ] thds: 64 tps: 695.01 qps: 9660.08 (r/w/o: 9660.08/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 462s ] thds: 64 tps: 694.97 qps: 9793.61 (r/w/o: 9793.61/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 463s ] thds: 64 tps: 674.02 qps: 9335.26 (r/w/o: 9335.26/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 464s ] thds: 64 tps: 599.99 qps: 8402.87 (r/w/o: 8402.87/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 465s ] thds: 64 tps: 628.01 qps: 8862.10 (r/w/o: 8862.10/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 466s ] thds: 64 tps: 673.99 qps: 9397.90 (r/w/o: 9397.90/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 467s ] thds: 64 tps: 677.03 qps: 9509.37 (r/w/o: 9509.37/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 468s ] thds: 64 tps: 642.99 qps: 8996.83 (r/w/o: 8996.83/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 469s ] thds: 64 tps: 649.00 qps: 9110.95 (r/w/o: 9110.95/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 470s ] thds: 64 tps: 658.00 qps: 9102.00 (r/w/o: 9102.00/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 471s ] thds: 64 tps: 681.99 qps: 9637.81 (r/w/o: 9637.81/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 472s ] thds: 64 tps: 693.01 qps: 9738.18 (r/w/o: 9738.18/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 473s ] thds: 64 tps: 694.00 qps: 9631.07 (r/w/o: 9631.07/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 474s ] thds: 64 tps: 643.00 qps: 9076.07 (r/w/o: 9076.07/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 475s ] thds: 64 tps: 636.99 qps: 8803.84 (r/w/o: 8803.84/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 476s ] thds: 64 tps: 648.01 qps: 9167.21 (r/w/o: 9167.21/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 477s ] thds: 64 tps: 658.99 qps: 9219.89 (r/w/o: 9219.89/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 478s ] thds: 64 tps: 648.01 qps: 9104.15 (r/w/o: 9104.15/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 479s ] thds: 64 tps: 646.00 qps: 9062.98 (r/w/o: 9062.98/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 480s ] thds: 64 tps: 668.99 qps: 9244.86 (r/w/o: 9244.86/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 481s ] thds: 64 tps: 690.01 qps: 9634.16 (r/w/o: 9634.16/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 482s ] thds: 64 tps: 673.99 qps: 9575.90 (r/w/o: 9575.90/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 483s ] thds: 64 tps: 664.00 qps: 9203.94 (r/w/o: 9203.94/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 484s ] thds: 64 tps: 642.00 qps: 8999.01 (r/w/o: 8999.01/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 485s ] thds: 64 tps: 678.00 qps: 9516.00 (r/w/o: 9516.00/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 486s ] thds: 64 tps: 682.00 qps: 9578.04 (r/w/o: 9578.04/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 487s ] thds: 64 tps: 690.00 qps: 9696.97 (r/w/o: 9696.97/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 488s ] thds: 64 tps: 674.99 qps: 9366.86 (r/w/o: 9366.86/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 489s ] thds: 64 tps: 639.01 qps: 9110.19 (r/w/o: 9110.19/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 490s ] thds: 64 tps: 678.99 qps: 9375.83 (r/w/o: 9375.83/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 491s ] thds: 64 tps: 680.00 qps: 9576.97 (r/w/o: 9576.97/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 492s ] thds: 64 tps: 592.01 qps: 8228.15 (r/w/o: 8228.15/0.00/0.00) lat (ms,95%): 207.82 err/s: 0.00 reconn/s: 0.00
+[ 493s ] thds: 64 tps: 686.98 qps: 9595.74 (r/w/o: 9595.74/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 494s ] thds: 64 tps: 561.02 qps: 7894.28 (r/w/o: 7894.28/0.00/0.00) lat (ms,95%): 235.74 err/s: 0.00 reconn/s: 0.00
+[ 495s ] thds: 64 tps: 634.00 qps: 8909.05 (r/w/o: 8909.05/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 496s ] thds: 64 tps: 683.98 qps: 9564.78 (r/w/o: 9564.78/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 497s ] thds: 64 tps: 705.00 qps: 9780.06 (r/w/o: 9780.06/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 498s ] thds: 64 tps: 621.97 qps: 8739.64 (r/w/o: 8739.64/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 499s ] thds: 64 tps: 649.03 qps: 9175.46 (r/w/o: 9175.46/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 500s ] thds: 64 tps: 641.99 qps: 8903.88 (r/w/o: 8903.88/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 501s ] thds: 64 tps: 667.02 qps: 9366.23 (r/w/o: 9366.23/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 502s ] thds: 64 tps: 696.00 qps: 9727.00 (r/w/o: 9727.00/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 503s ] thds: 64 tps: 676.99 qps: 9432.86 (r/w/o: 9432.86/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 504s ] thds: 64 tps: 489.00 qps: 6904.06 (r/w/o: 6904.06/0.00/0.00) lat (ms,95%): 223.34 err/s: 0.00 reconn/s: 0.00
+[ 505s ] thds: 64 tps: 662.98 qps: 9260.65 (r/w/o: 9260.65/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 506s ] thds: 64 tps: 698.00 qps: 9769.07 (r/w/o: 9769.07/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 507s ] thds: 64 tps: 711.01 qps: 9945.16 (r/w/o: 9945.16/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 508s ] thds: 64 tps: 694.01 qps: 9720.21 (r/w/o: 9720.21/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 509s ] thds: 64 tps: 674.99 qps: 9387.84 (r/w/o: 9387.84/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 510s ] thds: 64 tps: 553.01 qps: 7801.13 (r/w/o: 7801.13/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 511s ] thds: 64 tps: 441.99 qps: 6175.82 (r/w/o: 6175.82/0.00/0.00) lat (ms,95%): 235.74 err/s: 0.00 reconn/s: 0.00
+[ 512s ] thds: 64 tps: 617.00 qps: 8620.94 (r/w/o: 8620.94/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 513s ] thds: 64 tps: 679.01 qps: 9556.07 (r/w/o: 9556.07/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 514s ] thds: 64 tps: 678.00 qps: 9450.02 (r/w/o: 9450.02/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 515s ] thds: 64 tps: 689.00 qps: 9656.98 (r/w/o: 9656.98/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 516s ] thds: 64 tps: 721.00 qps: 10060.96 (r/w/o: 10060.96/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 517s ] thds: 64 tps: 702.01 qps: 9894.16 (r/w/o: 9894.16/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 518s ] thds: 64 tps: 664.01 qps: 9370.14 (r/w/o: 9370.14/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 519s ] thds: 64 tps: 657.00 qps: 9129.93 (r/w/o: 9129.93/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 520s ] thds: 64 tps: 613.98 qps: 8548.77 (r/w/o: 8548.77/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 521s ] thds: 64 tps: 709.00 qps: 9918.06 (r/w/o: 9918.06/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 522s ] thds: 64 tps: 692.00 qps: 9629.99 (r/w/o: 9629.99/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 523s ] thds: 64 tps: 679.02 qps: 9613.23 (r/w/o: 9613.23/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 524s ] thds: 64 tps: 632.96 qps: 8827.48 (r/w/o: 8827.48/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 525s ] thds: 64 tps: 657.02 qps: 9192.24 (r/w/o: 9192.24/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 526s ] thds: 64 tps: 704.02 qps: 9927.24 (r/w/o: 9927.24/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 527s ] thds: 64 tps: 709.99 qps: 9792.88 (r/w/o: 9792.88/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 528s ] thds: 64 tps: 676.00 qps: 9552.06 (r/w/o: 9552.06/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 529s ] thds: 64 tps: 673.01 qps: 9477.08 (r/w/o: 9477.08/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 530s ] thds: 64 tps: 694.99 qps: 9648.82 (r/w/o: 9648.82/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 531s ] thds: 64 tps: 716.02 qps: 9979.24 (r/w/o: 9979.24/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 532s ] thds: 64 tps: 702.99 qps: 9884.91 (r/w/o: 9884.91/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 533s ] thds: 64 tps: 704.00 qps: 9950.99 (r/w/o: 9950.99/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 534s ] thds: 64 tps: 684.00 qps: 9568.97 (r/w/o: 9568.97/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 535s ] thds: 64 tps: 675.00 qps: 9365.94 (r/w/o: 9365.94/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 536s ] thds: 64 tps: 682.00 qps: 9564.06 (r/w/o: 9564.06/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 537s ] thds: 64 tps: 730.98 qps: 10224.78 (r/w/o: 10224.78/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 538s ] thds: 64 tps: 693.02 qps: 9768.21 (r/w/o: 9768.21/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 539s ] thds: 64 tps: 662.00 qps: 9275.02 (r/w/o: 9275.02/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 540s ] thds: 64 tps: 691.99 qps: 9663.87 (r/w/o: 9663.87/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 541s ] thds: 64 tps: 705.01 qps: 9815.20 (r/w/o: 9815.20/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 542s ] thds: 64 tps: 725.99 qps: 10132.85 (r/w/o: 10132.85/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 543s ] thds: 64 tps: 703.00 qps: 9838.06 (r/w/o: 9838.06/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 544s ] thds: 64 tps: 675.00 qps: 9493.99 (r/w/o: 9493.99/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 545s ] thds: 64 tps: 720.00 qps: 10089.04 (r/w/o: 10089.04/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 546s ] thds: 64 tps: 701.00 qps: 9933.94 (r/w/o: 9933.94/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 547s ] thds: 64 tps: 753.00 qps: 10423.00 (r/w/o: 10423.00/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 548s ] thds: 64 tps: 703.00 qps: 9876.97 (r/w/o: 9876.97/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 549s ] thds: 64 tps: 690.01 qps: 9588.12 (r/w/o: 9588.12/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 550s ] thds: 64 tps: 696.99 qps: 9847.92 (r/w/o: 9847.92/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 551s ] thds: 64 tps: 714.00 qps: 9938.97 (r/w/o: 9938.97/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 552s ] thds: 64 tps: 600.00 qps: 8341.02 (r/w/o: 8341.02/0.00/0.00) lat (ms,95%): 244.38 err/s: 0.00 reconn/s: 0.00
+[ 553s ] thds: 64 tps: 699.01 qps: 9896.14 (r/w/o: 9896.14/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 554s ] thds: 64 tps: 650.00 qps: 8978.99 (r/w/o: 8978.99/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 555s ] thds: 64 tps: 662.00 qps: 9348.98 (r/w/o: 9348.98/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 556s ] thds: 64 tps: 703.00 qps: 9867.98 (r/w/o: 9867.98/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 557s ] thds: 64 tps: 714.99 qps: 10008.81 (r/w/o: 10008.81/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 558s ] thds: 64 tps: 656.02 qps: 9120.27 (r/w/o: 9120.27/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 559s ] thds: 64 tps: 675.98 qps: 9568.73 (r/w/o: 9568.73/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 560s ] thds: 64 tps: 757.01 qps: 10540.07 (r/w/o: 10540.07/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 561s ] thds: 64 tps: 735.01 qps: 10279.19 (r/w/o: 10279.19/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 562s ] thds: 64 tps: 738.98 qps: 10411.78 (r/w/o: 10411.78/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 563s ] thds: 64 tps: 757.01 qps: 10581.12 (r/w/o: 10581.12/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 564s ] thds: 64 tps: 736.00 qps: 10280.99 (r/w/o: 10280.99/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 565s ] thds: 64 tps: 712.99 qps: 9962.87 (r/w/o: 9962.87/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 566s ] thds: 64 tps: 745.01 qps: 10293.16 (r/w/o: 10293.16/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 567s ] thds: 64 tps: 739.00 qps: 10446.98 (r/w/o: 10446.98/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 568s ] thds: 64 tps: 716.98 qps: 10098.74 (r/w/o: 10098.74/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 569s ] thds: 64 tps: 723.01 qps: 10136.12 (r/w/o: 10136.12/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 570s ] thds: 64 tps: 719.02 qps: 10049.22 (r/w/o: 10049.22/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 571s ] thds: 64 tps: 724.00 qps: 10124.01 (r/w/o: 10124.01/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 572s ] thds: 64 tps: 723.98 qps: 10127.74 (r/w/o: 10127.74/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 573s ] thds: 64 tps: 714.01 qps: 10038.14 (r/w/o: 10038.14/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 574s ] thds: 64 tps: 720.00 qps: 10097.01 (r/w/o: 10097.01/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 575s ] thds: 64 tps: 767.99 qps: 10713.88 (r/w/o: 10713.88/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 576s ] thds: 64 tps: 763.02 qps: 10636.22 (r/w/o: 10636.22/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 577s ] thds: 64 tps: 793.99 qps: 11174.82 (r/w/o: 11174.82/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 578s ] thds: 64 tps: 744.97 qps: 10426.56 (r/w/o: 10426.56/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 579s ] thds: 64 tps: 712.03 qps: 9931.45 (r/w/o: 9931.45/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 580s ] thds: 64 tps: 622.99 qps: 8770.92 (r/w/o: 8770.92/0.00/0.00) lat (ms,95%): 186.54 err/s: 0.00 reconn/s: 0.00
+[ 581s ] thds: 64 tps: 756.98 qps: 10568.67 (r/w/o: 10568.67/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 582s ] thds: 64 tps: 763.03 qps: 10708.46 (r/w/o: 10708.46/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 583s ] thds: 64 tps: 782.00 qps: 10910.02 (r/w/o: 10910.02/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 584s ] thds: 64 tps: 659.01 qps: 9189.08 (r/w/o: 9189.08/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 585s ] thds: 64 tps: 729.00 qps: 10225.07 (r/w/o: 10225.07/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 586s ] thds: 64 tps: 760.99 qps: 10681.91 (r/w/o: 10681.91/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 587s ] thds: 64 tps: 768.98 qps: 10752.74 (r/w/o: 10752.74/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 588s ] thds: 64 tps: 756.99 qps: 10545.86 (r/w/o: 10545.86/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 589s ] thds: 64 tps: 759.03 qps: 10671.46 (r/w/o: 10671.46/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 590s ] thds: 64 tps: 758.99 qps: 10557.80 (r/w/o: 10557.80/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 591s ] thds: 64 tps: 761.01 qps: 10706.18 (r/w/o: 10706.18/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 592s ] thds: 64 tps: 756.98 qps: 10533.79 (r/w/o: 10533.79/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 593s ] thds: 64 tps: 746.00 qps: 10572.97 (r/w/o: 10572.97/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 594s ] thds: 64 tps: 726.00 qps: 10143.00 (r/w/o: 10143.00/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 595s ] thds: 64 tps: 724.01 qps: 10199.08 (r/w/o: 10199.08/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 596s ] thds: 64 tps: 727.99 qps: 10138.91 (r/w/o: 10138.91/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 597s ] thds: 64 tps: 773.02 qps: 10779.33 (r/w/o: 10779.33/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 598s ] thds: 64 tps: 748.98 qps: 10537.69 (r/w/o: 10537.69/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 599s ] thds: 64 tps: 726.01 qps: 10178.12 (r/w/o: 10178.12/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 600s ] thds: 64 tps: 748.98 qps: 10481.79 (r/w/o: 10481.79/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 601s ] thds: 64 tps: 768.00 qps: 10709.03 (r/w/o: 10709.03/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 602s ] thds: 64 tps: 746.01 qps: 10490.13 (r/w/o: 10490.13/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 603s ] thds: 64 tps: 763.99 qps: 10626.87 (r/w/o: 10626.87/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 604s ] thds: 64 tps: 711.00 qps: 9968.98 (r/w/o: 9968.98/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 605s ] thds: 64 tps: 728.00 qps: 10172.04 (r/w/o: 10172.04/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 606s ] thds: 64 tps: 748.02 qps: 10494.33 (r/w/o: 10494.33/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 607s ] thds: 64 tps: 742.99 qps: 10365.80 (r/w/o: 10365.80/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 608s ] thds: 64 tps: 733.99 qps: 10282.93 (r/w/o: 10282.93/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 609s ] thds: 64 tps: 671.01 qps: 9455.11 (r/w/o: 9455.11/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 610s ] thds: 64 tps: 727.99 qps: 10182.89 (r/w/o: 10182.89/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 611s ] thds: 64 tps: 748.01 qps: 10524.18 (r/w/o: 10524.18/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 612s ] thds: 64 tps: 610.98 qps: 8556.69 (r/w/o: 8556.69/0.00/0.00) lat (ms,95%): 207.82 err/s: 0.00 reconn/s: 0.00
+[ 613s ] thds: 64 tps: 769.03 qps: 10628.41 (r/w/o: 10628.41/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 614s ] thds: 64 tps: 594.99 qps: 8471.91 (r/w/o: 8471.91/0.00/0.00) lat (ms,95%): 186.54 err/s: 0.00 reconn/s: 0.00
+[ 615s ] thds: 64 tps: 693.01 qps: 9655.10 (r/w/o: 9655.10/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 616s ] thds: 64 tps: 743.98 qps: 10313.79 (r/w/o: 10313.79/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 617s ] thds: 64 tps: 718.99 qps: 10165.89 (r/w/o: 10165.89/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 618s ] thds: 64 tps: 702.99 qps: 9687.92 (r/w/o: 9687.92/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 619s ] thds: 64 tps: 708.01 qps: 10008.13 (r/w/o: 10008.13/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 620s ] thds: 64 tps: 722.01 qps: 10124.14 (r/w/o: 10124.14/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 621s ] thds: 64 tps: 751.99 qps: 10479.91 (r/w/o: 10479.91/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 622s ] thds: 64 tps: 747.00 qps: 10550.05 (r/w/o: 10550.05/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 623s ] thds: 64 tps: 750.01 qps: 10485.09 (r/w/o: 10485.09/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 624s ] thds: 64 tps: 715.99 qps: 10067.93 (r/w/o: 10067.93/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 625s ] thds: 64 tps: 732.02 qps: 10245.29 (r/w/o: 10245.29/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 626s ] thds: 64 tps: 753.99 qps: 10470.88 (r/w/o: 10470.88/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 627s ] thds: 64 tps: 759.99 qps: 10561.85 (r/w/o: 10561.85/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 628s ] thds: 64 tps: 731.00 qps: 10371.02 (r/w/o: 10371.02/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 629s ] thds: 64 tps: 730.02 qps: 10181.21 (r/w/o: 10181.21/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 630s ] thds: 64 tps: 735.98 qps: 10351.73 (r/w/o: 10351.73/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 631s ] thds: 64 tps: 765.00 qps: 10797.06 (r/w/o: 10797.06/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 632s ] thds: 64 tps: 784.99 qps: 10830.86 (r/w/o: 10830.86/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 633s ] thds: 64 tps: 761.02 qps: 10715.22 (r/w/o: 10715.22/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 634s ] thds: 64 tps: 743.99 qps: 10427.86 (r/w/o: 10427.86/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 635s ] thds: 64 tps: 813.96 qps: 11303.42 (r/w/o: 11303.42/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 636s ] thds: 64 tps: 799.04 qps: 11218.56 (r/w/o: 11218.56/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 637s ] thds: 64 tps: 773.98 qps: 10817.77 (r/w/o: 10817.77/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 638s ] thds: 64 tps: 756.00 qps: 10551.01 (r/w/o: 10551.01/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 639s ] thds: 64 tps: 702.01 qps: 9881.15 (r/w/o: 9881.15/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 640s ] thds: 64 tps: 691.00 qps: 9684.05 (r/w/o: 9684.05/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 641s ] thds: 64 tps: 775.00 qps: 10843.96 (r/w/o: 10843.96/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 642s ] thds: 64 tps: 757.00 qps: 10650.00 (r/w/o: 10650.00/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 643s ] thds: 64 tps: 768.99 qps: 10755.89 (r/w/o: 10755.89/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 644s ] thds: 64 tps: 691.02 qps: 9544.34 (r/w/o: 9544.34/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 645s ] thds: 64 tps: 718.99 qps: 10201.79 (r/w/o: 10201.79/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 646s ] thds: 64 tps: 784.99 qps: 11033.90 (r/w/o: 11033.90/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 647s ] thds: 64 tps: 750.02 qps: 10431.29 (r/w/o: 10431.29/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 648s ] thds: 64 tps: 740.97 qps: 10343.64 (r/w/o: 10343.64/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 649s ] thds: 64 tps: 730.02 qps: 10276.26 (r/w/o: 10276.26/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 650s ] thds: 64 tps: 746.99 qps: 10427.85 (r/w/o: 10427.85/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 651s ] thds: 64 tps: 784.00 qps: 10983.05 (r/w/o: 10983.05/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 652s ] thds: 64 tps: 759.00 qps: 10565.99 (r/w/o: 10565.99/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 653s ] thds: 64 tps: 743.02 qps: 10455.35 (r/w/o: 10455.35/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 654s ] thds: 64 tps: 709.98 qps: 9926.65 (r/w/o: 9926.65/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 655s ] thds: 64 tps: 718.01 qps: 10069.08 (r/w/o: 10069.08/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 656s ] thds: 64 tps: 756.00 qps: 10582.95 (r/w/o: 10582.95/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 657s ] thds: 64 tps: 769.00 qps: 10681.98 (r/w/o: 10681.98/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 658s ] thds: 64 tps: 744.02 qps: 10455.25 (r/w/o: 10455.25/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 659s ] thds: 64 tps: 743.99 qps: 10412.87 (r/w/o: 10412.87/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 660s ] thds: 64 tps: 760.99 qps: 10703.92 (r/w/o: 10703.92/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 661s ] thds: 64 tps: 792.99 qps: 11081.92 (r/w/o: 11081.92/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 662s ] thds: 64 tps: 793.02 qps: 11129.30 (r/w/o: 11129.30/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 663s ] thds: 64 tps: 777.99 qps: 10870.86 (r/w/o: 10870.86/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 664s ] thds: 64 tps: 706.00 qps: 9867.00 (r/w/o: 9867.00/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 665s ] thds: 64 tps: 750.00 qps: 10538.03 (r/w/o: 10538.03/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 666s ] thds: 64 tps: 760.01 qps: 10580.13 (r/w/o: 10580.13/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 667s ] thds: 64 tps: 740.98 qps: 10470.69 (r/w/o: 10470.69/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 668s ] thds: 64 tps: 757.99 qps: 10589.87 (r/w/o: 10589.87/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 669s ] thds: 64 tps: 702.01 qps: 9753.16 (r/w/o: 9753.16/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 670s ] thds: 64 tps: 721.01 qps: 10168.14 (r/w/o: 10168.14/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 671s ] thds: 64 tps: 804.01 qps: 11302.11 (r/w/o: 11302.11/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 672s ] thds: 64 tps: 651.00 qps: 9026.97 (r/w/o: 9026.97/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 673s ] thds: 64 tps: 764.99 qps: 10686.91 (r/w/o: 10686.91/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 674s ] thds: 64 tps: 697.99 qps: 9835.89 (r/w/o: 9835.89/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 675s ] thds: 64 tps: 720.99 qps: 10001.90 (r/w/o: 10001.90/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 676s ] thds: 64 tps: 776.00 qps: 10872.02 (r/w/o: 10872.02/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 677s ] thds: 64 tps: 772.02 qps: 10778.32 (r/w/o: 10778.32/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 678s ] thds: 64 tps: 713.98 qps: 10037.70 (r/w/o: 10037.70/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 679s ] thds: 64 tps: 748.00 qps: 10524.00 (r/w/o: 10524.00/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 680s ] thds: 64 tps: 759.01 qps: 10589.17 (r/w/o: 10589.17/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 681s ] thds: 64 tps: 811.00 qps: 11424.00 (r/w/o: 11424.00/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 682s ] thds: 64 tps: 809.99 qps: 11239.87 (r/w/o: 11239.87/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 683s ] thds: 64 tps: 788.00 qps: 11041.06 (r/w/o: 11041.06/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 684s ] thds: 64 tps: 740.00 qps: 10454.97 (r/w/o: 10454.97/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 685s ] thds: 64 tps: 781.01 qps: 10907.10 (r/w/o: 10907.10/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 686s ] thds: 64 tps: 781.00 qps: 10935.96 (r/w/o: 10935.96/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 687s ] thds: 64 tps: 770.99 qps: 10752.86 (r/w/o: 10752.86/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 688s ] thds: 64 tps: 781.01 qps: 10944.15 (r/w/o: 10944.15/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 689s ] thds: 64 tps: 727.00 qps: 10192.95 (r/w/o: 10192.95/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 690s ] thds: 64 tps: 766.00 qps: 10697.96 (r/w/o: 10697.96/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 691s ] thds: 64 tps: 768.00 qps: 10829.99 (r/w/o: 10829.99/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 692s ] thds: 64 tps: 758.01 qps: 10544.10 (r/w/o: 10544.10/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 693s ] thds: 64 tps: 752.99 qps: 10553.92 (r/w/o: 10553.92/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 694s ] thds: 64 tps: 722.01 qps: 10116.14 (r/w/o: 10116.14/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 695s ] thds: 64 tps: 765.00 qps: 10702.03 (r/w/o: 10702.03/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 696s ] thds: 64 tps: 768.00 qps: 10728.04 (r/w/o: 10728.04/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 697s ] thds: 64 tps: 775.00 qps: 10820.97 (r/w/o: 10820.97/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 698s ] thds: 64 tps: 771.98 qps: 10851.71 (r/w/o: 10851.71/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 699s ] thds: 64 tps: 756.01 qps: 10563.18 (r/w/o: 10563.18/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 700s ] thds: 64 tps: 712.96 qps: 10034.46 (r/w/o: 10034.46/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 701s ] thds: 64 tps: 823.05 qps: 11514.75 (r/w/o: 11514.75/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 702s ] thds: 64 tps: 791.99 qps: 11070.90 (r/w/o: 11070.90/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 703s ] thds: 64 tps: 787.00 qps: 10992.94 (r/w/o: 10992.94/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 704s ] thds: 64 tps: 674.98 qps: 9460.73 (r/w/o: 9460.73/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 705s ] thds: 64 tps: 748.03 qps: 10439.35 (r/w/o: 10439.35/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 706s ] thds: 64 tps: 765.00 qps: 10737.96 (r/w/o: 10737.96/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 707s ] thds: 64 tps: 754.00 qps: 10585.98 (r/w/o: 10585.98/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 708s ] thds: 64 tps: 775.00 qps: 10923.05 (r/w/o: 10923.05/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 709s ] thds: 64 tps: 769.01 qps: 10806.15 (r/w/o: 10806.15/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 710s ] thds: 64 tps: 775.99 qps: 10829.88 (r/w/o: 10829.88/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 711s ] thds: 64 tps: 753.01 qps: 10408.08 (r/w/o: 10408.08/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 712s ] thds: 64 tps: 784.98 qps: 11022.67 (r/w/o: 11022.67/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 713s ] thds: 64 tps: 817.02 qps: 11449.26 (r/w/o: 11449.26/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 714s ] thds: 64 tps: 769.00 qps: 10799.02 (r/w/o: 10799.02/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 715s ] thds: 64 tps: 734.97 qps: 10181.64 (r/w/o: 10181.64/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 716s ] thds: 64 tps: 750.03 qps: 10463.35 (r/w/o: 10463.35/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 717s ] thds: 64 tps: 775.98 qps: 10984.74 (r/w/o: 10984.74/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 718s ] thds: 64 tps: 783.01 qps: 11018.19 (r/w/o: 11018.19/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 719s ] thds: 64 tps: 738.00 qps: 10299.06 (r/w/o: 10299.06/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 720s ] thds: 64 tps: 787.99 qps: 11067.85 (r/w/o: 11067.85/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 721s ] thds: 64 tps: 773.00 qps: 10823.02 (r/w/o: 10823.02/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 722s ] thds: 64 tps: 793.01 qps: 10990.12 (r/w/o: 10990.12/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 723s ] thds: 64 tps: 767.98 qps: 10742.78 (r/w/o: 10742.78/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 724s ] thds: 64 tps: 731.00 qps: 10219.01 (r/w/o: 10219.01/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 725s ] thds: 64 tps: 786.03 qps: 11080.38 (r/w/o: 11080.38/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 726s ] thds: 64 tps: 780.98 qps: 10927.71 (r/w/o: 10927.71/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 727s ] thds: 64 tps: 796.00 qps: 11094.01 (r/w/o: 11094.01/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 728s ] thds: 64 tps: 773.00 qps: 10862.06 (r/w/o: 10862.06/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 729s ] thds: 64 tps: 694.00 qps: 9720.02 (r/w/o: 9720.02/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 730s ] thds: 64 tps: 724.99 qps: 10150.92 (r/w/o: 10150.92/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 731s ] thds: 64 tps: 761.97 qps: 10631.65 (r/w/o: 10631.65/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 732s ] thds: 64 tps: 643.03 qps: 8981.36 (r/w/o: 8981.36/0.00/0.00) lat (ms,95%): 211.60 err/s: 0.00 reconn/s: 0.00
+[ 733s ] thds: 64 tps: 750.99 qps: 10549.84 (r/w/o: 10549.84/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 734s ] thds: 64 tps: 570.00 qps: 8025.03 (r/w/o: 8025.03/0.00/0.00) lat (ms,95%): 207.82 err/s: 0.00 reconn/s: 0.00
+[ 735s ] thds: 64 tps: 645.02 qps: 9084.24 (r/w/o: 9084.24/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 736s ] thds: 64 tps: 745.99 qps: 10317.92 (r/w/o: 10317.92/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 737s ] thds: 64 tps: 721.01 qps: 10155.10 (r/w/o: 10155.10/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 738s ] thds: 64 tps: 695.98 qps: 9766.76 (r/w/o: 9766.76/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 739s ] thds: 64 tps: 714.02 qps: 10007.31 (r/w/o: 10007.31/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 740s ] thds: 64 tps: 740.99 qps: 10297.81 (r/w/o: 10297.81/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 741s ] thds: 64 tps: 769.97 qps: 10758.59 (r/w/o: 10758.59/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 742s ] thds: 64 tps: 738.01 qps: 10424.16 (r/w/o: 10424.16/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 743s ] thds: 64 tps: 751.02 qps: 10515.24 (r/w/o: 10515.24/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 744s ] thds: 64 tps: 706.99 qps: 9795.90 (r/w/o: 9795.90/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 745s ] thds: 64 tps: 745.02 qps: 10486.24 (r/w/o: 10486.24/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 746s ] thds: 64 tps: 744.99 qps: 10334.90 (r/w/o: 10334.90/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 747s ] thds: 64 tps: 739.00 qps: 10366.93 (r/w/o: 10366.93/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 748s ] thds: 64 tps: 796.00 qps: 11208.03 (r/w/o: 11208.03/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 749s ] thds: 64 tps: 738.99 qps: 10327.82 (r/w/o: 10327.82/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 750s ] thds: 64 tps: 766.01 qps: 10803.09 (r/w/o: 10803.09/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 751s ] thds: 64 tps: 783.98 qps: 10920.77 (r/w/o: 10920.77/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 752s ] thds: 64 tps: 778.01 qps: 10956.13 (r/w/o: 10956.13/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 753s ] thds: 64 tps: 779.00 qps: 10876.06 (r/w/o: 10876.06/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 754s ] thds: 64 tps: 706.99 qps: 9853.92 (r/w/o: 9853.92/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 755s ] thds: 64 tps: 740.00 qps: 10361.00 (r/w/o: 10361.00/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 756s ] thds: 64 tps: 747.02 qps: 10417.29 (r/w/o: 10417.29/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 757s ] thds: 64 tps: 787.97 qps: 11054.64 (r/w/o: 11054.64/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 758s ] thds: 64 tps: 780.01 qps: 10970.12 (r/w/o: 10970.12/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 759s ] thds: 64 tps: 715.01 qps: 10045.12 (r/w/o: 10045.12/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 760s ] thds: 64 tps: 701.99 qps: 9802.90 (r/w/o: 9802.90/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 761s ] thds: 64 tps: 788.97 qps: 10991.55 (r/w/o: 10991.55/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 762s ] thds: 64 tps: 772.03 qps: 10807.48 (r/w/o: 10807.48/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 763s ] thds: 64 tps: 800.01 qps: 11205.11 (r/w/o: 11205.11/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 764s ] thds: 64 tps: 671.99 qps: 9449.90 (r/w/o: 9449.90/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 765s ] thds: 64 tps: 733.01 qps: 10229.15 (r/w/o: 10229.15/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 766s ] thds: 64 tps: 781.99 qps: 10949.88 (r/w/o: 10949.88/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 767s ] thds: 64 tps: 772.99 qps: 10926.92 (r/w/o: 10926.92/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 768s ] thds: 64 tps: 766.96 qps: 10668.46 (r/w/o: 10668.46/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 769s ] thds: 64 tps: 744.03 qps: 10348.45 (r/w/o: 10348.45/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 770s ] thds: 64 tps: 757.01 qps: 10605.20 (r/w/o: 10605.20/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 771s ] thds: 64 tps: 758.99 qps: 10662.80 (r/w/o: 10662.80/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 772s ] thds: 64 tps: 754.01 qps: 10432.20 (r/w/o: 10432.20/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 773s ] thds: 64 tps: 784.00 qps: 11119.03 (r/w/o: 11119.03/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 774s ] thds: 64 tps: 699.00 qps: 9832.93 (r/w/o: 9832.93/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 775s ] thds: 64 tps: 723.99 qps: 10188.88 (r/w/o: 10188.88/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 776s ] thds: 64 tps: 735.01 qps: 10133.09 (r/w/o: 10133.09/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 777s ] thds: 64 tps: 738.99 qps: 10397.87 (r/w/o: 10397.87/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 778s ] thds: 64 tps: 754.02 qps: 10520.30 (r/w/o: 10520.30/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 779s ] thds: 64 tps: 707.00 qps: 9967.97 (r/w/o: 9967.97/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 780s ] thds: 64 tps: 763.98 qps: 10658.76 (r/w/o: 10658.76/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 781s ] thds: 64 tps: 783.01 qps: 10945.13 (r/w/o: 10945.13/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 782s ] thds: 64 tps: 769.01 qps: 10694.16 (r/w/o: 10694.16/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 783s ] thds: 64 tps: 751.99 qps: 10650.91 (r/w/o: 10650.91/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 784s ] thds: 64 tps: 758.99 qps: 10596.91 (r/w/o: 10596.91/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 785s ] thds: 64 tps: 820.02 qps: 11481.22 (r/w/o: 11481.22/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 786s ] thds: 64 tps: 807.98 qps: 11290.65 (r/w/o: 11290.65/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 787s ] thds: 64 tps: 798.01 qps: 11124.11 (r/w/o: 11124.11/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 788s ] thds: 64 tps: 631.01 qps: 8871.09 (r/w/o: 8871.09/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 789s ] thds: 64 tps: 762.01 qps: 10657.08 (r/w/o: 10657.08/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 790s ] thds: 64 tps: 771.01 qps: 10741.10 (r/w/o: 10741.10/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 791s ] thds: 64 tps: 802.95 qps: 11331.31 (r/w/o: 11331.31/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 792s ] thds: 64 tps: 671.03 qps: 9353.37 (r/w/o: 9353.37/0.00/0.00) lat (ms,95%): 223.34 err/s: 0.00 reconn/s: 0.00
+[ 793s ] thds: 64 tps: 803.00 qps: 11256.99 (r/w/o: 11256.99/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 794s ] thds: 64 tps: 659.01 qps: 9267.10 (r/w/o: 9267.10/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 795s ] thds: 64 tps: 745.00 qps: 10443.05 (r/w/o: 10443.05/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 796s ] thds: 64 tps: 804.97 qps: 11178.63 (r/w/o: 11178.63/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 797s ] thds: 64 tps: 804.03 qps: 11394.46 (r/w/o: 11394.46/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 798s ] thds: 64 tps: 756.97 qps: 10499.60 (r/w/o: 10499.60/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 799s ] thds: 64 tps: 779.00 qps: 10959.94 (r/w/o: 10959.94/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 800s ] thds: 64 tps: 765.01 qps: 10696.14 (r/w/o: 10696.14/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 801s ] thds: 64 tps: 792.01 qps: 11013.07 (r/w/o: 11013.07/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 802s ] thds: 64 tps: 781.01 qps: 10952.08 (r/w/o: 10952.08/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 803s ] thds: 64 tps: 789.00 qps: 11070.03 (r/w/o: 11070.03/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 804s ] thds: 64 tps: 736.00 qps: 10206.97 (r/w/o: 10206.97/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 805s ] thds: 64 tps: 785.00 qps: 11091.96 (r/w/o: 11091.96/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 806s ] thds: 64 tps: 834.00 qps: 11632.03 (r/w/o: 11632.03/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 807s ] thds: 64 tps: 627.00 qps: 8858.05 (r/w/o: 8858.05/0.00/0.00) lat (ms,95%): 189.93 err/s: 0.00 reconn/s: 0.00
+[ 808s ] thds: 64 tps: 824.00 qps: 11406.00 (r/w/o: 11406.00/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 809s ] thds: 64 tps: 756.99 qps: 10742.91 (r/w/o: 10742.91/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 810s ] thds: 64 tps: 626.00 qps: 8724.06 (r/w/o: 8724.06/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 811s ] thds: 64 tps: 563.98 qps: 7879.77 (r/w/o: 7879.77/0.00/0.00) lat (ms,95%): 200.47 err/s: 0.00 reconn/s: 0.00
+[ 812s ] thds: 64 tps: 678.01 qps: 9521.10 (r/w/o: 9521.10/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 813s ] thds: 64 tps: 818.00 qps: 11425.01 (r/w/o: 11425.01/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 814s ] thds: 64 tps: 761.99 qps: 10672.87 (r/w/o: 10672.87/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 815s ] thds: 64 tps: 839.01 qps: 11720.12 (r/w/o: 11720.12/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 816s ] thds: 64 tps: 819.02 qps: 11472.22 (r/w/o: 11472.22/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 817s ] thds: 64 tps: 841.00 qps: 11731.03 (r/w/o: 11731.03/0.00/0.00) lat (ms,95%): 104.84 err/s: 0.00 reconn/s: 0.00
+[ 818s ] thds: 64 tps: 750.99 qps: 10613.86 (r/w/o: 10613.86/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 819s ] thds: 64 tps: 680.00 qps: 9444.04 (r/w/o: 9444.04/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 820s ] thds: 64 tps: 680.00 qps: 9530.07 (r/w/o: 9530.07/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 821s ] thds: 64 tps: 793.01 qps: 11043.09 (r/w/o: 11043.09/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 822s ] thds: 64 tps: 755.99 qps: 10562.82 (r/w/o: 10562.82/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 823s ] thds: 64 tps: 776.00 qps: 10962.02 (r/w/o: 10962.02/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 824s ] thds: 64 tps: 714.02 qps: 9972.25 (r/w/o: 9972.25/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 825s ] thds: 64 tps: 777.97 qps: 10937.60 (r/w/o: 10937.60/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 826s ] thds: 64 tps: 790.00 qps: 10999.07 (r/w/o: 10999.07/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 827s ] thds: 64 tps: 798.00 qps: 11171.04 (r/w/o: 11171.04/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 828s ] thds: 64 tps: 758.00 qps: 10652.93 (r/w/o: 10652.93/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 829s ] thds: 64 tps: 753.00 qps: 10479.94 (r/w/o: 10479.94/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 830s ] thds: 64 tps: 764.01 qps: 10774.12 (r/w/o: 10774.12/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 831s ] thds: 64 tps: 780.99 qps: 10960.92 (r/w/o: 10960.92/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 832s ] thds: 64 tps: 787.01 qps: 10967.09 (r/w/o: 10967.09/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 833s ] thds: 64 tps: 782.00 qps: 10866.98 (r/w/o: 10866.98/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 834s ] thds: 64 tps: 739.97 qps: 10538.55 (r/w/o: 10538.55/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 835s ] thds: 64 tps: 770.03 qps: 10715.47 (r/w/o: 10715.47/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 836s ] thds: 64 tps: 767.00 qps: 10643.04 (r/w/o: 10643.04/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 837s ] thds: 64 tps: 810.00 qps: 11323.99 (r/w/o: 11323.99/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 838s ] thds: 64 tps: 772.98 qps: 10976.76 (r/w/o: 10976.76/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 839s ] thds: 64 tps: 735.00 qps: 10306.94 (r/w/o: 10306.94/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 840s ] thds: 64 tps: 789.02 qps: 10933.26 (r/w/o: 10933.26/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 841s ] thds: 64 tps: 787.01 qps: 11048.07 (r/w/o: 11048.07/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 842s ] thds: 64 tps: 779.99 qps: 10906.90 (r/w/o: 10906.90/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 843s ] thds: 64 tps: 755.99 qps: 10650.84 (r/w/o: 10650.84/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 844s ] thds: 64 tps: 736.02 qps: 10317.30 (r/w/o: 10317.30/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 845s ] thds: 64 tps: 790.98 qps: 11008.77 (r/w/o: 11008.77/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 846s ] thds: 64 tps: 744.02 qps: 10420.24 (r/w/o: 10420.24/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 847s ] thds: 64 tps: 778.98 qps: 10926.75 (r/w/o: 10926.75/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 848s ] thds: 64 tps: 782.03 qps: 10959.45 (r/w/o: 10959.45/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 849s ] thds: 64 tps: 733.97 qps: 10254.63 (r/w/o: 10254.63/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 850s ] thds: 64 tps: 780.01 qps: 10900.09 (r/w/o: 10900.09/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 851s ] thds: 64 tps: 765.01 qps: 10821.13 (r/w/o: 10821.13/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 852s ] thds: 64 tps: 667.01 qps: 9165.11 (r/w/o: 9165.11/0.00/0.00) lat (ms,95%): 193.38 err/s: 0.00 reconn/s: 0.00
+[ 853s ] thds: 64 tps: 766.99 qps: 10815.86 (r/w/o: 10815.86/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 854s ] thds: 64 tps: 627.01 qps: 8731.07 (r/w/o: 8731.07/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 855s ] thds: 64 tps: 710.99 qps: 10021.93 (r/w/o: 10021.93/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 856s ] thds: 64 tps: 792.99 qps: 11088.87 (r/w/o: 11088.87/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 857s ] thds: 64 tps: 797.01 qps: 11188.15 (r/w/o: 11188.15/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 858s ] thds: 64 tps: 739.99 qps: 10258.87 (r/w/o: 10258.87/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 859s ] thds: 64 tps: 784.00 qps: 11020.98 (r/w/o: 11020.98/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 860s ] thds: 64 tps: 825.00 qps: 11584.98 (r/w/o: 11584.98/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 861s ] thds: 64 tps: 821.02 qps: 11480.23 (r/w/o: 11480.23/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 862s ] thds: 64 tps: 822.99 qps: 11440.80 (r/w/o: 11440.80/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 863s ] thds: 64 tps: 825.02 qps: 11629.24 (r/w/o: 11629.24/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 864s ] thds: 64 tps: 771.98 qps: 10813.76 (r/w/o: 10813.76/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 865s ] thds: 64 tps: 824.02 qps: 11572.22 (r/w/o: 11572.22/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 866s ] thds: 64 tps: 800.00 qps: 11126.95 (r/w/o: 11126.95/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 867s ] thds: 64 tps: 795.01 qps: 11159.07 (r/w/o: 11159.07/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 868s ] thds: 64 tps: 795.98 qps: 11256.72 (r/w/o: 11256.72/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 869s ] thds: 64 tps: 760.01 qps: 10429.09 (r/w/o: 10429.09/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 870s ] thds: 64 tps: 790.00 qps: 11063.04 (r/w/o: 11063.04/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 871s ] thds: 64 tps: 837.99 qps: 11724.81 (r/w/o: 11724.81/0.00/0.00) lat (ms,95%): 106.75 err/s: 0.00 reconn/s: 0.00
+[ 872s ] thds: 64 tps: 811.00 qps: 11463.96 (r/w/o: 11463.96/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 873s ] thds: 64 tps: 813.99 qps: 11412.82 (r/w/o: 11412.82/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 874s ] thds: 64 tps: 746.03 qps: 10514.36 (r/w/o: 10514.36/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 875s ] thds: 64 tps: 825.00 qps: 11502.96 (r/w/o: 11502.96/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 876s ] thds: 64 tps: 823.98 qps: 11473.74 (r/w/o: 11473.74/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 877s ] thds: 64 tps: 812.02 qps: 11369.25 (r/w/o: 11369.25/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 878s ] thds: 64 tps: 790.01 qps: 11065.19 (r/w/o: 11065.19/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 879s ] thds: 64 tps: 756.99 qps: 10635.90 (r/w/o: 10635.90/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 880s ] thds: 64 tps: 726.99 qps: 10161.91 (r/w/o: 10161.91/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 881s ] thds: 64 tps: 814.98 qps: 11334.77 (r/w/o: 11334.77/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 882s ] thds: 64 tps: 768.01 qps: 10910.17 (r/w/o: 10910.17/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 883s ] thds: 64 tps: 770.01 qps: 10728.15 (r/w/o: 10728.15/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 884s ] thds: 64 tps: 567.00 qps: 7899.00 (r/w/o: 7899.00/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 885s ] thds: 64 tps: 733.01 qps: 10180.15 (r/w/o: 10180.15/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 886s ] thds: 64 tps: 786.97 qps: 11094.64 (r/w/o: 11094.64/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 887s ] thds: 64 tps: 799.00 qps: 11162.03 (r/w/o: 11162.03/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 888s ] thds: 64 tps: 747.00 qps: 10486.94 (r/w/o: 10486.94/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 889s ] thds: 64 tps: 734.00 qps: 10321.02 (r/w/o: 10321.02/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 890s ] thds: 64 tps: 727.01 qps: 10156.20 (r/w/o: 10156.20/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 891s ] thds: 64 tps: 775.98 qps: 10815.67 (r/w/o: 10815.67/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 892s ] thds: 64 tps: 768.02 qps: 10802.28 (r/w/o: 10802.28/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 893s ] thds: 64 tps: 778.00 qps: 10826.99 (r/w/o: 10826.99/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 894s ] thds: 64 tps: 737.02 qps: 10386.23 (r/w/o: 10386.23/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 895s ] thds: 64 tps: 692.99 qps: 9647.82 (r/w/o: 9647.82/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 896s ] thds: 64 tps: 726.98 qps: 10209.78 (r/w/o: 10209.78/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 897s ] thds: 64 tps: 786.99 qps: 11036.90 (r/w/o: 11036.90/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 898s ] thds: 64 tps: 758.03 qps: 10591.42 (r/w/o: 10591.42/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 899s ] thds: 64 tps: 761.00 qps: 10624.95 (r/w/o: 10624.95/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 900s ] thds: 64 tps: 772.99 qps: 10814.90 (r/w/o: 10814.90/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 901s ] thds: 64 tps: 773.00 qps: 10848.07 (r/w/o: 10848.07/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 902s ] thds: 64 tps: 806.99 qps: 11291.82 (r/w/o: 11291.82/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 903s ] thds: 64 tps: 767.01 qps: 10688.19 (r/w/o: 10688.19/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 904s ] thds: 64 tps: 652.00 qps: 9172.98 (r/w/o: 9172.98/0.00/0.00) lat (ms,95%): 176.73 err/s: 0.00 reconn/s: 0.00
+[ 905s ] thds: 64 tps: 779.99 qps: 10902.92 (r/w/o: 10902.92/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 906s ] thds: 64 tps: 763.00 qps: 10704.98 (r/w/o: 10704.98/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 907s ] thds: 64 tps: 797.01 qps: 11126.08 (r/w/o: 11126.08/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 908s ] thds: 64 tps: 738.00 qps: 10312.97 (r/w/o: 10312.97/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 909s ] thds: 64 tps: 724.99 qps: 10276.87 (r/w/o: 10276.87/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 910s ] thds: 64 tps: 772.01 qps: 10696.14 (r/w/o: 10696.14/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 911s ] thds: 64 tps: 753.00 qps: 10600.97 (r/w/o: 10600.97/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 912s ] thds: 64 tps: 618.00 qps: 8711.06 (r/w/o: 8711.06/0.00/0.00) lat (ms,95%): 223.34 err/s: 0.00 reconn/s: 0.00
+[ 913s ] thds: 64 tps: 803.01 qps: 11085.20 (r/w/o: 11085.20/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 914s ] thds: 64 tps: 696.98 qps: 9817.67 (r/w/o: 9817.67/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 915s ] thds: 64 tps: 739.01 qps: 10312.12 (r/w/o: 10312.12/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 916s ] thds: 64 tps: 779.00 qps: 10934.03 (r/w/o: 10934.03/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 917s ] thds: 64 tps: 773.97 qps: 10806.63 (r/w/o: 10806.63/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 918s ] thds: 64 tps: 727.02 qps: 10215.25 (r/w/o: 10215.25/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 919s ] thds: 64 tps: 751.01 qps: 10482.19 (r/w/o: 10482.19/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 920s ] thds: 64 tps: 765.99 qps: 10768.90 (r/w/o: 10768.90/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 921s ] thds: 64 tps: 778.98 qps: 10878.78 (r/w/o: 10878.78/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 922s ] thds: 64 tps: 690.01 qps: 9594.20 (r/w/o: 9594.20/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 923s ] thds: 64 tps: 747.99 qps: 10570.91 (r/w/o: 10570.91/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 924s ] thds: 64 tps: 726.00 qps: 10182.98 (r/w/o: 10182.98/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 925s ] thds: 64 tps: 715.02 qps: 9952.24 (r/w/o: 9952.24/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 926s ] thds: 64 tps: 750.97 qps: 10621.58 (r/w/o: 10621.58/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 927s ] thds: 64 tps: 757.01 qps: 10495.20 (r/w/o: 10495.20/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 928s ] thds: 64 tps: 759.00 qps: 10672.94 (r/w/o: 10672.94/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 929s ] thds: 64 tps: 710.01 qps: 9884.08 (r/w/o: 9884.08/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 930s ] thds: 64 tps: 769.99 qps: 10840.92 (r/w/o: 10840.92/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 931s ] thds: 64 tps: 776.01 qps: 10836.19 (r/w/o: 10836.19/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 932s ] thds: 64 tps: 768.00 qps: 10759.98 (r/w/o: 10759.98/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 933s ] thds: 64 tps: 756.00 qps: 10593.94 (r/w/o: 10593.94/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 934s ] thds: 64 tps: 737.99 qps: 10312.90 (r/w/o: 10312.90/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 935s ] thds: 64 tps: 783.01 qps: 10865.13 (r/w/o: 10865.13/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 936s ] thds: 64 tps: 766.01 qps: 10805.13 (r/w/o: 10805.13/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 937s ] thds: 64 tps: 762.99 qps: 10672.85 (r/w/o: 10672.85/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 938s ] thds: 64 tps: 725.00 qps: 10214.94 (r/w/o: 10214.94/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 939s ] thds: 64 tps: 700.00 qps: 9779.01 (r/w/o: 9779.01/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 940s ] thds: 64 tps: 670.00 qps: 9361.05 (r/w/o: 9361.05/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 941s ] thds: 64 tps: 784.00 qps: 10901.02 (r/w/o: 10901.02/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 942s ] thds: 64 tps: 788.00 qps: 11072.04 (r/w/o: 11072.04/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 943s ] thds: 64 tps: 781.99 qps: 10996.81 (r/w/o: 10996.81/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 944s ] thds: 64 tps: 691.99 qps: 9630.93 (r/w/o: 9630.93/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 945s ] thds: 64 tps: 749.00 qps: 10564.07 (r/w/o: 10564.07/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 946s ] thds: 64 tps: 791.01 qps: 11014.11 (r/w/o: 11014.11/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 947s ] thds: 64 tps: 790.99 qps: 11059.86 (r/w/o: 11059.86/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 948s ] thds: 64 tps: 797.98 qps: 11104.73 (r/w/o: 11104.73/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 949s ] thds: 64 tps: 746.02 qps: 10588.33 (r/w/o: 10588.33/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 950s ] thds: 64 tps: 661.01 qps: 9252.18 (r/w/o: 9252.18/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 951s ] thds: 64 tps: 780.00 qps: 10836.97 (r/w/o: 10836.97/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 952s ] thds: 64 tps: 741.99 qps: 10455.84 (r/w/o: 10455.84/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 953s ] thds: 64 tps: 768.01 qps: 10707.11 (r/w/o: 10707.11/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 954s ] thds: 64 tps: 727.99 qps: 10290.81 (r/w/o: 10290.81/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 955s ] thds: 64 tps: 718.02 qps: 10009.32 (r/w/o: 10009.32/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 956s ] thds: 64 tps: 722.97 qps: 10086.61 (r/w/o: 10086.61/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 957s ] thds: 64 tps: 747.03 qps: 10459.38 (r/w/o: 10459.38/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 958s ] thds: 64 tps: 757.98 qps: 10606.67 (r/w/o: 10606.67/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 959s ] thds: 64 tps: 725.00 qps: 10165.98 (r/w/o: 10165.98/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 960s ] thds: 64 tps: 781.00 qps: 10936.97 (r/w/o: 10936.97/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 961s ] thds: 64 tps: 782.03 qps: 10936.35 (r/w/o: 10936.35/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 962s ] thds: 64 tps: 783.99 qps: 11031.88 (r/w/o: 11031.88/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 963s ] thds: 64 tps: 759.00 qps: 10583.96 (r/w/o: 10583.96/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 964s ] thds: 64 tps: 722.00 qps: 10053.98 (r/w/o: 10053.98/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 965s ] thds: 64 tps: 776.00 qps: 10933.01 (r/w/o: 10933.01/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 966s ] thds: 64 tps: 761.00 qps: 10637.97 (r/w/o: 10637.97/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 967s ] thds: 64 tps: 813.00 qps: 11327.01 (r/w/o: 11327.01/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 968s ] thds: 64 tps: 767.98 qps: 10806.78 (r/w/o: 10806.78/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 969s ] thds: 64 tps: 740.01 qps: 10328.19 (r/w/o: 10328.19/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 970s ] thds: 64 tps: 759.01 qps: 10733.13 (r/w/o: 10733.13/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 971s ] thds: 64 tps: 812.98 qps: 11296.78 (r/w/o: 11296.78/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 972s ] thds: 64 tps: 635.01 qps: 8918.13 (r/w/o: 8918.13/0.00/0.00) lat (ms,95%): 223.34 err/s: 0.00 reconn/s: 0.00
+[ 973s ] thds: 64 tps: 815.00 qps: 11311.98 (r/w/o: 11311.98/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 974s ] thds: 64 tps: 641.00 qps: 9071.05 (r/w/o: 9071.05/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 975s ] thds: 64 tps: 733.00 qps: 10288.96 (r/w/o: 10288.96/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 976s ] thds: 64 tps: 688.99 qps: 9592.91 (r/w/o: 9592.91/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 977s ] thds: 64 tps: 799.99 qps: 11127.91 (r/w/o: 11127.91/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 978s ] thds: 64 tps: 727.03 qps: 10290.40 (r/w/o: 10290.40/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 979s ] thds: 64 tps: 746.98 qps: 10408.76 (r/w/o: 10408.76/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 980s ] thds: 64 tps: 800.01 qps: 11155.08 (r/w/o: 11155.08/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 981s ] thds: 64 tps: 783.98 qps: 10993.72 (r/w/o: 10993.72/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 982s ] thds: 64 tps: 791.01 qps: 11137.19 (r/w/o: 11137.19/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 983s ] thds: 64 tps: 784.00 qps: 11023.02 (r/w/o: 11023.02/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 984s ] thds: 64 tps: 727.99 qps: 10153.89 (r/w/o: 10153.89/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 985s ] thds: 64 tps: 794.97 qps: 11150.64 (r/w/o: 11150.64/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 986s ] thds: 64 tps: 770.02 qps: 10733.27 (r/w/o: 10733.27/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 987s ] thds: 64 tps: 818.02 qps: 11491.24 (r/w/o: 11491.24/0.00/0.00) lat (ms,95%): 106.75 err/s: 0.00 reconn/s: 0.00
+[ 988s ] thds: 64 tps: 821.99 qps: 11454.90 (r/w/o: 11454.90/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 989s ] thds: 64 tps: 727.01 qps: 10138.11 (r/w/o: 10138.11/0.00/0.00) lat (ms,95%): 150.29 err/s: 0.00 reconn/s: 0.00
+[ 990s ] thds: 64 tps: 787.00 qps: 11028.94 (r/w/o: 11028.94/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 991s ] thds: 64 tps: 837.01 qps: 11720.07 (r/w/o: 11720.07/0.00/0.00) lat (ms,95%): 106.75 err/s: 0.00 reconn/s: 0.00
+[ 992s ] thds: 64 tps: 767.98 qps: 10753.74 (r/w/o: 10753.74/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 993s ] thds: 64 tps: 770.02 qps: 10840.31 (r/w/o: 10840.31/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 994s ] thds: 64 tps: 780.00 qps: 10817.98 (r/w/o: 10817.98/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 995s ] thds: 64 tps: 775.01 qps: 10957.13 (r/w/o: 10957.13/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 996s ] thds: 64 tps: 803.98 qps: 11127.69 (r/w/o: 11127.69/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 997s ] thds: 64 tps: 824.01 qps: 11589.17 (r/w/o: 11589.17/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 998s ] thds: 64 tps: 771.00 qps: 10822.06 (r/w/o: 10822.06/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 999s ] thds: 64 tps: 763.99 qps: 10671.88 (r/w/o: 10671.88/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 1000s ] thds: 64 tps: 742.00 qps: 10415.95 (r/w/o: 10415.95/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 1001s ] thds: 64 tps: 846.99 qps: 11795.81 (r/w/o: 11795.81/0.00/0.00) lat (ms,95%): 106.75 err/s: 0.00 reconn/s: 0.00
+[ 1002s ] thds: 64 tps: 849.02 qps: 11979.22 (r/w/o: 11979.22/0.00/0.00) lat (ms,95%): 104.84 err/s: 0.00 reconn/s: 0.00
+[ 1003s ] thds: 64 tps: 844.01 qps: 11773.10 (r/w/o: 11773.10/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1004s ] thds: 64 tps: 654.01 qps: 9181.14 (r/w/o: 9181.14/0.00/0.00) lat (ms,95%): 167.44 err/s: 0.00 reconn/s: 0.00
+[ 1005s ] thds: 64 tps: 673.98 qps: 9414.67 (r/w/o: 9414.67/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 1006s ] thds: 64 tps: 758.01 qps: 10654.12 (r/w/o: 10654.12/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 1007s ] thds: 64 tps: 767.00 qps: 10724.95 (r/w/o: 10724.95/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1008s ] thds: 64 tps: 801.00 qps: 11287.00 (r/w/o: 11287.00/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1009s ] thds: 64 tps: 804.99 qps: 11212.84 (r/w/o: 11212.84/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1010s ] thds: 64 tps: 805.88 qps: 11222.36 (r/w/o: 11222.36/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 1011s ] thds: 64 tps: 795.12 qps: 11208.73 (r/w/o: 11208.73/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1012s ] thds: 64 tps: 812.00 qps: 11386.03 (r/w/o: 11386.03/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1013s ] thds: 64 tps: 793.00 qps: 11055.04 (r/w/o: 11055.04/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 1014s ] thds: 64 tps: 757.99 qps: 10549.89 (r/w/o: 10549.89/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 1015s ] thds: 64 tps: 745.02 qps: 10496.21 (r/w/o: 10496.21/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 1016s ] thds: 64 tps: 774.98 qps: 10892.66 (r/w/o: 10892.66/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1017s ] thds: 64 tps: 808.04 qps: 11308.52 (r/w/o: 11308.52/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1018s ] thds: 64 tps: 798.99 qps: 11120.83 (r/w/o: 11120.83/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1019s ] thds: 64 tps: 742.96 qps: 10435.44 (r/w/o: 10435.44/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 1020s ] thds: 64 tps: 788.04 qps: 10940.61 (r/w/o: 10940.61/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 1021s ] thds: 64 tps: 791.99 qps: 11081.83 (r/w/o: 11081.83/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1022s ] thds: 64 tps: 702.01 qps: 9858.11 (r/w/o: 9858.11/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 1023s ] thds: 64 tps: 796.01 qps: 11130.08 (r/w/o: 11130.08/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1024s ] thds: 64 tps: 748.99 qps: 10528.92 (r/w/o: 10528.92/0.00/0.00) lat (ms,95%): 139.85 err/s: 0.00 reconn/s: 0.00
+[ 1025s ] thds: 64 tps: 807.00 qps: 11277.02 (r/w/o: 11277.02/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1026s ] thds: 64 tps: 792.99 qps: 11182.86 (r/w/o: 11182.86/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1027s ] thds: 64 tps: 787.90 qps: 11010.61 (r/w/o: 11010.61/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 1028s ] thds: 64 tps: 801.13 qps: 11181.76 (r/w/o: 11181.76/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 1029s ] thds: 64 tps: 714.00 qps: 9978.97 (r/w/o: 9978.97/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 1030s ] thds: 64 tps: 760.96 qps: 10660.46 (r/w/o: 10660.46/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 1031s ] thds: 64 tps: 765.03 qps: 10773.36 (r/w/o: 10773.36/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1032s ] thds: 64 tps: 653.01 qps: 9080.09 (r/w/o: 9080.09/0.00/0.00) lat (ms,95%): 211.60 err/s: 0.00 reconn/s: 0.00
+[ 1033s ] thds: 64 tps: 802.99 qps: 11167.80 (r/w/o: 11167.80/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1034s ] thds: 64 tps: 701.98 qps: 9929.77 (r/w/o: 9929.77/0.00/0.00) lat (ms,95%): 158.63 err/s: 0.00 reconn/s: 0.00
+[ 1035s ] thds: 64 tps: 450.00 qps: 6286.07 (r/w/o: 6286.07/0.00/0.00) lat (ms,95%): 356.70 err/s: 0.00 reconn/s: 0.00
+[ 1036s ] thds: 64 tps: 778.02 qps: 10909.26 (r/w/o: 10909.26/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 1037s ] thds: 64 tps: 794.98 qps: 11125.72 (r/w/o: 11125.72/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1038s ] thds: 64 tps: 642.01 qps: 8874.07 (r/w/o: 8874.07/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 1039s ] thds: 64 tps: 761.00 qps: 10742.98 (r/w/o: 10742.98/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 1040s ] thds: 64 tps: 790.03 qps: 11092.36 (r/w/o: 11092.36/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 1041s ] thds: 64 tps: 814.98 qps: 11408.66 (r/w/o: 11408.66/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 1042s ] thds: 64 tps: 815.01 qps: 11407.17 (r/w/o: 11407.17/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1043s ] thds: 64 tps: 799.98 qps: 11199.73 (r/w/o: 11199.73/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1044s ] thds: 64 tps: 786.99 qps: 10872.86 (r/w/o: 10872.86/0.00/0.00) lat (ms,95%): 130.13 err/s: 0.00 reconn/s: 0.00
+[ 1045s ] thds: 64 tps: 758.04 qps: 10771.53 (r/w/o: 10771.53/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 1046s ] thds: 64 tps: 811.99 qps: 11318.80 (r/w/o: 11318.80/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 1047s ] thds: 64 tps: 802.00 qps: 11233.99 (r/w/o: 11233.99/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 1048s ] thds: 64 tps: 787.01 qps: 11031.11 (r/w/o: 11031.11/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 1049s ] thds: 64 tps: 751.99 qps: 10392.90 (r/w/o: 10392.90/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 1050s ] thds: 64 tps: 780.98 qps: 11067.75 (r/w/o: 11067.75/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 1051s ] thds: 64 tps: 807.03 qps: 11257.42 (r/w/o: 11257.42/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1052s ] thds: 64 tps: 785.00 qps: 10971.97 (r/w/o: 10971.97/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1053s ] thds: 64 tps: 765.00 qps: 10831.06 (r/w/o: 10831.06/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 1054s ] thds: 64 tps: 758.98 qps: 10557.77 (r/w/o: 10557.77/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 1055s ] thds: 64 tps: 793.00 qps: 11197.06 (r/w/o: 11197.06/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1056s ] thds: 64 tps: 851.01 qps: 11788.11 (r/w/o: 11788.11/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1057s ] thds: 64 tps: 847.99 qps: 11893.91 (r/w/o: 11893.91/0.00/0.00) lat (ms,95%): 101.13 err/s: 0.00 reconn/s: 0.00
+[ 1058s ] thds: 64 tps: 823.01 qps: 11538.18 (r/w/o: 11538.18/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1059s ] thds: 64 tps: 743.99 qps: 10395.81 (r/w/o: 10395.81/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 1060s ] thds: 64 tps: 685.00 qps: 9666.06 (r/w/o: 9666.06/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 1061s ] thds: 64 tps: 795.00 qps: 11105.03 (r/w/o: 11105.03/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1062s ] thds: 64 tps: 797.98 qps: 11080.77 (r/w/o: 11080.77/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1063s ] thds: 64 tps: 799.97 qps: 11258.62 (r/w/o: 11258.62/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 1064s ] thds: 64 tps: 695.03 qps: 9819.48 (r/w/o: 9819.48/0.00/0.00) lat (ms,95%): 170.48 err/s: 0.00 reconn/s: 0.00
+[ 1065s ] thds: 64 tps: 636.00 qps: 8733.03 (r/w/o: 8733.03/0.00/0.00) lat (ms,95%): 183.21 err/s: 0.00 reconn/s: 0.00
+[ 1066s ] thds: 64 tps: 753.00 qps: 10651.99 (r/w/o: 10651.99/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 1067s ] thds: 64 tps: 783.00 qps: 10940.00 (r/w/o: 10940.00/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1068s ] thds: 64 tps: 733.00 qps: 10280.97 (r/w/o: 10280.97/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1069s ] thds: 64 tps: 741.97 qps: 10334.58 (r/w/o: 10334.58/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 1070s ] thds: 64 tps: 778.00 qps: 10870.03 (r/w/o: 10870.03/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1071s ] thds: 64 tps: 803.05 qps: 11178.69 (r/w/o: 11178.69/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1072s ] thds: 64 tps: 790.98 qps: 11085.76 (r/w/o: 11085.76/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 1073s ] thds: 64 tps: 795.00 qps: 11183.00 (r/w/o: 11183.00/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1074s ] thds: 64 tps: 751.01 qps: 10586.09 (r/w/o: 10586.09/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 1075s ] thds: 64 tps: 555.00 qps: 7795.04 (r/w/o: 7795.04/0.00/0.00) lat (ms,95%): 204.11 err/s: 0.00 reconn/s: 0.00
+[ 1076s ] thds: 64 tps: 693.99 qps: 9593.93 (r/w/o: 9593.93/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 1077s ] thds: 64 tps: 729.01 qps: 10227.09 (r/w/o: 10227.09/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 1078s ] thds: 64 tps: 729.99 qps: 10295.82 (r/w/o: 10295.82/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 1079s ] thds: 64 tps: 696.01 qps: 9729.10 (r/w/o: 9729.10/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 1080s ] thds: 64 tps: 755.99 qps: 10547.88 (r/w/o: 10547.88/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 1081s ] thds: 64 tps: 753.02 qps: 10550.23 (r/w/o: 10550.23/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 1082s ] thds: 64 tps: 753.98 qps: 10587.67 (r/w/o: 10587.67/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1083s ] thds: 64 tps: 735.02 qps: 10281.24 (r/w/o: 10281.24/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 1084s ] thds: 64 tps: 733.99 qps: 10306.86 (r/w/o: 10306.86/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 1085s ] thds: 64 tps: 757.01 qps: 10594.07 (r/w/o: 10594.07/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 1086s ] thds: 64 tps: 803.01 qps: 11196.08 (r/w/o: 11196.08/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1087s ] thds: 64 tps: 800.98 qps: 11216.69 (r/w/o: 11216.69/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1088s ] thds: 64 tps: 790.02 qps: 11040.30 (r/w/o: 11040.30/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 1089s ] thds: 64 tps: 733.01 qps: 10229.14 (r/w/o: 10229.14/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 1090s ] thds: 64 tps: 783.98 qps: 11069.71 (r/w/o: 11069.71/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 1091s ] thds: 64 tps: 840.00 qps: 11731.97 (r/w/o: 11731.97/0.00/0.00) lat (ms,95%): 104.84 err/s: 0.00 reconn/s: 0.00
+[ 1092s ] thds: 64 tps: 569.02 qps: 8014.23 (r/w/o: 8014.23/0.00/0.00) lat (ms,95%): 240.02 err/s: 0.00 reconn/s: 0.00
+[ 1093s ] thds: 64 tps: 814.96 qps: 11273.39 (r/w/o: 11273.39/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1094s ] thds: 64 tps: 636.00 qps: 8927.07 (r/w/o: 8927.07/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 1095s ] thds: 64 tps: 753.98 qps: 10609.75 (r/w/o: 10609.75/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 1096s ] thds: 64 tps: 824.03 qps: 11522.44 (r/w/o: 11522.44/0.00/0.00) lat (ms,95%): 123.28 err/s: 0.00 reconn/s: 0.00
+[ 1097s ] thds: 64 tps: 837.00 qps: 11754.05 (r/w/o: 11754.05/0.00/0.00) lat (ms,95%): 104.84 err/s: 0.00 reconn/s: 0.00
+[ 1098s ] thds: 64 tps: 757.01 qps: 10535.08 (r/w/o: 10535.08/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1099s ] thds: 64 tps: 812.00 qps: 11344.97 (r/w/o: 11344.97/0.00/0.00) lat (ms,95%): 121.08 err/s: 0.00 reconn/s: 0.00
+[ 1100s ] thds: 64 tps: 770.98 qps: 10736.78 (r/w/o: 10736.78/0.00/0.00) lat (ms,95%): 137.35 err/s: 0.00 reconn/s: 0.00
+[ 1101s ] thds: 64 tps: 832.03 qps: 11764.48 (r/w/o: 11764.48/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1102s ] thds: 64 tps: 809.98 qps: 11427.77 (r/w/o: 11427.77/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1103s ] thds: 64 tps: 794.98 qps: 10936.77 (r/w/o: 10936.77/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1104s ] thds: 64 tps: 756.00 qps: 10629.97 (r/w/o: 10629.97/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 1105s ] thds: 64 tps: 788.02 qps: 10988.33 (r/w/o: 10988.33/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 1106s ] thds: 64 tps: 827.99 qps: 11806.79 (r/w/o: 11806.79/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1107s ] thds: 64 tps: 820.02 qps: 11373.25 (r/w/o: 11373.25/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1108s ] thds: 64 tps: 791.97 qps: 11067.61 (r/w/o: 11067.61/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1109s ] thds: 64 tps: 762.02 qps: 10648.28 (r/w/o: 10648.28/0.00/0.00) lat (ms,95%): 132.49 err/s: 0.00 reconn/s: 0.00
+[ 1110s ] thds: 64 tps: 633.00 qps: 8807.97 (r/w/o: 8807.97/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 1111s ] thds: 64 tps: 511.00 qps: 7283.03 (r/w/o: 7283.03/0.00/0.00) lat (ms,95%): 207.82 err/s: 0.00 reconn/s: 0.00
+[ 1112s ] thds: 64 tps: 747.99 qps: 10362.84 (r/w/o: 10362.84/0.00/0.00) lat (ms,95%): 161.51 err/s: 0.00 reconn/s: 0.00
+[ 1113s ] thds: 64 tps: 792.00 qps: 11210.07 (r/w/o: 11210.07/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1114s ] thds: 64 tps: 787.00 qps: 11014.04 (r/w/o: 11014.04/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1115s ] thds: 64 tps: 844.00 qps: 11752.97 (r/w/o: 11752.97/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1116s ] thds: 64 tps: 734.01 qps: 10311.08 (r/w/o: 10311.08/0.00/0.00) lat (ms,95%): 155.80 err/s: 0.00 reconn/s: 0.00
+[ 1117s ] thds: 64 tps: 851.01 qps: 11902.13 (r/w/o: 11902.13/0.00/0.00) lat (ms,95%): 101.13 err/s: 0.00 reconn/s: 0.00
+[ 1118s ] thds: 64 tps: 778.98 qps: 10924.74 (r/w/o: 10924.74/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1119s ] thds: 64 tps: 751.01 qps: 10467.15 (r/w/o: 10467.15/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 1120s ] thds: 64 tps: 698.00 qps: 9807.93 (r/w/o: 9807.93/0.00/0.00) lat (ms,95%): 142.39 err/s: 0.00 reconn/s: 0.00
+[ 1121s ] thds: 64 tps: 818.98 qps: 11385.76 (r/w/o: 11385.76/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1122s ] thds: 64 tps: 796.01 qps: 11237.08 (r/w/o: 11237.08/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1123s ] thds: 64 tps: 805.02 qps: 11279.28 (r/w/o: 11279.28/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1124s ] thds: 64 tps: 736.00 qps: 10318.94 (r/w/o: 10318.94/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 1125s ] thds: 64 tps: 803.00 qps: 11223.07 (r/w/o: 11223.07/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 1126s ] thds: 64 tps: 841.95 qps: 11787.34 (r/w/o: 11787.34/0.00/0.00) lat (ms,95%): 106.75 err/s: 0.00 reconn/s: 0.00
+[ 1127s ] thds: 64 tps: 847.04 qps: 11881.53 (r/w/o: 11881.53/0.00/0.00) lat (ms,95%): 106.75 err/s: 0.00 reconn/s: 0.00
+[ 1128s ] thds: 64 tps: 818.00 qps: 11444.96 (r/w/o: 11444.96/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1129s ] thds: 64 tps: 808.02 qps: 11245.28 (r/w/o: 11245.28/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1130s ] thds: 64 tps: 810.97 qps: 11329.61 (r/w/o: 11329.61/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1131s ] thds: 64 tps: 832.02 qps: 11780.34 (r/w/o: 11780.34/0.00/0.00) lat (ms,95%): 86.00 err/s: 0.00 reconn/s: 0.00
+[ 1132s ] thds: 64 tps: 830.98 qps: 11584.78 (r/w/o: 11584.78/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1133s ] thds: 64 tps: 819.01 qps: 11391.12 (r/w/o: 11391.12/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1134s ] thds: 64 tps: 760.01 qps: 10622.14 (r/w/o: 10622.14/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 1135s ] thds: 64 tps: 760.98 qps: 10630.69 (r/w/o: 10630.69/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 1136s ] thds: 64 tps: 790.02 qps: 11073.26 (r/w/o: 11073.26/0.00/0.00) lat (ms,95%): 101.13 err/s: 0.00 reconn/s: 0.00
+[ 1137s ] thds: 64 tps: 831.99 qps: 11606.80 (r/w/o: 11606.80/0.00/0.00) lat (ms,95%): 89.16 err/s: 0.00 reconn/s: 0.00
+[ 1138s ] thds: 64 tps: 800.99 qps: 11368.82 (r/w/o: 11368.82/0.00/0.00) lat (ms,95%): 92.42 err/s: 0.00 reconn/s: 0.00
+[ 1139s ] thds: 64 tps: 639.02 qps: 8916.33 (r/w/o: 8916.33/0.00/0.00) lat (ms,95%): 153.02 err/s: 0.00 reconn/s: 0.00
+[ 1140s ] thds: 64 tps: 814.00 qps: 11349.95 (r/w/o: 11349.95/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1141s ] thds: 64 tps: 822.99 qps: 11550.88 (r/w/o: 11550.88/0.00/0.00) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+[ 1142s ] thds: 64 tps: 803.00 qps: 11195.06 (r/w/o: 11195.06/0.00/0.00) lat (ms,95%): 95.81 err/s: 0.00 reconn/s: 0.00
+[ 1143s ] thds: 64 tps: 778.00 qps: 10951.95 (r/w/o: 10951.95/0.00/0.00) lat (ms,95%): 95.81 err/s: 0.00 reconn/s: 0.00
+[ 1144s ] thds: 64 tps: 753.01 qps: 10523.18 (r/w/o: 10523.18/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1145s ] thds: 64 tps: 782.99 qps: 11016.89 (r/w/o: 11016.89/0.00/0.00) lat (ms,95%): 127.81 err/s: 0.00 reconn/s: 0.00
+[ 1146s ] thds: 64 tps: 803.00 qps: 11216.98 (r/w/o: 11216.98/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1147s ] thds: 64 tps: 802.01 qps: 11246.10 (r/w/o: 11246.10/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1148s ] thds: 64 tps: 791.00 qps: 11049.03 (r/w/o: 11049.03/0.00/0.00) lat (ms,95%): 99.33 err/s: 0.00 reconn/s: 0.00
+[ 1149s ] thds: 64 tps: 723.98 qps: 10112.79 (r/w/o: 10112.79/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 1150s ] thds: 64 tps: 775.00 qps: 10815.03 (r/w/o: 10815.03/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1151s ] thds: 64 tps: 794.00 qps: 11125.06 (r/w/o: 11125.06/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1152s ] thds: 64 tps: 671.00 qps: 9357.03 (r/w/o: 9357.03/0.00/0.00) lat (ms,95%): 179.94 err/s: 0.00 reconn/s: 0.00
+[ 1153s ] thds: 64 tps: 822.99 qps: 11629.85 (r/w/o: 11629.85/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1154s ] thds: 64 tps: 657.00 qps: 9198.97 (r/w/o: 9198.97/0.00/0.00) lat (ms,95%): 173.58 err/s: 0.00 reconn/s: 0.00
+[ 1155s ] thds: 64 tps: 742.99 qps: 10369.86 (r/w/o: 10369.86/0.00/0.00) lat (ms,95%): 134.90 err/s: 0.00 reconn/s: 0.00
+[ 1156s ] thds: 64 tps: 819.02 qps: 11427.22 (r/w/o: 11427.22/0.00/0.00) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+[ 1157s ] thds: 64 tps: 843.00 qps: 11746.05 (r/w/o: 11746.05/0.00/0.00) lat (ms,95%): 89.16 err/s: 0.00 reconn/s: 0.00
+[ 1158s ] thds: 64 tps: 754.00 qps: 10754.05 (r/w/o: 10754.05/0.00/0.00) lat (ms,95%): 114.72 err/s: 0.00 reconn/s: 0.00
+[ 1159s ] thds: 64 tps: 767.00 qps: 10635.95 (r/w/o: 10635.95/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1160s ] thds: 64 tps: 770.01 qps: 10789.16 (r/w/o: 10789.16/0.00/0.00) lat (ms,95%): 106.75 err/s: 0.00 reconn/s: 0.00
+[ 1161s ] thds: 64 tps: 843.99 qps: 11725.82 (r/w/o: 11725.82/0.00/0.00) lat (ms,95%): 89.16 err/s: 0.00 reconn/s: 0.00
+[ 1162s ] thds: 64 tps: 837.00 qps: 11834.03 (r/w/o: 11834.03/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1163s ] thds: 64 tps: 824.00 qps: 11545.07 (r/w/o: 11545.07/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1164s ] thds: 64 tps: 802.98 qps: 11128.69 (r/w/o: 11128.69/0.00/0.00) lat (ms,95%): 116.80 err/s: 0.00 reconn/s: 0.00
+[ 1165s ] thds: 64 tps: 807.02 qps: 11353.32 (r/w/o: 11353.32/0.00/0.00) lat (ms,95%): 99.33 err/s: 0.00 reconn/s: 0.00
+[ 1166s ] thds: 64 tps: 822.98 qps: 11526.65 (r/w/o: 11526.65/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1167s ] thds: 64 tps: 808.02 qps: 11407.32 (r/w/o: 11407.32/0.00/0.00) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+[ 1168s ] thds: 64 tps: 805.99 qps: 11137.90 (r/w/o: 11137.90/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1169s ] thds: 64 tps: 774.99 qps: 10982.89 (r/w/o: 10982.89/0.00/0.00) lat (ms,95%): 118.92 err/s: 0.00 reconn/s: 0.00
+[ 1170s ] thds: 64 tps: 841.02 qps: 11589.34 (r/w/o: 11589.34/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1171s ] thds: 64 tps: 857.98 qps: 12135.74 (r/w/o: 12135.74/0.00/0.00) lat (ms,95%): 84.47 err/s: 0.00 reconn/s: 0.00
+[ 1172s ] thds: 64 tps: 821.00 qps: 11498.07 (r/w/o: 11498.07/0.00/0.00) lat (ms,95%): 95.81 err/s: 0.00 reconn/s: 0.00
+[ 1173s ] thds: 64 tps: 778.99 qps: 10901.92 (r/w/o: 10901.92/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1174s ] thds: 64 tps: 764.01 qps: 10689.14 (r/w/o: 10689.14/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1175s ] thds: 64 tps: 798.00 qps: 11120.96 (r/w/o: 11120.96/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1176s ] thds: 64 tps: 828.99 qps: 11613.90 (r/w/o: 11613.90/0.00/0.00) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+[ 1177s ] thds: 64 tps: 831.00 qps: 11648.02 (r/w/o: 11648.02/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1178s ] thds: 64 tps: 793.01 qps: 11145.09 (r/w/o: 11145.09/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1179s ] thds: 64 tps: 673.00 qps: 9351.93 (r/w/o: 9351.93/0.00/0.00) lat (ms,95%): 164.45 err/s: 0.00 reconn/s: 0.00
+[ 1180s ] thds: 64 tps: 703.99 qps: 9855.86 (r/w/o: 9855.86/0.00/0.00) lat (ms,95%): 144.97 err/s: 0.00 reconn/s: 0.00
+[ 1181s ] thds: 64 tps: 829.01 qps: 11623.09 (r/w/o: 11623.09/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+[ 1182s ] thds: 64 tps: 833.01 qps: 11732.14 (r/w/o: 11732.14/0.00/0.00) lat (ms,95%): 89.16 err/s: 0.00 reconn/s: 0.00
+[ 1183s ] thds: 64 tps: 811.02 qps: 11295.24 (r/w/o: 11295.24/0.00/0.00) lat (ms,95%): 99.33 err/s: 0.00 reconn/s: 0.00
+[ 1184s ] thds: 64 tps: 683.99 qps: 9559.82 (r/w/o: 9559.82/0.00/0.00) lat (ms,95%): 147.61 err/s: 0.00 reconn/s: 0.00
+[ 1185s ] thds: 64 tps: 774.99 qps: 10820.85 (r/w/o: 10820.85/0.00/0.00) lat (ms,95%): 112.67 err/s: 0.00 reconn/s: 0.00
+[ 1186s ] thds: 64 tps: 821.01 qps: 11489.13 (r/w/o: 11489.13/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1187s ] thds: 64 tps: 807.00 qps: 11341.98 (r/w/o: 11341.98/0.00/0.00) lat (ms,95%): 92.42 err/s: 0.00 reconn/s: 0.00
+[ 1188s ] thds: 64 tps: 779.99 qps: 10932.88 (r/w/o: 10932.88/0.00/0.00) lat (ms,95%): 99.33 err/s: 0.00 reconn/s: 0.00
+[ 1189s ] thds: 64 tps: 797.02 qps: 11095.35 (r/w/o: 11095.35/0.00/0.00) lat (ms,95%): 101.13 err/s: 0.00 reconn/s: 0.00
+[ 1190s ] thds: 64 tps: 806.99 qps: 11317.86 (r/w/o: 11317.86/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1191s ] thds: 64 tps: 802.00 qps: 11301.00 (r/w/o: 11301.00/0.00/0.00) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+[ 1192s ] thds: 64 tps: 808.98 qps: 11282.75 (r/w/o: 11282.75/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1193s ] thds: 64 tps: 814.00 qps: 11398.96 (r/w/o: 11398.96/0.00/0.00) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+[ 1194s ] thds: 64 tps: 781.02 qps: 10985.35 (r/w/o: 10985.35/0.00/0.00) lat (ms,95%): 108.68 err/s: 0.00 reconn/s: 0.00
+[ 1195s ] thds: 64 tps: 726.00 qps: 10117.93 (r/w/o: 10117.93/0.00/0.00) lat (ms,95%): 125.52 err/s: 0.00 reconn/s: 0.00
+[ 1196s ] thds: 64 tps: 756.99 qps: 10618.84 (r/w/o: 10618.84/0.00/0.00) lat (ms,95%): 97.55 err/s: 0.00 reconn/s: 0.00
+[ 1197s ] thds: 64 tps: 808.01 qps: 11346.19 (r/w/o: 11346.19/0.00/0.00) lat (ms,95%): 92.42 err/s: 0.00 reconn/s: 0.00
+[ 1198s ] thds: 64 tps: 818.99 qps: 11375.80 (r/w/o: 11375.80/0.00/0.00) lat (ms,95%): 90.78 err/s: 0.00 reconn/s: 0.00
+[ 1199s ] thds: 64 tps: 782.00 qps: 11006.06 (r/w/o: 11006.06/0.00/0.00) lat (ms,95%): 110.66 err/s: 0.00 reconn/s: 0.00
+[ 1200s ] thds: 64 tps: 804.02 qps: 11217.23 (r/w/o: 11217.23/0.00/0.00) lat (ms,95%): 94.10 err/s: 0.00 reconn/s: 0.00
+Latency histogram (values are in milliseconds)
+       value  ------------- distribution ------------- count
+       4.487 |                                         1
+       5.090 |                                         2
+       5.183 |                                         1
+       5.277 |                                         3
+       5.373 |                                         2
+       5.470 |                                         2
+       5.570 |                                         5
+       5.671 |                                         7
+       5.774 |                                         11
+       5.879 |                                         7
+       5.986 |                                         9
+       6.095 |                                         6
+       6.205 |                                         16
+       6.318 |                                         13
+       6.433 |                                         13
+       6.550 |                                         12
+       6.669 |                                         18
+       6.790 |                                         40
+       6.913 |                                         33
+       7.039 |                                         34
+       7.167 |                                         37
+       7.297 |                                         54
+       7.430 |                                         46
+       7.565 |                                         46
+       7.702 |                                         39
+       7.842 |                                         74
+       7.985 |                                         69
+       8.130 |                                         66
+       8.277 |                                         57
+       8.428 |                                         63
+       8.581 |                                         52
+       8.737 |                                         64
+       8.895 |                                         71
+       9.057 |                                         84
+       9.222 |                                         77
+       9.389 |                                         80
+       9.560 |                                         83
+       9.734 |                                         74
+       9.910 |                                         80
+      10.090 |                                         66
+      10.274 |                                         82
+      10.460 |                                         65
+      10.651 |                                         94
+      10.844 |                                         100
+      11.041 |                                         113
+      11.242 |                                         98
+      11.446 |                                         89
+      11.654 |                                         105
+      11.866 |                                         103
+      12.081 |                                         120
+      12.301 |                                         114
+      12.524 |                                         112
+      12.752 |                                         125
+      12.984 |                                         144
+      13.219 |                                         123
+      13.460 |                                         140
+      13.704 |                                         145
+      13.953 |                                         121
+      14.207 |                                         132
+      14.465 |                                         140
+      14.728 |                                         147
+      14.995 |                                         135
+      15.268 |                                         166
+      15.545 |                                         169
+      15.828 |                                         167
+      16.115 |                                         162
+      16.408 |                                         171
+      16.706 |                                         170
+      17.010 |                                         156
+      17.319 |                                         180
+      17.633 |                                         176
+      17.954 |                                         215
+      18.280 |                                         197
+      18.612 |                                         191
+      18.950 |                                         215
+      19.295 |*                                        237
+      19.645 |                                         212
+      20.002 |                                         219
+      20.366 |                                         191
+      20.736 |*                                        232
+      21.112 |*                                        247
+      21.496 |*                                        285
+      21.886 |*                                        226
+      22.284 |*                                        253
+      22.689 |*                                        282
+      23.101 |*                                        309
+      23.521 |*                                        331
+      23.948 |*                                        310
+      24.384 |*                                        303
+      24.827 |*                                        343
+      25.278 |*                                        338
+      25.737 |*                                        364
+      26.205 |*                                        344
+      26.681 |*                                        394
+      27.165 |*                                        388
+      27.659 |*                                        415
+      28.162 |*                                        461
+      28.673 |*                                        491
+      29.194 |*                                        510
+      29.725 |*                                        585
+      30.265 |*                                        594
+      30.815 |*                                        625
+      31.375 |*                                        659
+      31.945 |**                                       686
+      32.525 |**                                       717
+      33.116 |**                                       765
+      33.718 |**                                       865
+      34.330 |**                                       921
+      34.954 |**                                       1054
+      35.589 |***                                      1157
+      36.236 |***                                      1160
+      36.894 |***                                      1294
+      37.565 |***                                      1339
+      38.247 |***                                      1525
+      38.942 |****                                     1689
+      39.650 |****                                     1907
+      40.370 |*****                                    2217
+      41.104 |*****                                    2380
+      41.851 |******                                   2522
+      42.611 |******                                   2787
+      43.385 |*******                                  3201
+      44.173 |********                                 3585
+      44.976 |*********                                4039
+      45.793 |**********                               4447
+      46.625 |***********                              4923
+      47.472 |*************                            5571
+      48.335 |**************                           6157
+      49.213 |***************                          6782
+      50.107 |*****************                        7388
+      51.018 |******************                       7896
+      51.945 |*******************                      8348
+      52.889 |********************                     8977
+      53.850 |*********************                    9315
+      54.828 |**********************                   9546
+      55.824 |**********************                   9606
+      56.839 |**********************                   9655
+      57.871 |**********************                   9890
+      58.923 |**********************                   9790
+      59.993 |**********************                   9704
+      61.083 |**********************                   9679
+      62.193 |*********************                    9451
+      63.323 |*********************                    9523
+      64.474 |**********************                   9532
+      65.645 |*********************                    9455
+      66.838 |*********************                    9426
+      68.053 |**********************                   9721
+      69.289 |**********************                   9594
+      70.548 |**********************                   9872
+      71.830 |**********************                   9949
+      73.135 |***********************                  10082
+      74.464 |***********************                  10211
+      75.817 |************************                 10537
+      77.194 |************************                 10766
+      78.597 |*************************                11144
+      80.025 |**************************               11312
+      81.479 |*************************                11282
+      82.959 |*************************                11285
+      84.467 |**************************               11353
+      86.002 |*************************                11041
+      87.564 |*************************                11212
+      89.155 |**************************               11310
+      90.775 |**************************               11418
+      92.424 |***************************              11811
+      94.104 |***************************              12171
+      95.814 |******************************           13264
+      97.555 |********************************         13978
+      99.327 |**********************************       15276
+     101.132 |*************************************    16277
+     102.969 |**************************************   17003
+     104.840 |**************************************** 17723
+     106.745 |**************************************** 17569
+     108.685 |**************************************** 17566
+     110.659 |**************************************   17012
+     112.670 |**************************************   16674
+     114.717 |*************************************    16194
+     116.802 |***********************************      15663
+     118.924 |***********************************      15565
+     121.085 |*********************************        14750
+     123.285 |********************************         14250
+     125.525 |*******************************          13697
+     127.805 |******************************           13153
+     130.128 |****************************             12531
+     132.492 |***************************              11878
+     134.899 |*************************                11126
+     137.350 |***********************                  10049
+     139.846 |********************                     8983
+     142.387 |*******************                      8318
+     144.974 |*****************                        7322
+     147.608 |***************                          6546
+     150.290 |*************                            5814
+     153.021 |************                             5120
+     155.801 |**********                               4608
+     158.632 |*********                                3910
+     161.514 |********                                 3404
+     164.449 |*******                                  2962
+     167.437 |******                                   2539
+     170.479 |*****                                    2112
+     173.577 |****                                     1894
+     176.731 |****                                     1650
+     179.942 |***                                      1422
+     183.211 |***                                      1326
+     186.540 |**                                       1081
+     189.929 |**                                       936
+     193.380 |**                                       796
+     196.894 |**                                       681
+     200.472 |*                                        636
+     204.114 |*                                        561
+     207.823 |*                                        474
+     211.599 |*                                        447
+     215.443 |*                                        384
+     219.358 |*                                        354
+     223.344 |*                                        306
+     227.402 |*                                        273
+     231.534 |*                                        229
+     235.740 |                                         217
+     240.024 |                                         183
+     244.385 |                                         163
+     248.825 |                                         159
+     253.346 |                                         143
+     257.950 |                                         103
+     262.636 |                                         105
+     267.408 |                                         73
+     272.267 |                                         63
+     277.214 |                                         51
+     282.251 |                                         50
+     287.379 |                                         49
+     292.601 |                                         36
+     297.917 |                                         35
+     303.330 |                                         20
+     308.842 |                                         21
+     314.453 |                                         26
+     320.167 |                                         22
+     325.984 |                                         10
+     331.907 |                                         12
+     337.938 |                                         8
+     344.078 |                                         14
+     350.330 |                                         8
+     356.695 |                                         9
+     363.176 |                                         5
+     369.775 |                                         8
+     376.494 |                                         7
+     383.334 |                                         6
+     390.299 |                                         5
+     397.391 |                                         3
+     404.611 |                                         1
+     411.963 |                                         1
+     419.448 |                                         6
+     427.069 |                                         1
+     442.730 |                                         2
+     458.964 |                                         1
+     475.794 |                                         1
+     484.439 |                                         5
+     493.242 |                                         1
+     502.204 |                                         1
+     511.328 |                                         2
+     520.619 |                                         2
+     539.710 |                                         1
+     549.516 |                                         1
+     559.501 |                                         1
+     580.017 |                                         3
+     590.556 |                                         2
+     601.286 |                                         2
+     612.211 |                                         6
+     623.335 |                                         4
+     634.661 |                                         1
+     646.192 |                                         2
+     657.933 |                                         2
+     669.888 |                                         5
+     682.059 |                                         2
+     694.452 |                                         3
+     707.070 |                                         2
+     719.917 |                                         1
+     746.316 |                                         2
+     759.876 |                                         1
+     773.683 |                                         1
+     787.741 |                                         1
+     816.626 |                                         2
+     831.464 |                                         3
+     846.572 |                                         1
+ 
+SQL statistics:
+    queries performed:
+        read:                            11640468
+        write:                           0
+        other:                           0
+        total:                           11640468
+    transactions:                        831462 (692.80 per sec.)
+    queries:                             11640468 (9699.22 per sec.)
+    ignored errors:                      0      (0.00 per sec.)
+    reconnects:                          0      (0.00 per sec.)
+
+General statistics:
+    total time:                          1200.1445s
+    total number of events:              831462
+
+Latency (ms):
+         min:                                    4.47
+         avg:                                   92.37
+         max:                                  844.11
+         95th percentile:                      150.29
+         sum:                             76802593.87
+
+Threads fairness:
+    events (avg/stddev):           12991.5938/76.99
+    execution time (avg/stddev):   1200.0405/0.04
+

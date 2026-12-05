@@ -1,0 +1,5 @@
+load -> gate VM ICMP: rtt min/avg/max/mdev = 0.102/0.120/0.148/0.009 ms
+load -> app VM ICMP:  rtt min/avg/max/mdev = 0.092/0.113/0.163/0.012 ms
+SELECT 1 x 2000, one session, simple protocol, load -> Aurora direct: 84.12 ms per query (incl. connect)
+SELECT 1 x 2000, one session, simple protocol, load -> Gate: 193.68 ms per query (incl. connect)
+SELECT 1 x 2000, one session, simple protocol, load -> Edge: 234.61 ms per query (incl. connect)

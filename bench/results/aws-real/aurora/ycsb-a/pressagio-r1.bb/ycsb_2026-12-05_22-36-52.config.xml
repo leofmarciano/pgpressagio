@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration>
+  <reconnectOnConnectionFailure>true</reconnectOnConnectionFailure>
+  <isolation>TRANSACTION_READ_COMMITTED</isolation>
+  <batchsize>128</batchsize>
+  <scalefactor>1000</scalefactor>
+  <terminals>16</terminals>
+  <works>
+    <work>
+      <warmup>600</warmup>
+      <time>1200</time>
+      <rate>unlimited</rate>
+      <weights>50,0,0,50,0,0</weights>
+    </work>
+  </works>
+  <transactiontypes>
+    <transactiontype>
+      <name>ReadRecord</name>
+    </transactiontype>
+    <transactiontype>
+      <name>InsertRecord</name>
+    </transactiontype>
+    <transactiontype>
+      <name>ScanRecord</name>
+    </transactiontype>
+    <transactiontype>
+      <name>UpdateRecord</name>
+    </transactiontype>
+    <transactiontype>
+      <name>DeleteRecord</name>
+    </transactiontype>
+    <transactiontype>
+      <name>ReadModifyWriteRecord</name>
+    </transactiontype>
+  </transactiontypes>
+</configuration>

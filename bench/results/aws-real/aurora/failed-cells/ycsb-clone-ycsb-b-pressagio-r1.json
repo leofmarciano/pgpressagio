@@ -1,0 +1,87 @@
+{
+ "t_start_ms": 1796498624722,
+ "t_end_ms": 1796498625176,
+ "t_measure_start_ms": 1796499224722,
+ "hit_pct_start": null,
+ "hit_pct_end": null,
+ "throughput": null,
+ "goodput": null,
+ "measured_requests": null,
+ "lat_us": {},
+ "db_delta": {
+  "xact_commit": 68,
+  "xact_rollback": 0,
+  "blks_hit": 27585,
+  "blks_read": 0,
+  "tup_returned": 13652,
+  "tup_fetched": 8986,
+  "tup_updated": 5,
+  "tup_inserted": 0,
+  "tup_deleted": 0
+ },
+ "db_top_statements": [
+  {
+   "query": "SELECT lsn::text, xid::text::int8, data FROM pg_logical_slot_get_changes($1, $2, $3, $4, $5, $6, $7)",
+   "calls": 6,
+   "total_ms": 24.0,
+   "rows": 9,
+   "shared_blks_hit": 717,
+   "shared_blks_read": 0,
+   "mean_ms": 4.0
+  },
+  {
+   "query": "SELECT quote_ident(n.nspname) || $1 || quote_ident(r.relname), t.id FROM pressagio.tracked t JOIN pg_class r ON r.oid = t.root OR coalesce(pg_partition_root(r.o",
+   "calls": 6,
+   "total_ms": 13.9,
+   "rows": 6,
+   "shared_blks_hit": 13314,
+   "shared_blks_read": 0,
+   "mean_ms": 2.3167
+  },
+  {
+   "query": "SELECT coalesce(json_agg(t), $1) FROM (SELECT queryid::text || $2 || dbid || $3 || userid AS id, left(regexp_replace(query, $4, $5, $6), $7) AS query, calls, to",
+   "calls": 1,
+   "total_ms": 3.2,
+   "rows": 1,
+   "shared_blks_hit": 4,
+   "shared_blks_read": 0,
+   "mean_ms": 3.2
+  },
+  {
+   "query": "SELECT json_build_object($1, sum(xact_commit), $2, sum(xact_rollback), $3, sum(blks_hit), $4, sum(blks_read), $5, sum(tup_returned), $6, sum(tup_fetched), $7, s",
+   "calls": 2,
+   "total_ms": 0.2,
+   "rows": 2,
+   "shared_blks_hit": 8,
+   "shared_blks_read": 0,
+   "mean_ms": 0.1
+  },
+  {
+   "query": "UPDATE pressagio.epoch SET lease_renewals = lease_renewals + $2 WHERE current = $1",
+   "calls": 2,
+   "total_ms": 0.1,
+   "rows": 2,
+   "shared_blks_hit": 6,
+   "shared_blks_read": 0,
+   "mean_ms": 0.05
+  },
+  {
+   "query": "SELECT id, lead_class FROM pressagio.tracked",
+   "calls": 1,
+   "total_ms": 0.0,
+   "rows": 1,
+   "shared_blks_hit": 1,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0
+  },
+  {
+   "query": "SELECT pg_current_wal_insert_lsn()::text",
+   "calls": 6,
+   "total_ms": 0.0,
+   "rows": 6,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0
+  }
+ ]
+}

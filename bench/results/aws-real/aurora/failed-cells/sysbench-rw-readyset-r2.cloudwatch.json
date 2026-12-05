@@ -1,0 +1,222 @@
+{
+ "CPUUtilization": {
+  "mean": 63.8667,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    11.5167
+   ],
+   [
+    1796490840000,
+    63.8667
+   ]
+  ]
+ },
+ "FreeableMemory": {
+  "mean": 3504754688.0,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    3500199936.0
+   ],
+   [
+    1796490840000,
+    3504754688.0
+   ]
+  ]
+ },
+ "DatabaseConnections": {
+  "mean": 5.0,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    5.0
+   ],
+   [
+    1796490840000,
+    5.0
+   ]
+  ]
+ },
+ "ReadIOPS": {
+  "mean": 288.5189,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    288.0816
+   ],
+   [
+    1796490840000,
+    288.5189
+   ]
+  ]
+ },
+ "WriteIOPS": {
+  "mean": 42.4645,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    42.1119
+   ],
+   [
+    1796490840000,
+    42.4645
+   ]
+  ]
+ },
+ "ReadLatency": {
+  "mean": 0.0009,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    0.0009
+   ],
+   [
+    1796490840000,
+    0.0009
+   ]
+  ]
+ },
+ "WriteLatency": {
+  "mean": 0.0004,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    0.0005
+   ],
+   [
+    1796490840000,
+    0.0004
+   ]
+  ]
+ },
+ "CommitLatency": {
+  "mean": 0.1246,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    0.1288
+   ],
+   [
+    1796490840000,
+    0.1246
+   ]
+  ]
+ },
+ "CommitThroughput": {
+  "mean": 69.9682,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    69.4454
+   ],
+   [
+    1796490840000,
+    69.9682
+   ]
+  ]
+ },
+ "NetworkThroughput": {
+  "mean": 30328.7338,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    30286.9265
+   ],
+   [
+    1796490840000,
+    30328.7338
+   ]
+  ]
+ },
+ "NetworkReceiveThroughput": {
+  "mean": 15841.2825,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    15815.4174
+   ],
+   [
+    1796490840000,
+    15841.2825
+   ]
+  ]
+ },
+ "NetworkTransmitThroughput": {
+  "mean": 14487.4513,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    14471.5091
+   ],
+   [
+    1796490840000,
+    14487.4513
+   ]
+  ]
+ },
+ "BufferCacheHitRatio": {
+  "mean": 100.0,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    100.0
+   ],
+   [
+    1796490840000,
+    100.0
+   ]
+  ]
+ },
+ "DMLThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "SelectThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "ReadThroughput": {
+  "mean": 2363546.8893,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    2359964.6567
+   ],
+   [
+    1796490840000,
+    2363546.8893
+   ]
+  ]
+ },
+ "WriteThroughput": {
+  "mean": 8198.9734,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796490780000,
+    8173.049
+   ],
+   [
+    1796490840000,
+    8198.9734
+   ]
+  ]
+ }
+}

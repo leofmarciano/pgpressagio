@@ -1,0 +1,10 @@
+18:03:26 checker started (300 s, 300 ops/s, 2 conns, reads via both Edges, writes via the Edges and the Gate)
+18:04:06 kill -9 edge-a: {"killed": "edge-a"}
+18:04:16 start edge-a: {"started": "edge-a", "pid": 7367, "ready": true}
+18:05:06 kill -9 gate: {"killed": "gate"}
+18:05:12 start gate: {"started": "gate", "pid": 5924, "ready": true}
+18:06:07 SIGSTOP edge-b: {"sigstop": "edge-b"}
+18:06:12 SIGCONT edge-b: {"cont": "edge-b"}
+18:07:07 kill -9 edge-b: {"killed": "edge-b"}
+18:07:18 start edge-b: {"started": "edge-b", "pid": 7380, "ready": true}
+18:08:29 checker finished

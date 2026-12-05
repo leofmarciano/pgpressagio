@@ -1,0 +1,26 @@
+{
+ "Start timestamp (milliseconds)": 1796506551064,
+ "Current Timestamp (milliseconds)": 1796508400093,
+ "Elapsed Time (nanoseconds)": 1200000006049,
+ "DBMS Type": "POSTGRES",
+ "DBMS Version": "PostgreSQL 17.11 on aarch64-linux, compiled by gcc-10.5.0, 64-bit",
+ "Benchmark Type": "ycsb",
+ "Final State": "EXIT",
+ "Measured Requests": 26635650,
+ "isolation": "TRANSACTION_READ_COMMITTED",
+ "scalefactor": "1000",
+ "terminals": "16",
+ "Latency Distribution": {
+  "95th Percentile Latency (microseconds)": 1290,
+  "Maximum Latency (microseconds)": 33546,
+  "Median Latency (microseconds)": 644,
+  "Minimum Latency (microseconds)": 455,
+  "25th Percentile Latency (microseconds)": 602,
+  "90th Percentile Latency (microseconds)": 1210,
+  "99th Percentile Latency (microseconds)": 1389,
+  "75th Percentile Latency (microseconds)": 694,
+  "Average Latency (microseconds)": 720
+ },
+ "Throughput (requests/second)": 22196.374888111775,
+ "Goodput (requests/second)": 33111.783166422356
+}

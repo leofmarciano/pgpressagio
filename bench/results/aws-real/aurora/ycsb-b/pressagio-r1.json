@@ -1,0 +1,106 @@
+{
+ "t_start_ms": 1796504716938,
+ "t_end_ms": 1796506547154,
+ "t_measure_start_ms": 1796505316938,
+ "hit_pct_start": 81.2,
+ "hit_pct_end": null,
+ "throughput": 11856.193329578873,
+ "goodput": 17710.258327725085,
+ "measured_requests": 14227432,
+ "lat_us": {
+  "95th Percentile Latency": 5270,
+  "Maximum Latency": 220276,
+  "Median Latency": 627,
+  "Minimum Latency": 463,
+  "25th Percentile Latency": 583,
+  "90th Percentile Latency": 2008,
+  "99th Percentile Latency": 12962,
+  "75th Percentile Latency": 1211,
+  "Average Latency": 1348
+ },
+ "db_delta": {
+  "xact_commit": 6141917,
+  "xact_rollback": 72,
+  "blks_hit": 53363225,
+  "blks_read": 362,
+  "tup_returned": 21533032,
+  "tup_fetched": 9556212,
+  "tup_updated": 1073793,
+  "tup_inserted": 1200,
+  "tup_deleted": 1200
+ },
+ "db_top_statements": [
+  {
+   "query": "SELECT lsn::text, xid::text::int8, data FROM pg_logical_slot_get_changes($1, $2, $3, $4, $5, $6, $7)",
+   "calls": 2558,
+   "total_ms": 1527733.6,
+   "rows": 3211104,
+   "shared_blks_hit": 835567,
+   "shared_blks_read": 0,
+   "mean_ms": 597.2375
+  },
+  {
+   "query": "UPDATE usertable SET FIELD1=$1,FIELD2=$2,FIELD3=$3,FIELD4=$4,FIELD5=$5,FIELD6=$6,FIELD7=$7,FIELD8=$8,FIELD9=$9,FIELD10=$10 WHERE YCSB_KEY=$11",
+   "calls": 1063230,
+   "total_ms": 1242137.7,
+   "rows": 1063230,
+   "shared_blks_hit": 20354887,
+   "shared_blks_read": 250,
+   "mean_ms": 1.1683
+  },
+  {
+   "query": "SELECT * FROM usertable WHERE YCSB_KEY=$1",
+   "calls": 4021913,
+   "total_ms": 148276.4,
+   "rows": 4021913,
+   "shared_blks_hit": 22161577,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0369
+  },
+  {
+   "query": "SET CONSTRAINTS ALL IMMEDIATE",
+   "calls": 1063231,
+   "total_ms": 37764.2,
+   "rows": 0,
+   "shared_blks_hit": 1063231,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0355
+  },
+  {
+   "query": "SELECT coalesce(current_setting($1, $2), $3), pg_current_xact_id_if_assigned()::text",
+   "calls": 2126461,
+   "total_ms": 16389.0,
+   "rows": 2126461,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0077
+  },
+  {
+   "query": "SELECT pg_my_temp_schema()::int8::text, current_setting($1), current_user::text, current_setting($2)",
+   "calls": 1010249,
+   "total_ms": 11743.0,
+   "rows": 1010249,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0116
+  },
+  {
+   "query": "SELECT set_config($1, $2, $3)",
+   "calls": 1063231,
+   "total_ms": 9681.6,
+   "rows": 1063231,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0091
+  },
+  {
+   "query": "SELECT quote_ident(n.nspname) || $1 || quote_ident(r.relname), t.id FROM pressagio.tracked t JOIN pg_class r ON r.oid = t.root OR coalesce(pg_partition_root(r.o",
+   "calls": 2559,
+   "total_ms": 8969.3,
+   "rows": 2559,
+   "shared_blks_hit": 5678421,
+   "shared_blks_read": 0,
+   "mean_ms": 3.505
+  }
+ ]
+}

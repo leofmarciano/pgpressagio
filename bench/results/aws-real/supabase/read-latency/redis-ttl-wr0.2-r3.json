@@ -1,0 +1,165 @@
+{
+ "achieved_ops": 300.0,
+ "checked_reads": 21532,
+ "conns": 3,
+ "dist": "zipf:0.99",
+ "dropped": 0,
+ "errors": 10,
+ "first_stale": "key 3: read version 1478 via host=172.31.10.146 port=6440 user=postgres password=pressagio dbname=base, but 1479 was acknowledged before the read started",
+ "future_reads": 0,
+ "keys": 100000,
+ "label": "read-latency redis-ttl writes=0.2 run 3",
+ "max_write_gap_ms": 123,
+ "mode": "redis-cache-aside-ttl",
+ "proxy_metrics_delta": {},
+ "read_errors": 0,
+ "reads": {
+  "count": 14342,
+  "max_us": 9915334.7,
+  "mean_us": 2884.3,
+  "p50_us": 1967.1,
+  "p90_us": 2185.2,
+  "p999_us": 5066.8,
+  "p99_us": 2435.1
+ },
+ "seconds": 60.0,
+ "stale_reads": 2659,
+ "target_rate": 300.0,
+ "timeouts": 10,
+ "ttl_ms": 1000,
+ "write_errors": 0,
+ "write_ratio": 0.2,
+ "write_stalls": [
+  {
+   "end_unix_ms": 1796492796522,
+   "gap_ms": 103
+  },
+  {
+   "end_unix_ms": 1796492809631,
+   "gap_ms": 106
+  },
+  {
+   "end_unix_ms": 1796492813471,
+   "gap_ms": 103
+  },
+  {
+   "end_unix_ms": 1796492817484,
+   "gap_ms": 123
+  },
+  {
+   "end_unix_ms": 1796492838311,
+   "gap_ms": 123
+  },
+  {
+   "end_unix_ms": 1796492844617,
+   "gap_ms": 110
+  },
+  {
+   "end_unix_ms": 1796492848720,
+   "gap_ms": 100
+  },
+  {
+   "end_unix_ms": 1796492853901,
+   "gap_ms": 100
+  }
+ ],
+ "writes": {
+  "count": 3648,
+  "max_us": 27050.0,
+  "mean_us": 2712.5,
+  "p50_us": 2687.0,
+  "p90_us": 2900.0,
+  "p999_us": 4069.4,
+  "p99_us": 3199.0
+ },
+ "t_start_ms": 1796492780876,
+ "t_end_ms": 1796492871208,
+ "exit": 1,
+ "hit_pct_start": null,
+ "hit_pct_end": null,
+ "db_delta": {
+  "xact_commit": 21814,
+  "xact_rollback": 0,
+  "blks_hit": 80807,
+  "blks_read": 0,
+  "tup_returned": 128706,
+  "tup_fetched": 21838,
+  "tup_updated": 5816,
+  "tup_inserted": 0,
+  "tup_deleted": 0
+ },
+ "db_top_statements": [
+  {
+   "query": "SELECT ver FROM kv WHERE id = $1",
+   "calls": 15439,
+   "total_ms": 323.1,
+   "rows": 15439,
+   "shared_blks_hit": 46319,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0209
+  },
+  {
+   "query": "UPDATE kv SET ver = ver + $2 WHERE id = $1 RETURNING ver",
+   "calls": 5452,
+   "total_ms": 221.5,
+   "rows": 5452,
+   "shared_blks_hit": 27271,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0406
+  },
+  {
+   "query": "SELECT coalesce(json_agg(t), $1) FROM (SELECT queryid::text || $2 || dbid || $3 || userid AS id, left(regexp_replace(query, $4, $5, $6), $7) AS query, calls, to",
+   "calls": 1,
+   "total_ms": 113.2,
+   "rows": 1,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 113.2
+  },
+  {
+   "query": "SELECT id, ver FROM kv",
+   "calls": 1,
+   "total_ms": 63.6,
+   "rows": 100000,
+   "shared_blks_hit": 1956,
+   "shared_blks_read": 0,
+   "mean_ms": 63.6
+  },
+  {
+   "query": "UPDATE pressagio.epoch SET lease_renewals = lease_renewals + $2 WHERE current = $1",
+   "calls": 355,
+   "total_ms": 14.9,
+   "rows": 355,
+   "shared_blks_hit": 1067,
+   "shared_blks_read": 0,
+   "mean_ms": 0.042
+  },
+  {
+   "query": "SELECT * FROM pgbouncer.get_auth($1)",
+   "calls": 12,
+   "total_ms": 1.1,
+   "rows": 12,
+   "shared_blks_hit": 12,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0917
+  },
+  {
+   "query": "SELECT id, lead_class FROM pressagio.tracked",
+   "calls": 45,
+   "total_ms": 1.0,
+   "rows": 765,
+   "shared_blks_hit": 45,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0222
+  },
+  {
+   "query": "DISCARD ALL",
+   "calls": 1,
+   "total_ms": 0.7,
+   "rows": 0,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 0.7
+  }
+ ]
+}

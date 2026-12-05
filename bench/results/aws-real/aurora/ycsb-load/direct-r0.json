@@ -1,0 +1,96 @@
+{
+ "t_start_ms": 1796496751983,
+ "t_end_ms": 1796496781750,
+ "t_measure_start_ms": 1796496751983,
+ "hit_pct_start": null,
+ "hit_pct_end": null,
+ "throughput": null,
+ "goodput": null,
+ "measured_requests": null,
+ "lat_us": {},
+ "db_delta": {
+  "xact_commit": 8027,
+  "xact_rollback": 2,
+  "blks_hit": 4087506,
+  "blks_read": 19,
+  "tup_returned": 29187,
+  "tup_fetched": 8349,
+  "tup_updated": 93,
+  "tup_inserted": 1000358,
+  "tup_deleted": 240
+ },
+ "db_top_statements": [
+  {
+   "query": "INSERT INTO usertable VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11),($12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22),($23, $24, $25, $26, $27, $2",
+   "calls": 7800,
+   "total_ms": 21247.4,
+   "rows": 998400,
+   "shared_blks_hit": 3763955,
+   "shared_blks_read": 1,
+   "mean_ms": 2.724
+  },
+  {
+   "query": "INSERT INTO usertable VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11),($12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22),($23, $24, $25, $26, $27, $2",
+   "calls": 20,
+   "total_ms": 14.0,
+   "rows": 1280,
+   "shared_blks_hit": 5112,
+   "shared_blks_read": 0,
+   "mean_ms": 0.7
+  },
+  {
+   "query": "CREATE TABLE usertable ( ycsb_key int PRIMARY KEY, field1 text, field2 text, field3 text, field4 text, field5 text, field6 text, field7 text, field8 text, field",
+   "calls": 1,
+   "total_ms": 8.5,
+   "rows": 0,
+   "shared_blks_hit": 721,
+   "shared_blks_read": 0,
+   "mean_ms": 8.5
+  },
+  {
+   "query": "INSERT INTO usertable VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11),($12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22),($23, $24, $25, $26, $27, $2",
+   "calls": 20,
+   "total_ms": 8.4,
+   "rows": 320,
+   "shared_blks_hit": 1288,
+   "shared_blks_read": 0,
+   "mean_ms": 0.42
+  },
+  {
+   "query": "SELECT name, setting FROM pg_settings WHERE name IN ($1, $2)",
+   "calls": 1,
+   "total_ms": 5.7,
+   "rows": 2,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 5.7
+  },
+  {
+   "query": "SELECT setting FROM pg_catalog.pg_settings WHERE name=$1",
+   "calls": 1,
+   "total_ms": 1.9,
+   "rows": 1,
+   "shared_blks_hit": 1,
+   "shared_blks_read": 0,
+   "mean_ms": 1.9
+  },
+  {
+   "query": "DROP TABLE IF EXISTS usertable",
+   "calls": 1,
+   "total_ms": 1.1,
+   "rows": 0,
+   "shared_blks_hit": 12,
+   "shared_blks_read": 0,
+   "mean_ms": 1.1
+  },
+  {
+   "query": "SELECT coalesce(json_agg(t), $1) FROM (SELECT queryid::text || $2 || dbid || $3 || userid AS id, left(regexp_replace(query, $4, $5, $6), $7) AS query, calls, to",
+   "calls": 1,
+   "total_ms": 1.0,
+   "rows": 1,
+   "shared_blks_hit": 4,
+   "shared_blks_read": 0,
+   "mean_ms": 1.0
+  }
+ ]
+}

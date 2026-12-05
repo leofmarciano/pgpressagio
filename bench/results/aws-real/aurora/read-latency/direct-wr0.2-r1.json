@@ -1,0 +1,132 @@
+{
+ "achieved_ops": 2000.0,
+ "checked_reads": 143971,
+ "conns": 32,
+ "dist": "zipf:0.99",
+ "dropped": 0,
+ "errors": 0,
+ "first_stale": null,
+ "future_reads": 0,
+ "keys": 100000,
+ "label": "read-latency direct writes=0.2 run 1",
+ "max_write_gap_ms": 98,
+ "mode": "prepared",
+ "proxy_metrics_delta": {},
+ "read_errors": 0,
+ "reads": {
+  "count": 95921,
+  "max_us": 19759.1,
+  "mean_us": 482.8,
+  "p50_us": 394.2,
+  "p90_us": 544.8,
+  "p999_us": 6680.6,
+  "p99_us": 2498.6
+ },
+ "seconds": 60.0,
+ "stale_reads": 0,
+ "target_rate": 2000.0,
+ "timeouts": 0,
+ "ttl_ms": null,
+ "write_errors": 0,
+ "write_ratio": 0.2,
+ "write_stalls": [],
+ "writes": {
+  "count": 24079,
+  "max_us": 25149.4,
+  "mean_us": 2449.3,
+  "p50_us": 2097.2,
+  "p90_us": 3024.9,
+  "p999_us": 18038.8,
+  "p99_us": 8822.8
+ },
+ "t_start_ms": 1796434863301,
+ "t_end_ms": 1796434953570,
+ "exit": 0,
+ "hit_pct_start": null,
+ "hit_pct_end": null,
+ "db_delta": {
+  "xact_commit": 186644,
+  "xact_rollback": 5,
+  "blks_hit": 2667503,
+  "blks_read": 0,
+  "tup_returned": 1638496,
+  "tup_fetched": 1058361,
+  "tup_updated": 36568,
+  "tup_inserted": 0,
+  "tup_deleted": 0
+ },
+ "db_top_statements": [
+  {
+   "query": "UPDATE kv SET ver = ver + $2 WHERE id = $1 RETURNING ver",
+   "calls": 83694,
+   "total_ms": 5739215.7,
+   "mean_ms": 68.5738,
+   "rows": 83694,
+   "shared_blks_hit": 459492,
+   "shared_blks_read": 0
+  },
+  {
+   "query": "SELECT lsn::text, xid::text::int8, data FROM pg_logical_slot_get_changes($1, $2, $3, $4, $5, $6, $7)",
+   "calls": 22447,
+   "total_ms": 113294.1,
+   "mean_ms": 5.0472,
+   "rows": 171664,
+   "shared_blks_hit": 2789851,
+   "shared_blks_read": 0
+  },
+  {
+   "query": "INSERT INTO kv SELECT g, $3, g % $4, repeat($5, $2) FROM generate_series($6, $1::int8) g ON CONFLICT (id) DO NOTHING",
+   "calls": 1,
+   "total_ms": 55671.6,
+   "mean_ms": 55671.6072,
+   "rows": 100000,
+   "shared_blks_hit": 903422,
+   "shared_blks_read": 1
+  },
+  {
+   "query": "SELECT quote_ident(n.nspname) || $1 || quote_ident(r.relname), t.id FROM pressagio.tracked t JOIN pg_class r ON r.oid = t.root OR coalesce(pg_partition_root(r.o",
+   "calls": 22447,
+   "total_ms": 44049.0,
+   "mean_ms": 1.9624,
+   "rows": 198399,
+   "shared_blks_hit": 32930071,
+   "shared_blks_read": 0
+  },
+  {
+   "query": "SELECT ver FROM kv WHERE id = $1",
+   "calls": 2208912,
+   "total_ms": 28732.8,
+   "mean_ms": 0.013,
+   "rows": 2208912,
+   "shared_blks_hit": 7092848,
+   "shared_blks_read": 0
+  },
+  {
+   "query": "UPDATE kv SET ver = ver + $2 WHERE id = $1 RETURNING ver",
+   "calls": 8473,
+   "total_ms": 17725.7,
+   "mean_ms": 2.092,
+   "rows": 8473,
+   "shared_blks_hit": 133327,
+   "shared_blks_read": 0
+  },
+  {
+   "query": "INSERT INTO kv SELECT g, $3, g % $4, repeat($5, $2) FROM generate_series($6, $1::int8) g ON CONFLICT (id) DO NOTHING",
+   "calls": 1,
+   "total_ms": 1634.6,
+   "mean_ms": 1634.5809,
+   "rows": 100000,
+   "shared_blks_hit": 603312,
+   "shared_blks_read": 1
+  },
+  {
+   "query": "CREATE DATABASE bench",
+   "calls": 1,
+   "total_ms": 1312.9,
+   "mean_ms": 1312.9446,
+   "rows": 0,
+   "shared_blks_hit": 268,
+   "shared_blks_read": 757
+  }
+ ]
+}

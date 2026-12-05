@@ -1,0 +1,88 @@
+{
+ "instance": "pressagio-bench-writer",
+ "CPUUtilization": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "FreeableMemory": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "DatabaseConnections": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "ReadIOPS": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "WriteIOPS": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "ReadLatency": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "WriteLatency": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "CommitLatency": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "CommitThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "NetworkThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "NetworkReceiveThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "NetworkTransmitThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "BufferCacheHitRatio": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "DMLThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "SelectThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "ReadThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "WriteThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ }
+}

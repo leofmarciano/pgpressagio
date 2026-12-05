@@ -1,0 +1,222 @@
+{
+ "CPUUtilization": {
+  "mean": 98.5567,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    99.4333
+   ],
+   [
+    1796487060000,
+    98.5567
+   ]
+  ]
+ },
+ "FreeableMemory": {
+  "mean": 3252748288.0,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    3202875392.0
+   ],
+   [
+    1796487060000,
+    3252748288.0
+   ]
+  ]
+ },
+ "DatabaseConnections": {
+  "mean": 69.0,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    78.0
+   ],
+   [
+    1796487060000,
+    69.0
+   ]
+  ]
+ },
+ "ReadIOPS": {
+  "mean": 199.1632,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    201.3808
+   ],
+   [
+    1796487060000,
+    199.1632
+   ]
+  ]
+ },
+ "WriteIOPS": {
+  "mean": 103.6155,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    134.9098
+   ],
+   [
+    1796487060000,
+    103.6155
+   ]
+  ]
+ },
+ "ReadLatency": {
+  "mean": 0.0009,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    0.0009
+   ],
+   [
+    1796487060000,
+    0.0009
+   ]
+  ]
+ },
+ "WriteLatency": {
+  "mean": 0.0007,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    0.0007
+   ],
+   [
+    1796487060000,
+    0.0007
+   ]
+  ]
+ },
+ "CommitLatency": {
+  "mean": 0.0187,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    0.0194
+   ],
+   [
+    1796487060000,
+    0.0187
+   ]
+  ]
+ },
+ "CommitThroughput": {
+  "mean": 11341.3598,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    11304.1558
+   ],
+   [
+    1796487060000,
+    11341.3598
+   ]
+  ]
+ },
+ "NetworkThroughput": {
+  "mean": 35973222.8557,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    35632029.5996
+   ],
+   [
+    1796487060000,
+    35973222.8557
+   ]
+  ]
+ },
+ "NetworkReceiveThroughput": {
+  "mean": 1749357.6061,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    1740475.4949
+   ],
+   [
+    1796487060000,
+    1749357.6061
+   ]
+  ]
+ },
+ "NetworkTransmitThroughput": {
+  "mean": 34223865.2496,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    33891554.1048
+   ],
+   [
+    1796487060000,
+    34223865.2496
+   ]
+  ]
+ },
+ "BufferCacheHitRatio": {
+  "mean": 99.8234,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    99.8174
+   ],
+   [
+    1796487060000,
+    99.8234
+   ]
+  ]
+ },
+ "DMLThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "SelectThroughput": {
+  "mean": null,
+  "minutes_inside": 0,
+  "points": []
+ },
+ "ReadThroughput": {
+  "mean": 1631544.9984,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    1649711.3698
+   ],
+   [
+    1796487060000,
+    1631544.9984
+   ]
+  ]
+ },
+ "WriteThroughput": {
+  "mean": 24522.045,
+  "minutes_inside": 0,
+  "points": [
+   [
+    1796487000000,
+    32445.3357
+   ],
+   [
+    1796487060000,
+    24522.045
+   ]
+  ]
+ }
+}

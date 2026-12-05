@@ -1,0 +1,71 @@
+{
+  "achieved_ops": 1960.0,
+  "checked_reads": 782167,
+  "conns": 32,
+  "dist": "zipf:1.1",
+  "dropped": 0,
+  "errors": 16825,
+  "first_stale": null,
+  "future_reads": 0,
+  "keys": 1000,
+  "label": "chaos: Aurora writer reboot",
+  "max_write_gap_ms": 9015,
+  "mode": "prepared",
+  "proxy_metrics_delta": {},
+  "read_errors": 15964,
+  "reads": {
+    "count": 782167,
+    "max_us": 1029701.6,
+    "mean_us": 3035.6,
+    "p50_us": 247.8,
+    "p90_us": 321.0,
+    "p999_us": 634388.5,
+    "p99_us": 1327.1
+  },
+  "seconds": 420.0,
+  "stale_reads": 0,
+  "target_rate": 2000.0,
+  "timeouts": 0,
+  "ttl_ms": null,
+  "write_errors": 861,
+  "write_ratio": 0.05,
+  "write_stalls": [
+    {
+      "end_unix_ms": 1796440510841,
+      "gap_ms": 216
+    },
+    {
+      "end_unix_ms": 1796440511085,
+      "gap_ms": 197
+    },
+    {
+      "end_unix_ms": 1796440620759,
+      "gap_ms": 9015
+    },
+    {
+      "end_unix_ms": 1796440621245,
+      "gap_ms": 485
+    },
+    {
+      "end_unix_ms": 1796440623595,
+      "gap_ms": 102
+    },
+    {
+      "end_unix_ms": 1796440684819,
+      "gap_ms": 104
+    },
+    {
+      "end_unix_ms": 1796440791652,
+      "gap_ms": 102
+    }
+  ],
+  "writes": {
+    "count": 41008,
+    "max_us": 1298137.1,
+    "mean_us": 8151.5,
+    "p50_us": 3952.6,
+    "p90_us": 5206.0,
+    "p999_us": 999292.9,
+    "p99_us": 13647.9
+  }
+}

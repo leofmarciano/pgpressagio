@@ -1,0 +1,1480 @@
+{"t": 1796432955, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796432960, "conns": { "base:active" : 1, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796432966, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796432971, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796432976, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796432981, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796432986, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796432991, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796432996, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433001, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433006, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433011, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433016, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433021, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433026, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433032, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433037, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433042, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433047, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 38, "rdsadmin:idle" : 5 }}
+{"t": 1796433052, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433057, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796433062, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433068, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433073, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433078, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433083, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433088, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433093, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433098, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433103, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433108, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433113, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433118, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433123, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 67, "rdsadmin:idle" : 5 }}
+{"t": 1796433128, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433134, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433139, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433144, "conns": { "base:active" : 2, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433149, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433154, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433159, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433164, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433169, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433174, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433179, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433184, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433189, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:active" : 1, "rdsadmin:idle" : 4 }}
+{"t": 1796433194, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433199, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433205, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433210, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433215, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433220, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433225, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433230, "conns": { "base:active" : 1, "base:idle" : 58, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433235, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433240, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433245, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433250, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433255, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433260, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433265, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433271, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433276, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433281, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433286, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433291, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433296, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433301, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433306, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433311, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433316, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433321, "conns": { "base:active" : 1, "base:idle" : 65, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433326, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433331, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433336, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433342, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433347, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433352, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433357, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433362, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433367, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433372, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433377, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433382, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433387, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433392, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433397, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433402, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433408, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433413, "conns": { "base:active" : 8, "base:idle" : 7, "base:idle in transaction" : 54, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433418, "conns": { "base:active" : 27, "base:idle" : 7, "base:idle in transaction" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433423, "conns": { "base:active" : 37, "base:idle" : 11, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433428, "conns": { "base:active" : 39, "base:idle" : 10, "base:idle in transaction" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433433, "conns": { "base:active" : 33, "base:idle" : 22, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433438, "conns": { "base:active" : 31, "base:idle" : 21, "base:idle in transaction" : 35, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433443, "conns": { "base:active" : 35, "base:idle" : 19, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433448, "conns": { "base:active" : 35, "base:idle" : 19, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433453, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433458, "conns": { "base:active" : 1, "base:idle" : 54, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433463, "conns": { "base:active" : 2, "base:idle" : 54, "base:idle in transaction" : 31, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433468, "conns": { "base:active" : 3, "base:idle" : 54, "base:idle in transaction" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433474, "conns": { "base:active" : 2, "base:idle" : 54, "base:idle in transaction" : 31, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433479, "conns": { "base:active" : 6, "base:idle" : 54, "base:idle in transaction" : 27, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433484, "conns": { "base:active" : 1, "base:idle" : 54, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433489, "conns": { "base:active" : 3, "base:idle" : 54, "base:idle in transaction" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433494, "conns": { "base:active" : 3, "base:idle" : 53, "base:idle in transaction" : 31, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433499, "conns": { "base:active" : 2, "base:idle" : 54, "base:idle in transaction" : 31, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433504, "conns": { "base:active" : 2, "base:idle" : 17, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433509, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433514, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433519, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433524, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433529, "conns": { "base:active" : 2, "base:idle" : 17, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433534, "conns": { "base:active" : 2, "base:idle" : 17, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433540, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433545, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433550, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433555, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433560, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433565, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433570, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433575, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433580, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433585, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433590, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433595, "conns": { "base:active" : 1, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433600, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433606, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433611, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433616, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433621, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433626, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433631, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433636, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433641, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433646, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433651, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433656, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433661, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433666, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433672, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433677, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433682, "conns": { "base:active" : 2, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 4, "rdsadmin:idle in transaction" : 1 }}
+{"t": 1796433687, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796433692, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433697, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433702, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433707, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433712, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433717, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433722, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433727, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433732, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433737, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 68, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796433743, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433748, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433753, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433758, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433763, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433768, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796433773, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433778, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433783, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433788, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433793, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433798, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433803, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433809, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433814, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433819, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433824, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433829, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433834, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433839, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433844, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433849, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433854, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433859, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433864, "conns": { "base:active" : 1, "base:idle" : 47, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433869, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433875, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433880, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433885, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433890, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433895, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433900, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433905, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433910, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433915, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433920, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433925, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433930, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433935, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433940, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796433946, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433951, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433956, "conns": { "base:active" : 1, "base:idle" : 56, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433961, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433966, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433971, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433976, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433981, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433986, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433991, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796433996, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434001, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434006, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434012, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434017, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434022, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434027, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434032, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434037, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434042, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434047, "conns": { "base:active" : 8, "base:idle" : 7, "base:idle in transaction" : 46, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434052, "conns": { "base:active" : 19, "base:idle" : 7, "base:idle in transaction" : 45, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434057, "conns": { "base:active" : 28, "base:idle" : 10, "base:idle in transaction" : 36, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434062, "conns": { "base:active" : 41, "base:idle" : 10, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434067, "conns": { "base:active" : 23, "base:idle" : 26, "base:idle in transaction" : 36, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434072, "conns": { "base:active" : 38, "base:idle" : 15, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434078, "conns": { "base:active" : 41, "base:idle" : 12, "base:idle in transaction" : 34, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434083, "conns": { "base:active" : 34, "base:idle" : 21, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434088, "conns": { "base:active" : 8, "base:idle" : 47, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434093, "conns": { "base:active" : 13, "base:idle" : 41, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434098, "conns": { "base:active" : 15, "base:idle" : 39, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434103, "conns": { "base:active" : 22, "base:idle" : 34, "base:idle in transaction" : 31, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796434108, "conns": { "base:active" : 32, "base:idle" : 23, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434113, "conns": { "base:active" : 35, "base:idle" : 19, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434118, "conns": { "base:active" : 46, "base:idle" : 8, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434123, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434128, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434133, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434138, "conns": { "base:active" : 1, "base:idle" : 15, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434143, "conns": { "base:active" : 1, "base:idle" : 15, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434149, "conns": { "base:active" : 2, "base:idle" : 14, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434154, "conns": { "base:active" : 1, "base:idle" : 17, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434159, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434164, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434169, "conns": { "base:active" : 2, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434174, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434179, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434184, "conns": { "base:active" : 2, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434189, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434194, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434199, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434204, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434209, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434215, "conns": { "base:active" : 2, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434220, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434225, "conns": { "base:active" : 2, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434230, "conns": { "base:active" : 1, "base:idle" : 65, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434235, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434240, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434245, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434250, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434255, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434260, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434265, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434270, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434275, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434281, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434286, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434291, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434296, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434301, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434306, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434311, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796434316, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434321, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 65, "rdsadmin:idle" : 5 }}
+{"t": 1796434326, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796434331, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796434336, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796434341, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434346, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796434352, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434357, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 68, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796434362, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434367, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434372, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796434377, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434382, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434387, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434392, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796434397, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434402, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434407, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434412, "conns": { "base:active" : 1, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434418, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434423, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434428, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434433, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434438, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434443, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434448, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434453, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434458, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434463, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796434468, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434473, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796434478, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434483, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434489, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434494, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434499, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434504, "conns": { "base:active" : 1, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434509, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434514, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434519, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434524, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434529, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434534, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434539, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434544, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434549, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434555, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434560, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434565, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434570, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434575, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434580, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434585, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434590, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434595, "conns": { "base:active" : 1, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434600, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434605, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434610, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434615, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434620, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434626, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434631, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434636, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434641, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434646, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434651, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434656, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434661, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434666, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796434671, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434676, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434681, "conns": { "base:active" : 7, "base:idle" : 9, "base:idle in transaction" : 7, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434687, "conns": { "base:active" : 14, "base:idle" : 6, "base:idle in transaction" : 51, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434692, "conns": { "base:active" : 26, "base:idle" : 8, "base:idle in transaction" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434697, "conns": { "base:active" : 35, "base:idle" : 15, "base:idle in transaction" : 34, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434702, "conns": { "base:active" : 36, "base:idle" : 17, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434707, "conns": { "base:active" : 33, "base:idle" : 21, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434712, "conns": { "base:active" : 29, "base:idle" : 25, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434717, "conns": { "base:active" : 44, "base:idle" : 10, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434722, "conns": { "base:active" : 3, "base:idle" : 54, "base:idle in transaction" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434727, "conns": { "base:active" : 1, "base:idle" : 54, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434732, "conns": { "base:active" : 2, "base:idle" : 54, "base:idle in transaction" : 31, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434738, "conns": { "base:active" : 1, "base:idle" : 54, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434743, "conns": { "base:active" : 3, "base:idle" : 54, "base:idle in transaction" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434748, "conns": { "base:active" : 2, "base:idle" : 53, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434753, "conns": { "base:active" : 1, "base:idle" : 54, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434758, "conns": { "base:active" : 2, "base:idle" : 54, "base:idle in transaction" : 31, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434763, "conns": { "base:active" : 1, "base:idle" : 54, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434768, "conns": { "base:active" : 2, "base:idle" : 54, "base:idle in transaction" : 31, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796434773, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434778, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434783, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434788, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434793, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434798, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434804, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434809, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434814, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434819, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434824, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434829, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434834, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434839, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434844, "conns": { "base:active" : 1, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434849, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434854, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434859, "conns": { "base:active" : 1, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434864, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434870, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434875, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434880, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434885, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434890, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796434895, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434900, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434905, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434910, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434915, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434920, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434925, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434931, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434936, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434941, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796434946, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434951, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796434956, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 66, "rdsadmin:idle" : 5 }}
+{"t": 1796434961, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796434966, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796434971, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 65, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796434976, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 66, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796434981, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 66, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796434987, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 5, "bench:idle" : 64, "rdsadmin:idle" : 5 }}
+{"t": 1796434992, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 66, "rdsadmin:idle" : 5 }}
+{"t": 1796434997, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 67, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435002, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 68, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435007, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 5, "bench:idle" : 62, "bench:idle in transaction" : 2, "rdsadmin:idle" : 5 }}
+{"t": 1796435012, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 66, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435017, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 67, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435022, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 4, "bench:idle" : 64, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435027, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796435032, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 66, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435037, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 65, "bench:idle in transaction" : 2, "rdsadmin:idle" : 5 }}
+{"t": 1796435043, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 66, "rdsadmin:idle" : 5 }}
+{"t": 1796435048, "conns": { "base:active" : 2, "base:idle" : 65, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435053, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435058, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435063, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435068, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435073, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435078, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435083, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435089, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435094, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435099, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435104, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435109, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435114, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435119, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435124, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435129, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435134, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435139, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435144, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435149, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435155, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435160, "conns": { "base:active" : 4, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435165, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435170, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435175, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435180, "conns": { "base:active" : 4, "base:idle" : 67, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435185, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435190, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435195, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435200, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435205, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435210, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435216, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435221, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435226, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435231, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435236, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435241, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435246, "conns": { "base:active" : 4, "base:idle" : 67, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435251, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435256, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435261, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435266, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435272, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435277, "conns": { "base:active" : 4, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435282, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435287, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435292, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435297, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435302, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435307, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435312, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435317, "conns": { "base:active" : 5, "base:idle" : 8, "base:idle in transaction" : 5, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435323, "conns": { "base:active" : 33, "base:idle" : 13, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435328, "conns": { "base:active" : 33, "base:idle" : 21, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435333, "conns": { "base:active" : 37, "base:idle" : 18, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435338, "conns": { "base:active" : 33, "base:idle" : 21, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435343, "conns": { "base:active" : 35, "base:idle" : 19, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435348, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435353, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435358, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435363, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435368, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435373, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435378, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435383, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435389, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435394, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435399, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435404, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435409, "conns": { "base:active" : 2, "base:idle" : 55, "base:idle in transaction" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435414, "conns": { "base:active" : 3, "base:idle" : 15, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435419, "conns": { "base:active" : 1, "base:idle" : 23, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435424, "conns": { "base:active" : 2, "base:idle" : 22, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435429, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435434, "conns": { "base:active" : 4, "base:idle" : 22, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435439, "conns": { "base:active" : 4, "base:idle" : 22, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435444, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435450, "conns": { "base:active" : 2, "base:idle" : 24, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435455, "conns": { "base:active" : 1, "base:idle" : 25, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435460, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435465, "conns": { "base:active" : 1, "base:idle" : 25, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435470, "conns": { "base:active" : 3, "base:idle" : 23, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435475, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435480, "conns": { "base:active" : 1, "base:idle" : 27, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435485, "conns": { "base:active" : 1, "base:idle" : 27, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435490, "conns": { "base:active" : 1, "base:idle" : 27, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435495, "conns": { "base:active" : 1, "base:idle" : 27, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435500, "conns": { "base:active" : 1, "base:idle" : 27, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435505, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435511, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435516, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435521, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435526, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435531, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435536, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435541, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435546, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435551, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435556, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435561, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:active" : 1, "rdsadmin:idle" : 4 }}
+{"t": 1796435566, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435572, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435577, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435582, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435587, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435592, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435597, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 4, "bench:idle" : 65, "rdsadmin:idle" : 5 }}
+{"t": 1796435602, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796435607, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 67, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435612, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 66, "rdsadmin:idle" : 5 }}
+{"t": 1796435617, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796435622, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 67, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435627, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796435632, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796435638, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 66, "rdsadmin:idle" : 5 }}
+{"t": 1796435643, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 65, "bench:idle in transaction" : 3, "rdsadmin:idle" : 5 }}
+{"t": 1796435648, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796435653, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 67, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435658, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796435663, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796435668, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 66, "bench:idle in transaction" : 2, "rdsadmin:idle" : 5 }}
+{"t": 1796435673, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 4, "bench:idle" : 65, "rdsadmin:idle" : 5 }}
+{"t": 1796435678, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 67, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796435683, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435688, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435693, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435699, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435704, "conns": { "base:active" : 2, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435709, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435714, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435719, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435724, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435729, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435734, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435739, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435744, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435749, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435754, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435760, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435765, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435770, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435775, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435780, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435785, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435790, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435795, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435800, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435805, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435810, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435815, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435821, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435826, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435831, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435836, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435841, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435846, "conns": { "base:active" : 4, "base:idle" : 67, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435851, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435856, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435861, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435866, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435871, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435876, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435882, "conns": { "base:active" : 5, "base:idle" : 66, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435887, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435892, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435897, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435902, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435907, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435912, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435917, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435922, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435927, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435932, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435937, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435942, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435948, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435953, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435958, "conns": { "base:active" : 33, "base:idle" : 14, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435963, "conns": { "base:active" : 33, "base:idle" : 20, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435968, "conns": { "base:active" : 36, "base:idle" : 17, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435973, "conns": { "base:active" : 36, "base:idle" : 19, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435978, "conns": { "base:active" : 32, "base:idle" : 22, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435983, "conns": { "base:active" : 33, "base:idle" : 22, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435988, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796435993, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796435998, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436003, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436008, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436014, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436019, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436024, "conns": { "base:active" : 50, "base:idle" : 6, "base:idle in transaction" : 32, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436029, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436034, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436039, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436044, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436049, "conns": { "base:active" : 2, "base:idle" : 16, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436054, "conns": { "base:active" : 1, "base:idle" : 17, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436059, "conns": { "base:active" : 1, "base:idle" : 17, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436064, "conns": { "base:active" : 1, "base:idle" : 19, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436069, "conns": { "base:active" : 3, "base:idle" : 17, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436074, "conns": { "base:active" : 4, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436080, "conns": { "base:active" : 1, "base:idle" : 27, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436085, "conns": { "base:active" : 5, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436090, "conns": { "base:active" : 5, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436095, "conns": { "base:active" : 1, "base:idle" : 29, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436100, "conns": { "base:active" : 3, "base:idle" : 27, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436105, "conns": { "base:active" : 1, "base:idle" : 29, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436110, "conns": { "base:active" : 3, "base:idle" : 27, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436115, "conns": { "base:active" : 1, "base:idle" : 29, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436120, "conns": { "base:active" : 2, "base:idle" : 28, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436125, "conns": { "base:active" : 2, "base:idle" : 28, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436131, "conns": { "base:active" : 2, "base:idle" : 28, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436136, "conns": { "base:active" : 2, "base:idle" : 30, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436141, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436146, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436151, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436156, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436161, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436166, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436171, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436176, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436181, "conns": { "base:active" : 4, "base:idle" : 67, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436186, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436192, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436197, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436202, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436207, "conns": { "base:active" : 4, "base:idle" : 67, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436212, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436217, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436222, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436227, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436232, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796436237, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796436242, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 65, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796436248, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 67, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796436253, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 67, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796436258, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 67, "rdsadmin:idle" : 5 }}
+{"t": 1796436263, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 69, "rdsadmin:idle" : 5 }}
+{"t": 1796436268, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 66, "rdsadmin:idle" : 5 }}
+{"t": 1796436273, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 67, "rdsadmin:idle" : 5 }}
+{"t": 1796436278, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 68, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796436283, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 68, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796436288, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 68, "rdsadmin:idle" : 5 }}
+{"t": 1796436293, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 67, "rdsadmin:idle" : 5 }}
+{"t": 1796436298, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 67, "rdsadmin:idle" : 5 }}
+{"t": 1796436303, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 66, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796436309, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 66, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796436314, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 4, "bench:idle" : 65, "rdsadmin:idle" : 5 }}
+{"t": 1796436319, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 4, "bench:idle" : 64, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796436324, "conns": { "base:active" : 20, "base:idle" : 47, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436329, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436334, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436339, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436344, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436349, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436355, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436360, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436365, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436370, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436375, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436380, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436385, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436390, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436395, "conns": { "base:active" : 4, "base:idle" : 67, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436400, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436405, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436410, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436416, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436421, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436426, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436431, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436436, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436441, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436446, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436451, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436456, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436461, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436466, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436471, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436477, "conns": { "base:active" : 2, "base:idle" : 69, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436482, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436487, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436492, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436497, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436502, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436507, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436512, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436517, "conns": { "base:active" : 4, "base:idle" : 67, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436522, "conns": { "base:active" : 1, "base:idle" : 70, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436527, "conns": { "base:active" : 7, "base:idle" : 64, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436532, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436537, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436543, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436548, "conns": { "base:active" : 1, "base:idle" : 70, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436553, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436558, "conns": { "base:active" : 3, "base:idle" : 68, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436563, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436568, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436573, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436578, "conns": { "base:active" : 3, "base:idle" : 68, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436583, "conns": { "base:active" : 2, "base:idle" : 69, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436588, "conns": { "base:active" : 5, "base:idle" : 66, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436593, "conns": { "base:active" : 6, "base:idle" : 6, "base:idle in transaction" : 29, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436599, "conns": { "base:active" : 33, "base:idle" : 15, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436604, "conns": { "base:active" : 33, "base:idle" : 19, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436609, "conns": { "base:active" : 33, "base:idle" : 22, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436614, "conns": { "base:active" : 33, "base:idle" : 22, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436619, "conns": { "base:active" : 33, "base:idle" : 21, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436624, "conns": { "base:active" : 36, "base:idle" : 19, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436629, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436634, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436640, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436645, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436650, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436655, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436660, "conns": { "base:active" : 49, "base:idle" : 6, "base:idle in transaction" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436665, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436670, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436675, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436680, "conns": { "base:active" : 48, "base:idle" : 6, "base:idle in transaction" : 33, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436685, "conns": { "base:active" : 1, "base:idle" : 76, "base:idle in transaction" : 10, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436690, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436695, "conns": { "base:active" : 4, "base:idle" : 16, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436701, "conns": { "base:active" : 2, "base:idle" : 18, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436706, "conns": { "base:active" : 1, "base:idle" : 19, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436711, "conns": { "base:active" : 2, "base:idle" : 20, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436716, "conns": { "base:active" : 1, "base:idle" : 21, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436721, "conns": { "base:active" : 3, "base:idle" : 22, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436726, "conns": { "base:active" : 3, "base:idle" : 22, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436731, "conns": { "base:active" : 2, "base:idle" : 23, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436736, "conns": { "base:active" : 3, "base:idle" : 24, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436741, "conns": { "base:active" : 2, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436746, "conns": { "base:active" : 2, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436751, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436756, "conns": { "base:active" : 2, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436762, "conns": { "base:active" : 4, "base:idle" : 23, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436767, "conns": { "base:active" : 2, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436772, "conns": { "base:active" : 2, "base:idle" : 25, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436777, "conns": { "base:active" : 2, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436782, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436787, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436792, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436797, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 6, "rdsadmin:idle" : 5 }}
+{"t": 1796436802, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436807, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436812, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436817, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436822, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436828, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436833, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436838, "conns": { "base:active" : 2, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436843, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436848, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436853, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436858, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436863, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436868, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436873, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436878, "conns": { "base:active" : 1, "base:idle" : 20, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436883, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436888, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436893, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436899, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436904, "conns": { "base:active" : 1, "base:idle" : 20, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436909, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436914, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436919, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436924, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436929, "conns": { "base:active" : 1, "base:idle" : 26, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796436934, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436939, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436944, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436949, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436954, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436959, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436964, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436970, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436975, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436980, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436985, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436990, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796436995, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437000, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437005, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437010, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437015, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437020, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437025, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437030, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437035, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437041, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437046, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437051, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437056, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437061, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437066, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437071, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437076, "conns": { "base:active" : 1, "base:idle" : 26, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437081, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437086, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437091, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437096, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437101, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437107, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437112, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437117, "conns": { "base:active" : 1, "base:idle" : 58, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437122, "conns": { "base:active" : 1, "base:idle" : 58, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437127, "conns": { "base:active" : 1, "base:idle" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437132, "conns": { "base:active" : 1, "base:idle" : 49, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437137, "conns": { "base:active" : 1, "base:idle" : 49, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437142, "conns": { "base:active" : 1, "base:idle" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437147, "conns": { "base:active" : 1, "base:idle" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437152, "conns": { "base:active" : 1, "base:idle" : 29, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437157, "conns": { "base:active" : 1, "base:idle" : 58, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437162, "conns": { "base:active" : 1, "base:idle" : 58, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437167, "conns": { "base:active" : 1, "base:idle" : 33, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437172, "conns": { "base:active" : 1, "base:idle" : 33, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437178, "conns": { "base:active" : 1, "base:idle" : 32, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437183, "conns": { "base:active" : 1, "base:idle" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437188, "conns": { "base:active" : 1, "base:idle" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437193, "conns": { "base:active" : 1, "base:idle" : 30, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:active" : 1, "rdsadmin:idle" : 4 }}
+{"t": 1796437198, "conns": { "base:active" : 1, "base:idle" : 30, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437203, "conns": { "base:active" : 1, "base:idle" : 58, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437208, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 37, "rdsadmin:idle" : 5 }}
+{"t": 1796437213, "conns": { "base:active" : 1, "base:idle" : 26, "bench:active" : 1, "bench:idle" : 36, "rdsadmin:idle" : 5 }}
+{"t": 1796437218, "conns": { "base:active" : 1, "base:idle" : 26, "bench:idle" : 14, "rdsadmin:idle" : 5 }}
+{"t": 1796437223, "conns": { "base:active" : 1, "base:idle" : 26, "bench:active" : 1, "bench:idle" : 13, "rdsadmin:idle" : 5 }}
+{"t": 1796437228, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437233, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437238, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437244, "conns": { "base:active" : 1, "base:idle" : 25, "bench:active" : 1, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437249, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437254, "conns": { "base:active" : 1, "base:idle" : 25, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437259, "conns": { "base:active" : 1, "base:idle" : 23, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437264, "conns": { "base:active" : 1, "base:idle" : 23, "bench:active" : 1, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437269, "conns": { "base:active" : 1, "base:idle" : 23, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437274, "conns": { "base:active" : 1, "base:idle" : 23, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437279, "conns": { "base:active" : 1, "base:idle" : 23, "bench:idle" : 10, "rdsadmin:idle" : 5 }}
+{"t": 1796437284, "conns": { "base:active" : 1, "base:idle" : 23, "bench:active" : 1, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437289, "conns": { "base:active" : 1, "base:idle" : 20, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437294, "conns": { "base:active" : 1, "base:idle" : 20, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437299, "conns": { "base:active" : 1, "base:idle" : 52, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437304, "conns": { "base:active" : 1, "base:idle" : 52, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437309, "conns": { "base:active" : 1, "base:idle" : 24, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437315, "conns": { "base:active" : 1, "base:idle" : 52, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437320, "conns": { "base:active" : 1, "base:idle" : 50, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437325, "conns": { "base:active" : 1, "base:idle" : 23, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437330, "conns": { "base:active" : 1, "base:idle" : 20, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437335, "conns": { "base:active" : 1, "base:idle" : 50, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437340, "conns": { "base:active" : 1, "base:idle" : 50, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437345, "conns": { "base:active" : 1, "base:idle" : 23, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437350, "conns": { "base:active" : 1, "base:idle" : 22, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437355, "conns": { "base:active" : 1, "base:idle" : 21, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437360, "conns": { "base:active" : 1, "base:idle" : 21, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437365, "conns": { "base:active" : 1, "base:idle" : 20, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437370, "conns": { "base:active" : 1, "base:idle" : 20, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437375, "conns": { "base:active" : 1, "base:idle" : 49, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437380, "conns": { "base:active" : 1, "base:idle" : 46, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437386, "conns": { "base:active" : 1, "base:idle" : 14, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437391, "conns": { "base:active" : 2, "base:idle" : 45, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437396, "conns": { "base:active" : 1, "base:idle" : 46, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437401, "conns": { "base:active" : 2, "base:idle" : 22, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437406, "conns": { "base:active" : 1, "base:idle" : 23, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437411, "conns": { "base:active" : 1, "base:idle" : 15, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437416, "conns": { "base:active" : 1, "base:idle" : 15, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437421, "conns": { "base:active" : 1, "base:idle" : 44, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437426, "conns": { "base:active" : 1, "base:idle" : 44, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437431, "conns": { "base:active" : 1, "base:idle" : 17, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437436, "conns": { "base:active" : 1, "base:idle" : 17, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437441, "conns": { "base:active" : 1, "base:idle" : 14, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437446, "conns": { "base:active" : 1, "base:idle" : 13, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437452, "conns": { "base:active" : 2, "base:idle" : 12, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437457, "conns": { "base:active" : 1, "base:idle" : 41, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437462, "conns": { "base:active" : 1, "base:idle" : 41, "bench:idle" : 5, "rdsadmin:idle" : 4, "rdsadmin:idle in transaction" : 1 }}
+{"t": 1796437467, "conns": { "base:active" : 2, "base:idle" : 13, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437472, "conns": { "base:active" : 1, "base:idle" : 13, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437477, "conns": { "base:active" : 1, "base:idle" : 8, "bench:active" : 1, "bench:idle" : 36, "rdsadmin:idle" : 5 }}
+{"t": 1796437482, "conns": { "base:active" : 1, "base:idle" : 8, "bench:idle" : 37, "rdsadmin:idle" : 5 }}
+{"t": 1796437487, "conns": { "base:active" : 1, "base:idle" : 8, "bench:active" : 1, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437492, "conns": { "base:active" : 1, "base:idle" : 8, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437497, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437503, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437508, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437513, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437518, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437523, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437528, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437533, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437538, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437543, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437548, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 6, "rdsadmin:idle" : 5 }}
+{"t": 1796437553, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437558, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437563, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437568, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437574, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437579, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437584, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437589, "conns": { "base:active" : 1, "base:idle" : 8, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437594, "conns": { "base:active" : 1, "base:idle" : 8, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437599, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437604, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437609, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437614, "conns": { "base:active" : 1, "base:idle" : 38, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437619, "conns": { "base:active" : 1, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437624, "conns": { "base:active" : 1, "base:idle" : 8, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437629, "conns": { "base:active" : 1, "base:idle" : 8, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437635, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437640, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437645, "conns": { "base:active" : 1, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437650, "conns": { "base:active" : 1, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437655, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437660, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437665, "conns": { "base:active" : 1, "base:idle" : 38, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437670, "conns": { "base:active" : 1, "base:idle" : 13, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437675, "conns": { "base:active" : 1, "base:idle" : 13, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437680, "conns": { "base:active" : 1, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437685, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437690, "conns": { "base:active" : 1, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437695, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437701, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437706, "conns": { "base:active" : 1, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437711, "conns": { "base:active" : 1, "base:idle" : 12, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437716, "conns": { "base:active" : 1, "base:idle" : 12, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437721, "conns": { "base:active" : 2, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437726, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437731, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437737, "conns": { "base:active" : 2, "base:idle" : 37, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437742, "conns": { "base:active" : 2, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437747, "conns": { "base:active" : 1, "base:idle" : 12, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437752, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 36, "rdsadmin:idle" : 5 }}
+{"t": 1796437757, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 37, "rdsadmin:idle" : 5 }}
+{"t": 1796437762, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437767, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437772, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437777, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437782, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437787, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437792, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437797, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437802, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437808, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437813, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437818, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437823, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437828, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 7, "rdsadmin:idle" : 5 }}
+{"t": 1796437833, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 8, "rdsadmin:idle" : 5 }}
+{"t": 1796437838, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 9, "rdsadmin:idle" : 5 }}
+{"t": 1796437843, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437848, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437853, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437858, "conns": { "base:active" : 1, "base:idle" : 12, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437863, "conns": { "base:active" : 1, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437868, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437874, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437879, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437884, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437889, "conns": { "base:active" : 1, "base:idle" : 10, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437894, "conns": { "base:active" : 1, "base:idle" : 10, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437899, "conns": { "base:active" : 1, "base:idle" : 9, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437904, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437909, "conns": { "base:active" : 1, "base:idle" : 38, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437914, "conns": { "base:active" : 1, "base:idle" : 11, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437919, "conns": { "base:active" : 1, "base:idle" : 8, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437924, "conns": { "base:active" : 1, "base:idle" : 8, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437929, "conns": { "base:active" : 1, "base:idle" : 38, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437934, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437939, "conns": { "base:active" : 5, "base:idle" : 130, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437945, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437950, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437955, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437960, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437965, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437970, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437975, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437980, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437985, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796437990, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796437995, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438001, "conns": { "base:active" : 5, "base:idle" : 130, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438006, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438011, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438016, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438021, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438026, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438031, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438036, "conns": { "base:active" : 4, "base:idle" : 131, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438041, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438046, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438051, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438056, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438062, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438067, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438072, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438077, "conns": { "base:active" : 11, "base:idle" : 124, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438082, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438087, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438092, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438097, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438102, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438107, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438112, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438117, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438123, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438128, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438133, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438138, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438143, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438148, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438153, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438158, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438163, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438168, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438173, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438179, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438184, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438189, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438194, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438199, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438204, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 12, "bench:idle" : 120, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796438210, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438215, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438220, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438225, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438231, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438236, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438241, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438246, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438251, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 131, "rdsadmin:idle" : 5 }}
+{"t": 1796438256, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438261, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438266, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438271, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438276, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 3, "bench:idle" : 130, "rdsadmin:idle" : 5 }}
+{"t": 1796438281, "conns": { "base:active" : 2, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438286, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438291, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438297, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438302, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438307, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438312, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438317, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438322, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438327, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438332, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438337, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438342, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438347, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438352, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438357, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438362, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438368, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438373, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438378, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 132, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796438383, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438388, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438393, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 130, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796438398, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438403, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438408, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438413, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438418, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 4, "bench:idle" : 129, "rdsadmin:idle" : 5 }}
+{"t": 1796438423, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438428, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438434, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438439, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438444, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796438449, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438454, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438459, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 132, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796438464, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 132, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796438469, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796438474, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438479, "conns": { "base:active" : 1, "base:idle" : 125, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438484, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438489, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438494, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438500, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438505, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438510, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438515, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438520, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438525, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438530, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438535, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438540, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438545, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438550, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438555, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438560, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438565, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438571, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438576, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438581, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438586, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438591, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438596, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438601, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438606, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438611, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438616, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438621, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438626, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438631, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438637, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438642, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438647, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438652, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438657, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438662, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438667, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438672, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438677, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438682, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438687, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438692, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438697, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438703, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438708, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438713, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438718, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438723, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438728, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438733, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438738, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438743, "conns": { "base:active" : 2, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438748, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438753, "conns": { "base:active" : 2, "base:idle" : 133, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438759, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438764, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438769, "conns": { "base:active" : 4, "base:idle" : 131, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438774, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438779, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438784, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438789, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438794, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438799, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438804, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438809, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438814, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438820, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438825, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438830, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438835, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438840, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438845, "conns": { "base:active" : 4, "base:idle" : 131, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438850, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438855, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438860, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438865, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796438870, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438876, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438881, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438886, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438891, "conns": { "base:active" : 5, "base:idle" : 130, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438896, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438901, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438906, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438911, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438916, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438921, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438926, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438931, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438937, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438942, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438947, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438952, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438957, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438962, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438967, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438972, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438977, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438982, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438987, "conns": { "base:active" : 1, "base:idle" : 135, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438992, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796438997, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439003, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439008, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439013, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439018, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439023, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439028, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439033, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439038, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439043, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439048, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439053, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439058, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439063, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439069, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439074, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439079, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439084, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439089, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439094, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439099, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439104, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439109, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439114, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439119, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439124, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439129, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439135, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439140, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439145, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439150, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439155, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439160, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439165, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439170, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439175, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439180, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439185, "conns": { "base:active" : 2, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439190, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439195, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 131, "rdsadmin:idle" : 5 }}
+{"t": 1796439201, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439206, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439211, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439216, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439221, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439226, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439231, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439236, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 131, "rdsadmin:idle" : 5 }}
+{"t": 1796439241, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439246, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439251, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439256, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439261, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 131, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796439266, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 131, "rdsadmin:idle" : 5 }}
+{"t": 1796439272, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439277, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439282, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439287, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439292, "conns": { "base:active" : 1, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439297, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439302, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439307, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439312, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439317, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439322, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439327, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439332, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439338, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439343, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439348, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439353, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439358, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439363, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439368, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439373, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439378, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439383, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439388, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439393, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439398, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439404, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439409, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439414, "conns": { "base:active" : 2, "base:idle" : 133, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439419, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439424, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439429, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439434, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439439, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439444, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439449, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439454, "conns": { "base:active" : 4, "base:idle" : 131, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439459, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439464, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439469, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439475, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439480, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439485, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439490, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439495, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439500, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439505, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439510, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439515, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439520, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439525, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439530, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439535, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439541, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439546, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439551, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439556, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439561, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439566, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439571, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439576, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439581, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439586, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439591, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439597, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439602, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439607, "conns": { "base:active" : 4, "base:idle" : 131, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439612, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439617, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439622, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439627, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439632, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439637, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439642, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439647, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439652, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439658, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439663, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439668, "conns": { "base:active" : 9, "base:idle" : 126, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439673, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439678, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439683, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439688, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439693, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439698, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439703, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439708, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439714, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439719, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439724, "conns": { "base:active" : 5, "base:idle" : 130, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439729, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439734, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439739, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439744, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439749, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439754, "conns": { "base:active" : 5, "base:idle" : 130, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439759, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439764, "conns": { "base:active" : 4, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439769, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439775, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439780, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439785, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439790, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439795, "conns": { "base:active" : 2, "base:idle" : 133, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439800, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439805, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439810, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439815, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439820, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796439825, "conns": { "base:active" : 2, "base:idle" : 133, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796439830, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439836, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439841, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439846, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439851, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439856, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439861, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439866, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439871, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439876, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439881, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439886, "conns": { "base:active" : 2, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439891, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439896, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439902, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439907, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439912, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439917, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439922, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439927, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439932, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439937, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439942, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439947, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439952, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 132, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796439957, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439962, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439968, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439973, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439978, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439983, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439988, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796439993, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796439998, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796440003, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440008, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 2, "bench:idle" : 131, "rdsadmin:idle" : 5 }}
+{"t": 1796440013, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440018, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440023, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440028, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440033, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796440039, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 132, "rdsadmin:idle" : 5 }}
+{"t": 1796440044, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440049, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440054, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440059, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440064, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440069, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:active" : 1, "rdsadmin:idle" : 4 }}
+{"t": 1796440074, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440079, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440084, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 133, "rdsadmin:idle" : 5 }}
+{"t": 1796440089, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 132, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796440094, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 132, "bench:idle in transaction" : 1, "rdsadmin:idle" : 5 }}
+{"t": 1796440099, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440105, "conns": { "base:active" : 1, "base:idle" : 130, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440110, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440115, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796440120, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440125, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440130, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440135, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440140, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440145, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440150, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440155, "conns": { "base:active" : 2, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440160, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440165, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440171, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440176, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440181, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440186, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440191, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440196, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440201, "conns": { "base:active" : 3, "base:idle" : 132, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796440206, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796440211, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440216, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440221, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440226, "conns": { "base:active" : 3, "base:idle" : 132, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440231, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796440237, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440242, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440247, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440252, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440257, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440262, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440267, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440272, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440277, "conns": { "base:active" : 2, "base:idle" : 133, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796440282, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440287, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440292, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440297, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440302, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440308, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440313, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440318, "conns": { "base:active" : 2, "base:idle" : 133, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440323, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440328, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440333, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440338, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440343, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440348, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440353, "conns": { "base:active" : 1, "base:idle" : 134, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440358, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796440363, "conns": { "base:active" : 1, "base:idle" : 134, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796440368, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440374, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440379, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440384, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440389, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440394, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440399, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440404, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440409, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440414, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440419, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440424, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440429, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440435, "conns": { "base:active" : 1, "base:idle" : 6, "bench:active" : 1, "bench:idle" : 4, "rdsadmin:idle" : 5 }}
+{"t": 1796440440, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440445, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440450, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440455, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440460, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440465, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}
+{"t": 1796440470, "conns": { "base:active" : 1, "base:idle" : 6, "bench:idle" : 5, "rdsadmin:idle" : 5 }}

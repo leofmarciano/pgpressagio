@@ -1,0 +1,169 @@
+{
+ "achieved_ops": 8000.0,
+ "checked_reads": 2134775,
+ "conns": 64,
+ "dist": "zipf:0.99",
+ "dropped": 3715,
+ "errors": 0,
+ "first_stale": null,
+ "future_reads": 0,
+ "keys": 100000,
+ "label": "db-cpu direct writes=0.01 run 1",
+ "max_write_gap_ms": 147,
+ "mode": "prepared",
+ "proxy_metrics_delta": {},
+ "read_errors": 0,
+ "reads": {
+  "count": 1900763,
+  "max_us": 64290.8,
+  "mean_us": 478.3,
+  "p50_us": 368.6,
+  "p90_us": 479.2,
+  "p999_us": 9658.4,
+  "p99_us": 2926.6
+ },
+ "seconds": 240.0,
+ "stale_reads": 0,
+ "target_rate": 8000.0,
+ "timeouts": 0,
+ "ttl_ms": null,
+ "write_errors": 0,
+ "write_ratio": 0.01,
+ "write_stalls": [
+  {
+   "end_unix_ms": 1796437934680,
+   "gap_ms": 112
+  },
+  {
+   "end_unix_ms": 1796437966257,
+   "gap_ms": 105
+  },
+  {
+   "end_unix_ms": 1796437970171,
+   "gap_ms": 104
+  },
+  {
+   "end_unix_ms": 1796437992232,
+   "gap_ms": 101
+  },
+  {
+   "end_unix_ms": 1796438037124,
+   "gap_ms": 116
+  },
+  {
+   "end_unix_ms": 1796438043456,
+   "gap_ms": 120
+  },
+  {
+   "end_unix_ms": 1796438053227,
+   "gap_ms": 100
+  },
+  {
+   "end_unix_ms": 1796438054387,
+   "gap_ms": 129
+  },
+  {
+   "end_unix_ms": 1796438124328,
+   "gap_ms": 147
+  }
+ ],
+ "writes": {
+  "count": 19237,
+  "max_us": 48627.7,
+  "mean_us": 2892.1,
+  "p50_us": 2418.7,
+  "p90_us": 3774.5,
+  "p999_us": 22216.7,
+  "p99_us": 11239.4
+ },
+ "t_start_ms": 1796437931504,
+ "t_end_ms": 1796438201840,
+ "exit": 0,
+ "hit_pct_start": null,
+ "hit_pct_end": null,
+ "db_delta": {
+  "xact_commit": 2175701,
+  "xact_rollback": 14,
+  "blks_hit": 12438235,
+  "blks_read": 0,
+  "tup_returned": 6232459,
+  "tup_fetched": 4748821,
+  "tup_updated": 23068,
+  "tup_inserted": 0,
+  "tup_deleted": 0
+ },
+ "db_top_statements": [
+  {
+   "query": "SELECT ver FROM kv WHERE id = $1",
+   "calls": 2134775,
+   "total_ms": 34478.3,
+   "rows": 2134775,
+   "shared_blks_hit": 6404977,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0162
+  },
+  {
+   "query": "SELECT lsn::text, xid::text::int8, data FROM pg_logical_slot_get_changes($1, $2, $3, $4, $5, $6, $7)",
+   "calls": 2250,
+   "total_ms": 20770.1,
+   "rows": 3198,
+   "shared_blks_hit": 251580,
+   "shared_blks_read": 0,
+   "mean_ms": 9.2312
+  },
+  {
+   "query": "SELECT quote_ident(n.nspname) || $1 || quote_ident(r.relname), t.id FROM pressagio.tracked t JOIN pg_class r ON r.oid = t.root OR coalesce(pg_partition_root(r.o",
+   "calls": 2250,
+   "total_ms": 5716.0,
+   "rows": 20250,
+   "shared_blks_hit": 3251250,
+   "shared_blks_read": 0,
+   "mean_ms": 2.5404
+  },
+  {
+   "query": "UPDATE kv SET ver = ver + $2 WHERE id = $1 RETURNING ver",
+   "calls": 21510,
+   "total_ms": 3244.4,
+   "rows": 21510,
+   "shared_blks_hit": 110031,
+   "shared_blks_read": 0,
+   "mean_ms": 0.1508
+  },
+  {
+   "query": "SELECT name, setting FROM pg_settings WHERE name IN ($1, $2)",
+   "calls": 10,
+   "total_ms": 101.8,
+   "rows": 20,
+   "shared_blks_hit": 0,
+   "shared_blks_read": 0,
+   "mean_ms": 10.18
+  },
+  {
+   "query": "UPDATE pressagio.epoch SET lease_renewals = lease_renewals + $2 WHERE current = $1",
+   "calls": 1066,
+   "total_ms": 90.7,
+   "rows": 1066,
+   "shared_blks_hit": 4281,
+   "shared_blks_read": 0,
+   "mean_ms": 0.0851
+  },
+  {
+   "query": "SELECT coalesce(json_object_agg(k, n), $1) FROM (SELECT coalesce(datname, $2) || $3 || coalesce(state, $4) AS k, count(*) AS n FROM pg_stat_activity WHERE backe",
+   "calls": 53,
+   "total_ms": 40.3,
+   "rows": 53,
+   "shared_blks_hit": 265,
+   "shared_blks_read": 0,
+   "mean_ms": 0.7604
+  },
+  {
+   "query": "SELECT id, ver FROM kv",
+   "calls": 1,
+   "total_ms": 21.3,
+   "rows": 100000,
+   "shared_blks_hit": 2536,
+   "shared_blks_read": 0,
+   "mean_ms": 21.3
+  }
+ ]
+}

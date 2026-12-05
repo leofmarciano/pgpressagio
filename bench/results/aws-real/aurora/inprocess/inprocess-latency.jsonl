@@ -1,0 +1,3 @@
+{"bench":"inprocess-latency","reads":100000,"keys":100,"local_answers":99999,"edge_hits":99999,"p50_ns":1814,"p90_ns":2996,"p99_ns":175307,"p999_ns":196552,"max_ns":3241389,"mean_ns":6984,"node":"v22.11.0"}
+{"bench":"inprocess-latency","reads":100000,"keys":100,"local_answers":99999,"edge_hits":99999,"p50_ns":1778,"p90_ns":2243,"p99_ns":158519,"p999_ns":179030,"max_ns":3166383,"mean_ns":5477,"node":"v22.11.0"}
+{"bench":"inprocess-latency","reads":100000,"keys":100,"local_answers":99999,"edge_hits":99999,"p50_ns":1785,"p90_ns":2072,"p99_ns":162304,"p999_ns":181957,"max_ns":3273952,"mean_ns":5398,"node":"v22.11.0"}
