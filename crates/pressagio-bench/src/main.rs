@@ -23,11 +23,15 @@
 //!       [--dist uniform|zipf:S] [--max-reads N] [--simple] [--redis URL --ttl-ms MS [--redis-ttl-only]]
 //!       [--op-timeout-ms MS] [--metrics HOST:PORT[,HOST:PORT]] [--label L] [--out FILE]
 //! pressagio-bench diff --edge URL --direct URL [--steps N] [--seed N] [--metrics HOST:PORT]
+//! pressagio-bench chaos [--max-reads N] [--duration S] [--out DIR] [--bin-dir DIR]
+//!       [--pg-hostport HOST:PORT] [--pg-url URL] [--conns N] [--drop-ppm N] [--gap-min S]
+//!       [--gap-span S] [--seed N]   (one Gate, two Edges and a fault injector; see chaos.rs)
 //! pressagio-bench hit --url URL [--conns N] [--duration S] [--keys N] [--pid PID]   (closed loop)
 //! pressagio-bench fake-pg --listen HOST:PORT   (the floor `hit` is compared against)
 //! pressagio-bench fanout --mode direct|pods ...   (many simulated Edges; see fanout.rs)
 //! ```
 
+mod chaos;
 mod closed;
 mod fanout;
 
@@ -1172,7 +1176,7 @@ async fn main() {
     let argv: Vec<String> = std::env::args().skip(1).collect();
     let Some(cmd) = argv.first().cloned() else {
         eprintln!(
-            "usage: pressagio-bench setup|run|diff|hit|fake-pg|fanout [options]  (see the crate docs)"
+            "usage: pressagio-bench setup|run|diff|chaos|hit|fake-pg|fanout [options]  (see the crate docs)"
         );
         std::process::exit(2);
     };
@@ -1182,6 +1186,7 @@ async fn main() {
         "run" => run(a).await,
         "diff" => diff(a).await,
         "fanout" => fanout::fanout(a).await,
+        "chaos" => chaos::chaos(a).await,
         "hit" => closed::hit(a).await,
         "fake-pg" => closed::fake_pg(a).await,
         _ => {
