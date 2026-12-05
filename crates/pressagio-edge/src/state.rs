@@ -94,6 +94,7 @@ pub const COUNTERS: &[&str] = &[
     "fill_rejected_error",
     "fill_rejected_reply",
     "fill_rejected_types",
+    "fill_rejected_types_unknown",
     "fill_rejected_too_large",
     "fill_rejected_classes",
     "fill_rejected_ticket_stale",

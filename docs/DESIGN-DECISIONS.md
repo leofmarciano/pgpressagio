@@ -381,6 +381,38 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   analysis per shape, hit, and see a write through the Gate); counters `fill_rejected_<reason>`,
   `analyze_by_shape` and `analyze_shape_failed` on the Edge's metrics endpoint.
 
+## Row description of a statement described from the cache
+
+- Problem: the Edge caches a result only when it knows the result's column types (determinism:
+  output over allowed types), from the reply's `RowDescription` or, for an execution without
+  `Describe`, the one last seen for the statement. pgjdbc past `prepareThreshold` sends
+  `Parse S_n`, `Bind`, `Describe` (portal), `Execute` once, then `Bind`/`Execute` only. That first
+  group has the same key as the unnamed executions before it, so it is often a hit; the Edge then
+  recorded the statement without a row description, and every later miss of the statement on
+  that connection had its fill rejected (`fill_rejected_types`) for the life of the connection.
+- Impact: cost only. Measured on Aurora PostgreSQL 17 with BenchBase YCSB-C (pgjdbc 42.x,
+  default `prepareThreshold=5`): 581 695 of 3 148 829 cold misses (18 %) had their fill rejected.
+  Locally, pgjdbc sessions whose first named execution was a hit: 14 332 of 15 391 misses
+  rejected before, 0 after.
+- Decision: a hit records on its bound statement the `RowDescription` of the entry's reply,
+  tagged with the entry's catalog: it is the server's description of the same text and parameter
+  types (both part of the key) under that catalog. A fill uses a description taken from an entry
+  only when the fill's ticket has that catalog (a fill that crosses a DDL with a ticket of the old
+  catalog is never served: the DDL's `ALL` footprint touches every token after the ticket, as for
+  any such fill). A description the server sent for the statement it still holds is used as
+  before (PostgreSQL fails an execution whose result type would change), but not once the hidden
+  prefix must re-create the statement. A candidate group may describe only the statement it
+  binds, and a forwarded group's description is kept for a statement only when every `Describe`
+  of the group (of the statement or of a portal bound to it) names that one statement: a
+  description is never attached to a statement it does not describe. A fill with no usable
+  description is rejected as `fill_rejected_types_unknown` (a known description with a type
+  outside the list stays `fill_rejected_types`).
+- Guarded by: `named_statement_described_once_fills_and_hits` in
+  `crates/pressagio-edge/tests/named_statements.rs` (the driver's message sequence with binary
+  parameters and per-column result formats: misses after a hit fill, then hit, results equal
+  direct; after a column changes type, the re-created statement's answer is not cached, which
+  fails if the catalog condition is dropped).
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.

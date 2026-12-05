@@ -48,7 +48,18 @@ struct Stmt {
     types: Vec<u32>,
     on_server: bool,
     /// Last row description seen for it (pgjdbc describes only once).
-    row_desc: Option<Bytes>,
+    row_desc: Option<RowDesc>,
+}
+
+/// A statement's row description and where it came from.
+#[derive(Clone, Debug)]
+struct RowDesc {
+    body: Bytes,
+    /// `None`: sent by the server for the statement it holds (PostgreSQL never changes the
+    /// result type of a prepared statement: it fails the execution instead). `Some(k)`: from
+    /// the reply of a cache entry of catalog `k`, i.e. the server's description of the same
+    /// text and parameter types under catalog `k`; it describes a fill only under catalog `k`.
+    catalog: Option<u64>,
 }
 
 /// A cacheable read and everything its key is made of.
@@ -198,6 +209,24 @@ fn row_desc_types(body: &Bytes) -> Option<Vec<u32>> {
         r.i16().ok()?;
     }
     Some(out)
+}
+
+/// The body of the first `RowDescription` of a recorded reply (backend messages, framed).
+fn reply_row_desc(bytes: &Bytes) -> Option<Bytes> {
+    let mut at = 0;
+    while at + 5 <= bytes.len() {
+        let tag = bytes[at];
+        let len = u32::from_be_bytes(bytes[at + 1..at + 5].try_into().ok()?) as usize;
+        let end = (at + 1).checked_add(len)?;
+        if len < 4 || end > bytes.len() {
+            return None;
+        }
+        if tag == b'T' {
+            return Some(bytes.slice(at + 5..end));
+        }
+        at = end;
+    }
+    None
 }
 
 /// Output types whose text form depends only on reported parameters.
@@ -740,6 +769,9 @@ impl Session {
                 let mut result_formats = Vec::new();
                 let mut executes = 0;
                 let mut has_describe = false;
+                // Statements described in this group: the row description of the reply must
+                // be the bound statement's.
+                let mut described: Vec<String> = Vec::new();
                 for m in msgs {
                     material.push(m.tag);
                     match Frontend::decode(m).ok()? {
@@ -811,6 +843,7 @@ impl Session {
                                     if bound.as_ref().is_some_and(|(_, s)| *s != name) {
                                         return None;
                                     }
+                                    described.push(name);
                                 }
                                 _ => return None,
                             }
@@ -826,7 +859,7 @@ impl Session {
                     }
                 }
                 let (_, stmt) = bound?;
-                if executes != 1 {
+                if executes != 1 || described.iter().any(|d| *d != stmt) {
                     return None;
                 }
                 let (sql, _) = self.sql_of(&local, &stmt)?;
@@ -948,7 +981,15 @@ impl Session {
                 self.portals.remove("");
             }
             Group::Extended { msgs, .. } => {
+                // The statement the reply's row descriptions describe (`Describe` of it or of
+                // a portal bound to it); kept only when every `Describe` names that one
+                // statement, unchanged since.
                 let mut described: Option<String> = None;
+                let mut ambiguous = false;
+                let mut note = |name: Option<String>, described: &mut Option<String>| match name {
+                    Some(n) if described.as_ref().is_none_or(|d| *d == n) => *described = Some(n),
+                    _ => ambiguous = true,
+                };
                 for m in msgs {
                     match Frontend::decode(m) {
                         Ok(Frontend::Parse {
@@ -958,6 +999,9 @@ impl Session {
                         }) => {
                             if statement.is_empty() {
                                 self.unnamed_stale = false;
+                            }
+                            if described.as_ref() == Some(&statement) {
+                                note(None, &mut described);
                             }
                             self.stmts.insert(
                                 statement,
@@ -975,11 +1019,18 @@ impl Session {
                             if let Some(s) = self.stmts.get_mut(&statement) {
                                 s.on_server = true;
                             }
-                            described = Some(statement.clone());
                             self.portals.insert(portal, statement);
                         }
-                        Ok(Frontend::Describe { kind: b'S', name }) => described = Some(name),
+                        Ok(Frontend::Describe { kind: b'S', name }) => {
+                            note(Some(name), &mut described);
+                        }
+                        Ok(Frontend::Describe { kind: b'P', name }) => {
+                            note(self.portals.get(&name).cloned(), &mut described);
+                        }
                         Ok(Frontend::Close { kind: b'S', name }) => {
+                            if described.as_ref() == Some(&name) {
+                                note(None, &mut described);
+                            }
                             self.stmts.remove(&name);
                         }
                         Ok(Frontend::Close { kind: b'P', name }) => {
@@ -988,10 +1039,13 @@ impl Session {
                         _ => {}
                     }
                 }
-                if let (Some(name), Some(rd)) = (described, row_descs.last())
+                if let (false, Some(name), Some(rd)) = (ambiguous, described, row_descs.last())
                     && let Some(s) = self.stmts.get_mut(&name)
                 {
-                    s.row_desc = Some(rd.clone());
+                    s.row_desc = Some(RowDesc {
+                        body: rd.clone(),
+                        catalog: None,
+                    });
                 }
             }
             _ => {}
@@ -1345,7 +1399,10 @@ impl Session {
         // read that waits keeps its target (SPEC.md, serve rule) and the wait is bounded from here.
         let t0 = self.st.now();
         let arrived = tokio::time::Instant::now();
-        if self.serve_cached(&g, &key, t0, Some(arrived), true).await? {
+        if self
+            .serve_cached(&g, &key, catalog, t0, Some(arrived), true)
+            .await?
+        {
             return Ok(());
         }
         // Miss: one fill per key at a time (followers wait for it and look again), and at
@@ -1357,7 +1414,10 @@ impl Session {
                 // our own; after it, the entry is served at once or not at all (a miss pays
                 // one round trip, never a wait plus a round trip).
                 let _ = tokio::time::timeout(self.st.wait_budget(0), done.changed()).await;
-                if self.serve_cached(&g, &key, t0, None, false).await? {
+                if self
+                    .serve_cached(&g, &key, catalog, t0, None, false)
+                    .await?
+                {
                     return Ok(());
                 }
                 let _permit = self.st.miss_permit().await;
@@ -1384,6 +1444,7 @@ impl Session {
         &mut self,
         g: &Group,
         key: &[u8; 32],
+        catalog: u64,
         t0: pressagio_core::clock::ClockReading,
         arrived: Option<tokio::time::Instant>,
         count_misses: bool,
@@ -1423,7 +1484,7 @@ impl Session {
                         d.items.push(e);
                     }
                     self.st.note_hit(key, &hit);
-                    self.answer_cached(g, key, &hit.bytes).await?;
+                    self.answer_cached(g, key, catalog, &hit.bytes).await?;
                     return Ok(true);
                 }
                 ServeDecision::Wait { closed, target } => {
@@ -1434,7 +1495,7 @@ impl Session {
                         if let Some(d) = &mut self.draft {
                             d.items.push(hit.entry.clone());
                         }
-                        self.answer_cached(g, key, &hit.bytes).await?;
+                        self.answer_cached(g, key, catalog, &hit.bytes).await?;
                         return Ok(true);
                     }
                     let Some(arrived) = arrived else {
@@ -1484,13 +1545,42 @@ impl Session {
         &mut self,
         g: &Group,
         key: &[u8; 32],
+        catalog: u64,
         bytes: &Bytes,
     ) -> std::io::Result<()> {
         self.used_keys.push(*key);
         self.client.push_raw(bytes);
         self.apply_local(g);
+        self.note_cached_row_desc(g, bytes, catalog);
         self.client.push(&ready(self.virt_status()));
         self.client.flush().await
+    }
+
+    /// A group answered from the cache describes its bound statement as the entry's reply does:
+    /// the server's row description of the same text and parameter types under the entry's
+    /// catalog. Kept for later executions that do not describe (pgjdbc describes a named
+    /// statement only at its first execution, which may be a hit), tagged with that catalog.
+    fn note_cached_row_desc(&mut self, g: &Group, bytes: &Bytes, catalog: u64) {
+        let Group::Extended { msgs, .. } = g else {
+            return;
+        };
+        let Some(name) = msgs.iter().find_map(|m| match Frontend::decode(m) {
+            Ok(Frontend::Bind { statement, .. }) => Some(statement),
+            _ => None,
+        }) else {
+            return;
+        };
+        let Some(body) = reply_row_desc(bytes) else {
+            return;
+        };
+        if let Some(s) = self.stmts.get_mut(&name)
+            && !(s.on_server && s.row_desc.as_ref().is_some_and(|r| r.catalog.is_none()))
+        {
+            s.row_desc = Some(RowDesc {
+                body,
+                catalog: Some(catalog),
+            });
+        }
     }
 
     /// Remember the session id of `g`; a new id starts a new request's statistics.
@@ -1800,6 +1890,13 @@ impl Session {
             }
         };
         let fill_start = self.st.clock.read().raw;
+        // A statement the hidden prefix re-creates is a new statement on the server: a row
+        // description the server sent for an earlier one does not describe it.
+        let recreated = c
+            .stmt_name
+            .as_ref()
+            .and_then(|n| self.stmts.get(n))
+            .is_some_and(|s| !s.on_server);
         // The ticket (applied_through) must be read before the query is sent.
         let Some(ticket) = self.st.begin_fill() else {
             self.reject_fill("fill_rejected_no_ticket");
@@ -1835,11 +1932,19 @@ impl Session {
         self.client.push(&ready(self.virt_status()));
         self.client.flush().await?;
         self.apply_forwarded(&g, &o.row_descriptions);
+        // The reply's own row description, else the statement's last one if it describes
+        // this execution: sent by the server for the statement it still holds, or taken from
+        // an entry of the ticket's catalog.
         let row_desc = o.row_descriptions.last().cloned().or_else(|| {
             c.stmt_name
                 .as_ref()
                 .and_then(|n| self.stmts.get(n))
-                .and_then(|s| s.row_desc.clone())
+                .and_then(|s| s.row_desc.as_ref())
+                .filter(|r| match r.catalog {
+                    None => !recreated,
+                    Some(k) => k == ticket.catalog,
+                })
+                .map(|r| r.body.clone())
         });
         let types_ok = row_desc
             .as_ref()
@@ -1850,6 +1955,8 @@ impl Session {
             Some("fill_rejected_error")
         } else if o.uncacheable || o.status != b'I' {
             Some("fill_rejected_reply")
+        } else if row_desc.is_none() {
+            Some("fill_rejected_types_unknown")
         } else if !types_ok {
             Some("fill_rejected_types")
         } else if o.recorded.len() > self.st.cfg.max_entry {

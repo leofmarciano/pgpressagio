@@ -1901,6 +1901,7 @@ dependencies = [
  "criterion",
  "dhat",
  "foldhash",
+ "postgres-protocol",
  "pressagio-backpack",
  "pressagio-core",
  "pressagio-pgwire",

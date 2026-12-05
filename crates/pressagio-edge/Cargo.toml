@@ -33,6 +33,7 @@ pressagio-backpack.workspace = true
 [dev-dependencies]
 criterion.workspace = true
 tokio-postgres.workspace = true
+postgres-protocol.workspace = true
 
 [[bench]]
 name = "edge"

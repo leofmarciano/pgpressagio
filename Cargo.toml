@@ -18,6 +18,7 @@ rustix = { version = "1", features = ["time"] }
 serde_json = "1"
 tokio = { version = "1.54", features = ["full"] }
 tokio-postgres = "0.7"
+postgres-protocol = "0.6"
 pressagio-backpack = { path = "crates/pressagio-backpack" }
 pressagio-core = { path = "crates/pressagio-core" }
 pressagio-edge = { path = "crates/pressagio-edge" }
