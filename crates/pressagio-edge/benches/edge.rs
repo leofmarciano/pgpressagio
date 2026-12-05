@@ -114,6 +114,7 @@ fn bench(c: &mut Criterion) {
             imported: false,
             hits: Default::default(),
             replay: None,
+            row_desc: None,
         },
     );
     assert!(matches!(st.check(&entry), ServeDecision::Hit { .. }));

@@ -134,6 +134,10 @@ pub const COUNTERS: &[&str] = &[
     "forbidden",
     "paused_segments",
     "replication_sessions",
+    "result_type_checks",
+    "result_type_changed",
+    "miss_result_type",
+    "lone_sync_local",
 ];
 
 /// `true` with probability `ppm / 1e6` (chaos testing; no RNG dependency).
@@ -174,6 +178,11 @@ pub struct Cached {
     pub hits: std::sync::atomic::AtomicU32,
     /// How to fill it again (refresh-ahead); `None`: not refreshable.
     pub replay: Option<Arc<crate::refresh::Replay>>,
+    /// The row description of the answer (the one its result types were checked against;
+    /// `None`: unknown, e.g. an imported reply without `RowDescription`). A hit on a prepared
+    /// statement whose own result type differs is not served (docs/DESIGN-DECISIONS.md,
+    /// "Result type of a statement the Edge re-creates").
+    pub row_desc: Option<Bytes>,
 }
 
 /// Per-session statistics for backpack selection: `requests` sealed so far and,

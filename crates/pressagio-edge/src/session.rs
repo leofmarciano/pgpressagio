@@ -70,6 +70,9 @@ struct Candidate {
     material: Vec<u8>,
     result_formats: Vec<i16>,
     stmt_name: Option<String>,
+    /// The bound statement is parsed in the group itself (its result type is the one the
+    /// server gives it now).
+    parses_bound: bool,
     has_describe: bool,
 }
 
@@ -211,22 +214,87 @@ fn row_desc_types(body: &Bytes) -> Option<Vec<u32>> {
     Some(out)
 }
 
-/// The body of the first `RowDescription` of a recorded reply (backend messages, framed).
-fn reply_row_desc(bytes: &Bytes) -> Option<Bytes> {
+/// The row type of a row description: per column its name, type and type modifier. This is
+/// what PostgreSQL compares when it decides that a prepared statement's result type changed;
+/// format codes belong to each `Bind`, and the table and column numbers are not compared.
+fn row_type(body: &Bytes) -> Option<Vec<(String, u32, i32)>> {
+    let mut r = pressagio_pgwire::Reader::new(body.clone());
+    let n = r.i16().ok()?;
+    let mut out = Vec::new();
+    for _ in 0..n.max(0) {
+        let name = r.cstr().ok()?;
+        r.i32().ok()?;
+        r.i16().ok()?;
+        let oid = r.i32().ok()? as u32;
+        r.i16().ok()?;
+        let typmod = r.i32().ok()?;
+        r.i16().ok()?;
+        out.push((name, oid, typmod));
+    }
+    Some(out)
+}
+
+/// Do two row descriptions describe the same row type?
+fn same_row_type(a: &Bytes, b: &Bytes) -> bool {
+    a == b || row_type(a).is_some_and(|x| row_type(b).is_some_and(|y| x == y))
+}
+
+/// The error PostgreSQL raises when a prepared statement is bound (or described) after its
+/// result type changed (`RevalidateCachedQuery`). The routine is what pgjdbc looks at to
+/// re-prepare and retry; the line is PostgreSQL 18's.
+fn result_type_changed() -> Message {
+    pressagio_pgwire::backend::Backend::ErrorResponse {
+        fields: vec![
+            (b'S', "ERROR".into()),
+            (b'V', "ERROR".into()),
+            (b'C', "0A000".into()),
+            (b'M', "cached plan must not change result type".into()),
+            (b'F', "plancache.c".into()),
+            (b'L', "866".into()),
+            (b'R', "RevalidateCachedQuery".into()),
+        ],
+    }
+    .encode()
+    .expect("encodable")
+}
+
+/// The first message with tag `tag` of a recorded reply (backend messages, framed).
+fn reply_message(bytes: &Bytes, tag: u8) -> Option<Message> {
     let mut at = 0;
     while at + 5 <= bytes.len() {
-        let tag = bytes[at];
+        let t = bytes[at];
         let len = u32::from_be_bytes(bytes[at + 1..at + 5].try_into().ok()?) as usize;
         let end = (at + 1).checked_add(len)?;
         if len < 4 || end > bytes.len() {
             return None;
         }
-        if tag == b'T' {
-            return Some(bytes.slice(at + 5..end));
+        if t == tag {
+            return Some(Message::new(t, bytes.slice(at + 5..end)));
         }
         at = end;
     }
     None
+}
+
+/// The body of the first `RowDescription` of a recorded reply.
+fn reply_row_desc(bytes: &Bytes) -> Option<Bytes> {
+    reply_message(bytes, b'T').map(|m| m.body)
+}
+
+/// What re-creating a statement on the server and describing it found.
+enum Recheck {
+    /// Created, with the result type the client's statement has: the server's now.
+    Same,
+    /// Not checked: the server skips the group anyway (an earlier error of the segment, or a
+    /// failed transaction, where PostgreSQL fails the statement with its own error first).
+    Skipped,
+    /// Created with another result type (and the server's `ParameterDescription`): PostgreSQL
+    /// fails the client's statement; the copy on the server is closed again.
+    Changed(Option<Message>),
+    /// The server refused to create it (the statement no longer analyzes): its error, which
+    /// PostgreSQL raises when it re-analyzes the client's statement. The server now skips up
+    /// to the next `Sync`.
+    Failed(Message),
 }
 
 /// Output types whose text form depends only on reported parameters.
@@ -552,12 +620,14 @@ impl Session {
     }
 
     /// Can this session replay `r` exactly as the session that filled it did? Same context
-    /// (checked by the caller) and the same named statements.
+    /// (checked by the caller) and the same named statements, none of which the replay would
+    /// have to re-create while the client holds its result type (only a client's group
+    /// re-creates those, see `recheck`).
     fn replay_fits(&self, r: &crate::refresh::Replay) -> bool {
         r.named.iter().all(|(n, sql, types)| {
-            self.stmts
-                .get(n)
-                .is_some_and(|s| s.sql == *sql && s.types == *types)
+            self.stmts.get(n).is_some_and(|s| {
+                s.sql == *sql && s.types == *types && (s.on_server || s.row_desc.is_none())
+            })
         })
     }
 
@@ -692,6 +762,12 @@ impl Session {
                         imported: false,
                         hits: Default::default(),
                         replay: Some(replay),
+                        // Same statement, same catalog: the description of the fill it renews.
+                        row_desc: o
+                            .row_descriptions
+                            .last()
+                            .cloned()
+                            .or_else(|| old.row_desc.clone()),
                     },
                 );
             }
@@ -758,6 +834,7 @@ impl Session {
                     material,
                     result_formats: vec![],
                     stmt_name: None,
+                    parses_bound: false,
                     has_describe: true,
                 })
             }
@@ -765,6 +842,7 @@ impl Session {
                 // Statements parsed in this group (a group rarely has more than one).
                 let mut local: Vec<(String, String, Vec<u32>)> = Vec::new();
                 let mut bound: Option<(String, String)> = None;
+                let mut parses_bound = false;
                 let mut params = Vec::new();
                 let mut result_formats = Vec::new();
                 let mut executes = 0;
@@ -801,6 +879,7 @@ impl Session {
                             if bound.is_some() {
                                 return None;
                             }
+                            parses_bound = local.iter().any(|(n, _, _)| *n == statement);
                             let (sql, types) = self.sql_of(&local, &statement)?;
                             push_bytes(&mut material, sql.as_bytes());
                             for t in types {
@@ -871,6 +950,7 @@ impl Session {
                     material,
                     result_formats,
                     stmt_name: Some(stmt),
+                    parses_bound,
                     has_describe,
                 })
             }
@@ -1162,6 +1242,21 @@ impl Session {
             self.discard_until_sync = true;
             return Box::pin(self.process(g)).await;
         }
+        // A lone `Sync` with nothing of the session's on the server (no open segment, nothing
+        // owed, no error to clear, no real transaction): PostgreSQL only answers
+        // `ReadyForQuery` with the transaction status, which the Edge knows (also inside a lazy
+        // `BEGIN`, where it is `T`, as it would be on PostgreSQL).
+        if let Group::Extended { msgs, sync: true } = &g
+            && msgs.len() == 1
+            && self.status == b'I'
+            && !self.seg_open
+            && !self.skipping
+            && self.owed.is_empty()
+        {
+            self.st.counters.inc("lone_sync_local");
+            self.client.push(&ready(self.virt_status()));
+            return self.client.flush().await;
+        }
         self.note_sid(&g);
         if g.ends_with_ready()
             && !self.seg_open
@@ -1312,24 +1407,263 @@ impl Session {
         self.st.counters.inc("lazy_opened");
     }
 
-    async fn forward(&mut self, g: Group) -> std::io::Result<()> {
-        // Automatic barrier: nothing leaves for the database (a write, or a read whose
-        // value could not be verified later) while drafts are unverified.
-        if self.draft.is_some() && !self.verify_drafts().await {
-            self.draft = None;
-            self.drain().await?;
-            self.client.push(&error_message(
-                "ERROR",
-                "40001",
-                "pressagio: draft verification failed; statement not executed",
-            ));
-            if g.ends_with_ready() {
-                self.client.push(&ready(self.virt_status()));
-                return self.client.flush().await;
-            }
-            self.discard_until_sync = true;
-            return self.client.flush().await;
+    /// Automatic barrier: nothing leaves for the database (a write, or a read whose value
+    /// could not be verified later) while drafts are unverified. `true`: verification failed,
+    /// `g` was refused.
+    async fn draft_barrier(&mut self, g: &Group) -> std::io::Result<bool> {
+        if self.draft.is_none() || self.verify_drafts().await {
+            return Ok(false);
         }
+        self.draft = None;
+        self.drain().await?;
+        self.client.push(&error_message(
+            "ERROR",
+            "40001",
+            "pressagio: draft verification failed; statement not executed",
+        ));
+        if g.ends_with_ready() {
+            self.client.push(&ready(self.virt_status()));
+        } else {
+            self.discard_until_sync = true;
+        }
+        self.client.flush().await?;
+        Ok(true)
+    }
+
+    /// The first message of `g` that binds or describes a statement the hidden prefix would
+    /// re-create while its result type is known (the client was answered from the cache when
+    /// it prepared it, or the refresh-ahead replaced it), with the statement's name. A
+    /// statement parsed or closed earlier in the group is the server's business.
+    fn needs_recheck(&self, g: &Group) -> Option<(usize, String)> {
+        let Group::Extended { msgs, .. } = g else {
+            return None;
+        };
+        if self
+            .stmts
+            .values()
+            .all(|s| s.on_server || s.row_desc.is_none())
+        {
+            return None;
+        }
+        let mut seen: Vec<String> = Vec::new();
+        for (i, m) in msgs.iter().enumerate() {
+            let name = match Frontend::decode(m) {
+                Ok(Frontend::Parse { statement, .. })
+                | Ok(Frontend::Close {
+                    kind: b'S',
+                    name: statement,
+                }) => {
+                    seen.push(statement);
+                    continue;
+                }
+                Ok(Frontend::Bind { statement, .. }) => statement,
+                Ok(Frontend::Describe { kind: b'S', name }) => name,
+                _ => continue,
+            };
+            if seen.contains(&name) {
+                continue;
+            }
+            if self
+                .stmts
+                .get(&name)
+                .is_some_and(|s| !s.on_server && s.row_desc.is_some())
+            {
+                return Some((i, name));
+            }
+            seen.push(name);
+        }
+        None
+    }
+
+    /// Re-create `name` on the server, ahead of the group that uses it, and describe it:
+    /// PostgreSQL fails the execution of a prepared statement whose result type changed since
+    /// it was prepared ("cached plan must not change result type"), and the copy the Edge
+    /// creates now has the result type of the current catalog. Without `Sync`, so that an
+    /// open pipeline segment stays open (the `Parse` opens an implicit transaction that the
+    /// group's own `Sync` ends).
+    async fn recheck(&mut self, name: &str) -> std::io::Result<Recheck> {
+        self.drain().await?;
+        let Some(s) = self.stmts.get(name) else {
+            return Ok(Recheck::Skipped);
+        };
+        if self.skipping || self.status == b'E' {
+            return Ok(Recheck::Skipped);
+        }
+        self.st.counters.inc("result_type_checks");
+        self.up_w.push(&frontend(Frontend::Parse {
+            statement: name.to_string(),
+            sql: s.sql.clone(),
+            param_types: s.types.clone(),
+        }));
+        self.up_w.push(&frontend(Frontend::Describe {
+            kind: b'S',
+            name: name.to_string(),
+        }));
+        self.up_w.push(&frontend(Frontend::Flush));
+        flush_reading(&mut self.up_w, &mut self.up_r).await?;
+        let o = relay_until(
+            &mut self.up_r,
+            &mut self.up_w,
+            &mut self.client,
+            &mut self.rx,
+            Mode::Record,
+            Stop::Terminals(2),
+            false,
+        )
+        .await?;
+        for (k, v) in &o.parameter_status {
+            self.params.insert(k.clone(), v.clone());
+            self.ctx = None;
+        }
+        if let Some(e) = o.error {
+            self.saw_error = true;
+            self.skipping = true;
+            return Ok(Recheck::Failed(e));
+        }
+        let recorded = o.recorded.freeze();
+        let now = reply_row_desc(&recorded);
+        let Some(s) = self.stmts.get_mut(name) else {
+            return Ok(Recheck::Skipped);
+        };
+        s.on_server = true;
+        let same = match (s.row_desc.as_ref(), &now) {
+            (Some(held), Some(now)) => same_row_type(&held.body, now),
+            (None, None) => true,
+            _ => false,
+        };
+        if same {
+            s.row_desc = now.map(|body| RowDesc {
+                body,
+                catalog: None,
+            });
+            return Ok(Recheck::Same);
+        }
+        self.st.counters.inc("result_type_changed");
+        Ok(Recheck::Changed(reply_message(&recorded, b't')))
+    }
+
+    /// PostgreSQL fails the first message of `rest` (a `Bind` or a statement `Describe`):
+    /// `error` reaches the client in place of its response (after `param_desc`, which a
+    /// statement `Describe` sends first), the server is brought to the state PostgreSQL is in
+    /// after that error (the implicit transaction rolled back, an explicit one failed, also
+    /// the one a lazy `BEGIN` stands for), and the client's messages up to its `Sync` are
+    /// skipped. `close`: the statement the check created on the server with the new result
+    /// type, closed again (the client's statement keeps its own result type and fails at
+    /// every use, as on PostgreSQL, until it is closed or the type changes back).
+    async fn fail_first(
+        &mut self,
+        rest: Group,
+        error: Message,
+        param_desc: Option<Message>,
+        close: Option<String>,
+    ) -> std::io::Result<()> {
+        let describes = rest
+            .messages()
+            .first()
+            .is_some_and(|m| matches!(Frontend::decode(m), Ok(Frontend::Describe { .. })));
+        if describes && let Some(t) = &param_desc {
+            self.client.push(t);
+        }
+        self.client.push(&error);
+        let failed_already = self.skipping;
+        let mut msgs = Vec::new();
+        if let Some(name) = &close {
+            msgs.push(frontend(Frontend::Close {
+                kind: b'S',
+                name: name.clone(),
+            }));
+        }
+        if !failed_already {
+            msgs.push(Self::failing_message());
+        }
+        msgs.push(frontend(Frontend::Sync));
+        let o = self.hidden(&msgs, Mode::Hide).await?;
+        self.status = o.status;
+        self.seg_open = false;
+        if let Some(name) = &close
+            && let Some(s) = self.stmts.get_mut(name)
+        {
+            s.on_server = false;
+        }
+        self.fail_lazy_transaction().await?;
+        self.client.flush().await?;
+        self.discard_until_sync = true;
+        Box::pin(self.process(rest)).await
+    }
+
+    /// An error inside a lazy `BEGIN` (raised by the server outside any transaction, or by the
+    /// Edge): on PostgreSQL it failed the transaction, so the real one is opened and failed
+    /// (hidden), and the session's status is `E` until the client ends it.
+    async fn fail_lazy_transaction(&mut self) -> std::io::Result<()> {
+        if !self.lazy {
+            return Ok(());
+        }
+        let mut msgs = own("BEGIN");
+        msgs.push(Self::failing_message());
+        msgs.push(frontend(Frontend::Sync));
+        let o = self.hidden(&msgs, Mode::Hide).await?;
+        self.status = o.status;
+        self.lazy = false;
+        self.st.counters.inc("lazy_opened");
+        Ok(())
+    }
+
+    /// A message the server always refuses (a `Bind` of a statement of the Edge's that does
+    /// not exist), and nothing else: an error at that point of the pipeline.
+    fn failing_message() -> Message {
+        frontend(Frontend::Bind {
+            portal: OWN.to_string(),
+            statement: format!("{OWN}_absent"),
+            param_formats: vec![],
+            params: vec![],
+            result_formats: vec![],
+        })
+    }
+
+    /// Re-check the statement `g` binds or describes at `at` before it reaches the server
+    /// (see [`Self::needs_recheck`]); what precedes it in the group goes first, as a pipeline
+    /// segment.
+    async fn forward_rechecked(
+        &mut self,
+        g: Group,
+        at: usize,
+        name: String,
+    ) -> std::io::Result<()> {
+        let sync = g.ends_with_ready();
+        let msgs = g.messages();
+        if at > 0 {
+            let before = Group::Extended {
+                msgs: msgs[..at].to_vec(),
+                sync: false,
+            };
+            self.forward_unchecked(before).await?;
+        }
+        let rest = Group::Extended {
+            msgs: msgs[at..].to_vec(),
+            sync,
+        };
+        match self.recheck(&name).await? {
+            Recheck::Same | Recheck::Skipped => Box::pin(self.forward(rest)).await,
+            Recheck::Changed(t) => {
+                self.fail_first(rest, result_type_changed(), t, Some(name))
+                    .await
+            }
+            Recheck::Failed(e) => self.fail_first(rest, e, None, None).await,
+        }
+    }
+
+    async fn forward(&mut self, g: Group) -> std::io::Result<()> {
+        if self.draft_barrier(&g).await? {
+            return Ok(());
+        }
+        if let Some((at, name)) = self.needs_recheck(&g) {
+            return self.forward_rechecked(g, at, name).await;
+        }
+        self.forward_unchecked(g).await
+    }
+
+    /// Forward `g` (no statement it uses needs a check) and track its effects.
+    async fn forward_unchecked(&mut self, g: Group) -> std::io::Result<()> {
         self.st.counters.inc("forwarded");
         let simple = matches!(g, Group::Simple(_));
         if self.lazy {
@@ -1399,8 +1733,18 @@ impl Session {
         // read that waits keeps its target (SPEC.md, serve rule) and the wait is bounded from here.
         let t0 = self.st.now();
         let arrived = tokio::time::Instant::now();
+        // The result type of the statement the group binds, when the group does not parse it:
+        // an entry answers it only with that result type (PostgreSQL fails the execution
+        // otherwise).
+        let held = c
+            .stmt_name
+            .as_ref()
+            .filter(|_| !c.parses_bound)
+            .and_then(|n| self.stmts.get(n))
+            .and_then(|s| s.row_desc.as_ref())
+            .map(|r| r.body.clone());
         if self
-            .serve_cached(&g, &key, catalog, t0, Some(arrived), true)
+            .serve_cached(&g, &key, catalog, held.as_ref(), t0, Some(arrived), true)
             .await?
         {
             return Ok(());
@@ -1415,7 +1759,7 @@ impl Session {
                 // one round trip, never a wait plus a round trip).
                 let _ = tokio::time::timeout(self.st.wait_budget(0), done.changed()).await;
                 if self
-                    .serve_cached(&g, &key, catalog, t0, None, false)
+                    .serve_cached(&g, &key, catalog, held.as_ref(), t0, None, false)
                     .await?
                 {
                     return Ok(());
@@ -1439,12 +1783,15 @@ impl Session {
     /// (never more than `w_max`); otherwise, or once that deadline passes, it goes to the
     /// database. `count_misses`: record why it was not served. In draft mode an entry whose
     /// only failure is that `closed` is short is answered at once as a draft, and every entry
-    /// answered is kept for the verification.
+    /// answered is kept for the verification. `held`: the result type of the prepared
+    /// statement the group binds; an entry with another one (or an unknown one) is not served.
+    #[allow(clippy::too_many_arguments)]
     async fn serve_cached(
         &mut self,
         g: &Group,
         key: &[u8; 32],
         catalog: u64,
+        held: Option<&Bytes>,
         t0: pressagio_core::clock::ClockReading,
         arrived: Option<tokio::time::Instant>,
         count_misses: bool,
@@ -1455,6 +1802,17 @@ impl Session {
             }
             return Ok(false);
         };
+        if let Some(held) = held
+            && !hit
+                .row_desc
+                .as_ref()
+                .is_some_and(|answer| same_row_type(held, answer))
+        {
+            if count_misses {
+                self.st.counters.inc("miss_result_type");
+            }
+            return Ok(false);
+        }
         // Set at the first wait (most reads never wait).
         let mut deadline: Option<tokio::time::Instant> = None;
         let st = self.st.clone();
@@ -1484,7 +1842,7 @@ impl Session {
                         d.items.push(e);
                     }
                     self.st.note_hit(key, &hit);
-                    self.answer_cached(g, key, catalog, &hit.bytes).await?;
+                    self.answer_cached(g, key, catalog, &hit).await?;
                     return Ok(true);
                 }
                 ServeDecision::Wait { closed, target } => {
@@ -1495,7 +1853,7 @@ impl Session {
                         if let Some(d) = &mut self.draft {
                             d.items.push(hit.entry.clone());
                         }
-                        self.answer_cached(g, key, catalog, &hit.bytes).await?;
+                        self.answer_cached(g, key, catalog, &hit).await?;
                         return Ok(true);
                     }
                     let Some(arrived) = arrived else {
@@ -1546,21 +1904,23 @@ impl Session {
         g: &Group,
         key: &[u8; 32],
         catalog: u64,
-        bytes: &Bytes,
+        hit: &Cached,
     ) -> std::io::Result<()> {
         self.used_keys.push(*key);
-        self.client.push_raw(bytes);
+        self.client.push_raw(&hit.bytes);
         self.apply_local(g);
-        self.note_cached_row_desc(g, bytes, catalog);
+        self.note_cached_row_desc(g, hit, catalog);
         self.client.push(&ready(self.virt_status()));
         self.client.flush().await
     }
 
     /// A group answered from the cache describes its bound statement as the entry's reply does:
     /// the server's row description of the same text and parameter types under the entry's
-    /// catalog. Kept for later executions that do not describe (pgjdbc describes a named
-    /// statement only at its first execution, which may be a hit), tagged with that catalog.
-    fn note_cached_row_desc(&mut self, g: &Group, bytes: &Bytes, catalog: u64) {
+    /// catalog (from the reply, else the one the entry's fill was checked against). Kept for
+    /// later executions that do not describe (pgjdbc describes a named statement only at its
+    /// first execution, which may be a hit), tagged with that catalog; it is also the result
+    /// type the statement has for the client from then on.
+    fn note_cached_row_desc(&mut self, g: &Group, hit: &Cached, catalog: u64) {
         let Group::Extended { msgs, .. } = g else {
             return;
         };
@@ -1570,7 +1930,7 @@ impl Session {
         }) else {
             return;
         };
-        let Some(body) = reply_row_desc(bytes) else {
+        let Some(body) = reply_row_desc(&hit.bytes).or_else(|| hit.row_desc.clone()) else {
             return;
         };
         if let Some(s) = self.stmts.get_mut(&name)
@@ -1740,11 +2100,13 @@ impl Session {
                 generation: None,
                 lanes,
             };
+            let bytes = Bytes::from(it.value);
             if self.st.import(
                 it.key,
                 Cached {
                     entry,
-                    bytes: Bytes::from(it.value),
+                    row_desc: reply_row_desc(&bytes),
+                    bytes,
                     fill_ns: 0,
                     imported: true,
                     hits: Default::default(),
@@ -1889,6 +2251,25 @@ impl Session {
                 return self.forward(g).await;
             }
         };
+        // A statement the client prepared while it was answered from the cache is created on
+        // the server now, and must still have the result type the client holds (see
+        // `recheck`). In a group that binds it first thing (what drivers send); otherwise the
+        // group goes to the server uncached, split at that statement.
+        if let Some((at, name)) = self.needs_recheck(&g) {
+            if at > 0 {
+                return self.forward(g).await;
+            }
+            match self.recheck(&name).await? {
+                Recheck::Same => {}
+                Recheck::Skipped => return self.forward(g).await,
+                Recheck::Changed(t) => {
+                    return self
+                        .fail_first(g, result_type_changed(), t, Some(name))
+                        .await;
+                }
+                Recheck::Failed(e) => return self.fail_first(g, e, None, None).await,
+            }
+        }
         let fill_start = self.st.clock.read().raw;
         // A statement the hidden prefix re-creates is a new statement on the server: a row
         // description the server sent for an earlier one does not describe it.
@@ -1929,6 +2310,9 @@ impl Session {
         self.st
             .note_miss_cost(self.st.clock.read().raw.saturating_sub(fill_start));
         self.status = o.status;
+        if prefix_failed || o.error.is_some() {
+            self.fail_lazy_transaction().await?;
+        }
         self.client.push(&ready(self.virt_status()));
         self.client.flush().await?;
         self.apply_forwarded(&g, &o.row_descriptions);
@@ -1995,6 +2379,7 @@ impl Session {
                         imported: false,
                         hits: Default::default(),
                         replay,
+                        row_desc,
                     },
                 );
             }

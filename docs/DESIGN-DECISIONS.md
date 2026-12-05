@@ -407,11 +407,101 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   description is never attached to a statement it does not describe. A fill with no usable
   description is rejected as `fill_rejected_types_unknown` (a known description with a type
   outside the list stays `fill_rejected_types`).
+  Since [the result type of a statement the Edge re-creates](#result-type-of-a-statement-the-edge-re-creates)
+  is checked when the statement is re-created, the server describes such a statement before any
+  fill of it; the catalog condition remains as a second line of defense.
 - Guarded by: `named_statement_described_once_fills_and_hits` in
   `crates/pressagio-edge/tests/named_statements.rs` (the driver's message sequence with binary
   parameters and per-column result formats: misses after a hit fill, then hit, results equal
-  direct; after a column changes type, the re-created statement's answer is not cached, which
-  fails if the catalog condition is dropped).
+  direct).
+
+## Result type of a statement the Edge re-creates
+
+- Problem: a statement the client prepares in a group answered from the cache exists only in
+  the Edge; the hidden prefix creates it on the server when a later group needs it there. If a
+  DDL changed the type of a selected column in between, that copy has the new result type, and
+  the client, which does not describe the statement again, received the new type's values under
+  the `RowDescription` it was given. PostgreSQL directly fails every `Bind` (and statement
+  `Describe`) of a prepared statement whose result type changed (`ERROR 0A000 cached plan must
+  not change result type`, routine `RevalidateCachedQuery`), until the statement is closed or the
+  type changes back; a failed transaction stays failed. pgjdbc relies on that error: on that
+  routine it re-prepares and, outside a transaction, retries transparently. The same divergence
+  existed on hits: a statement prepared before the change (held by the server, or only by the
+  Edge) could hit an entry filled after the change by another session.
+- Impact: protocol divergence (values under the wrong column types; a binary-format client
+  misdecodes them). Not a stale read: the values are current.
+- Decision: the result type of a client statement is the row type (column count, names, type
+  OIDs and type modifiers: what PostgreSQL compares; format codes belong to each `Bind`) of the
+  description recorded for it: the server's, or the cache entry's that answered the group that
+  prepared it. Before a group that binds or describes such a statement goes to the server
+  (a fill or a forward), the Edge re-creates it on its own (`Parse` + statement `Describe` +
+  `Flush`, no `Sync`, so an open pipeline segment stays open) and compares. Same row type: the
+  statement is the server's from then on, and the group proceeds (a fill's group with nothing
+  before that statement fills as before; otherwise the group is forwarded, split at that
+  statement). Changed: the client gets PostgreSQL's error in place of the response to that
+  message (a statement `Describe` sends the server's `ParameterDescription` first), the copy is
+  closed again, the server is brought to PostgreSQL's state (a hidden `Bind` of a statement that
+  does not exist fails the implicit transaction or the explicit one; a lazy `BEGIN` opens the real
+  transaction and fails it), and the client's messages up to its `Sync` are skipped. Every later
+  use is checked again, so it fails until the client closes the statement, and works again if the
+  type changes back, as on PostgreSQL. A re-creation the server refuses (the statement no longer
+  analyzes) is reported with the server's error the same way. On hits, an entry answers a group
+  that binds a statement it does not parse only if the entry's row description (stored with the
+  entry: the one its fill was checked against) has the statement's row type; otherwise the read
+  goes to the server (`miss_result_type`), where the held statement fails or the check runs. The
+  refresh-ahead never replays on a session whose statement would need that check. Nothing of a
+  failing execution is cached: no fill is made. The serve and fill rules are unchanged: the
+  freshness of what is served is the same, only the hits that PostgreSQL would answer with an
+  error are refused.
+- Cost: one extra round trip the first time a statement prepared on a hit goes to the server
+  (once per statement and connection); none on hits.
+- Not covered: the copy is created under the current catalog, so parameter types the client
+  left unspecified (`0`) are inferred again, while PostgreSQL keeps those of the original `Parse`;
+  the error's source line is PostgreSQL 18's; a statement that no longer analyzes, when
+  described, gets the error without the `ParameterDescription` PostgreSQL sends first.
+- Guarded by: `statement_prepared_before_a_result_type_change_fails_as_on_postgres` in
+  `crates/pressagio-edge/tests/named_statements.rs` (a statement prepared on a hit and one held
+  by the server, a selected column changed with `ALTER TABLE … TYPE`: every execution fails with
+  the error PostgreSQL gives directly, also inside a transaction, which stays failed, and on a hit
+  of an entry with the new type; statement `Describe` gets the same messages; nothing is cached or
+  served; re-prepared, the statement returns what PostgreSQL returns); counters
+  `result_type_checks`, `result_type_changed`, `miss_result_type`.
+
+## An error inside a lazy BEGIN
+
+- Problem: inside a lazy `BEGIN` the Edge sends a cacheable read that misses to the server
+  outside any transaction. When the server answered it with an error (for example the `0A000`
+  of a statement it holds whose result type changed), the Edge still reported the transaction as
+  open (`ReadyForQuery` `T`), while on PostgreSQL the error fails it (`E`, and every statement
+  gets `25P02` until `ROLLBACK`). pgjdbc, seeing `T`, retried inside the transaction.
+- Impact: protocol divergence: statements after the error ran in a transaction PostgreSQL would
+  have failed.
+- Decision: after an error in a fill made inside a lazy `BEGIN` (or an error the Edge raises
+  there, see the previous entry), the Edge opens the real transaction and fails it (hidden
+  `BEGIN` and a `Bind` that the server refuses, then `Sync`); the client gets `E`, and the
+  session continues as on PostgreSQL.
+- Guarded by: `statement_prepared_before_a_result_type_change_fails_as_on_postgres` (the
+  statement held by the server, executed inside `BEGIN`: `E`, then `25P02`, as directly); counter
+  `lazy_opened`.
+
+## Lone Sync answered by the Edge
+
+- Problem: pgjdbc with `prepareThreshold=-1` sends a `Sync` alone before each execution. The
+  Edge forwarded it like any group: one round trip to PostgreSQL per execution, for a
+  `ReadyForQuery` whose only content is the transaction status.
+- Impact: cost only (one round trip per execution, also for executions served from the cache).
+- Decision: a group that is only `Sync` is answered by the Edge with `ReadyForQuery` of the
+  session's virtual transaction status when nothing of the session is on the server: no pipeline
+  segment open, no response owed, no error to clear, and no real transaction (status `I`; inside
+  a lazy `BEGIN` the answer is `T`, as PostgreSQL would answer inside that `BEGIN`). On the
+  server such a `Sync` changes nothing: no command is in progress, so there is nothing to commit
+  or roll back. Otherwise it goes to the server as before (an open segment, an error, a real or
+  failed transaction). Like a cache hit, it does not reach the server's idle timers.
+- Guarded by: `lone_sync_is_answered_without_the_server_when_nothing_is_pending` in
+  `crates/pressagio-edge/tests/named_statements.rs` (idle and lazy-`BEGIN` `Sync` get the same
+  `ReadyForQuery` as directly with no message at the Gate; inside a real or a failed transaction,
+  after an open pipeline segment and after an error in one they go to the server); counter
+  `lone_sync_local`.
 
 ## Not issues
 
