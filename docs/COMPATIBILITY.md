@@ -52,6 +52,13 @@ A `SELECT` is cacheable when every rule below holds. Anything else is forwarded 
 - Filters that add no tokens (`OR`, `NOT`, `<>`, `NOT IN`, `IS NULL`) must still have
   canonical values. Date and time literals must be absolute: `now`, `today` and the like are
   refused.
+- Result columns have types whose text form depends only on reported parameters: `bool`,
+  integers, `numeric`, `text`, `varchar`, `character(n)`, `uuid`, `date`, `timestamp`, `timestamptz`,
+  `json`, `jsonb`; `float4`, `float8` and `bytea` only in binary format.
+- Literal values work like parameters: with the simple query protocol (`psql`, sysbench
+  `--db-ps-mode=disable`), statements that differ only in their constants share one `ANALYZE` (their
+  literal shape) and each literal statement is its own cache entry
+  ([design decision](DESIGN-DECISIONS.md#literal-statements-share-the-analysis-of-their-shape)).
 
 Three mutations (`crates/pressagio-model/tests/mutations.rs`,
 `pressagio_sql::footprint_check`) each break one token rule (cover without its upper bound, `IN`

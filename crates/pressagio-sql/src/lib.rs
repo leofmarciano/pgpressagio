@@ -438,9 +438,51 @@ fn classify_node(node: &N, guards: &mut Vec<usize>) -> Class {
     }
 }
 
+/// The statement with its literal constants replaced by parameters (`$n`, numbered after any
+/// parameter it already has), or `None` when it has no constant or does not parse. Statements
+/// that differ only in their constants have the same shape, and the same tables: the Edge
+/// resolves a literal statement's relations (`ANALYZE`) through its shape, once for every
+/// literal value, as it does for a prepared statement and all its parameter values. The cache
+/// key and the tokens still come from the statement itself.
+pub fn literal_shape(sql: &str) -> Option<String> {
+    let shape = pg_query::normalize(sql).ok()?;
+    (shape != sql).then_some(shape)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn literal_shapes() {
+        let shape = |q: &str| literal_shape(q);
+        assert_eq!(
+            shape("SELECT c FROM sbtest1 WHERE id=5032").as_deref(),
+            Some("SELECT c FROM sbtest1 WHERE id=$1")
+        );
+        // Two statements that differ only in their constants share a shape.
+        assert_eq!(
+            shape("SELECT c FROM sbtest1 WHERE id BETWEEN 1 AND 100 ORDER BY c"),
+            shape("SELECT c FROM sbtest1 WHERE id BETWEEN 7 AND 9 ORDER BY c"),
+        );
+        // Parameters already present keep their numbers; new ones come after them.
+        assert_eq!(
+            shape("SELECT c FROM t WHERE id = $1 AND k = 7").as_deref(),
+            Some("SELECT c FROM t WHERE id = $1 AND k = $2")
+        );
+        // An ordinal `ORDER BY` is not a constant.
+        assert_eq!(
+            shape("SELECT a FROM t WHERE s = 'x' ORDER BY 1").as_deref(),
+            Some("SELECT a FROM t WHERE s = $1 ORDER BY 1")
+        );
+        assert_eq!(shape("SELECT c FROM t WHERE id = $1"), None);
+        assert_eq!(shape("SELECT c FROM t WHERE"), None);
+        // Same tables as the statement itself.
+        let q = "SELECT a.c FROM s.t a JOIN u ON u.id = a.id WHERE a.k = 3 AND u.s = 'v'";
+        let tables = |q: &str| recognize(q).map(|r| r.tables);
+        assert_eq!(tables(&shape(q).unwrap()), tables(q));
+        assert!(tables(q).is_some());
+    }
 
     fn one(sql: &str) -> Class {
         let v = classify(sql);

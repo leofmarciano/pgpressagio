@@ -348,6 +348,39 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
 - Guarded by: `cheapest_lead_weighs_writes_against_reads` and `slack_quantile_is_the_lower_tail`
   in `crates/pressagio-gate/src/state.rs`.
 
+## Literal statements share the analysis of their shape
+
+- Problem: the Edge resolved a cacheable query's relations (`ANALYZE` through the Gate: relation
+  kinds, row-level security, partitions, the generic plan's nodes, tracked columns, classes) once
+  per statement text. A prepared statement has one text for all its parameter values, but the
+  simple query protocol sends the values as literals (`psql`, sysbench `--db-ps-mode=disable`,
+  many drivers): every literal value was a new text and a new `ANALYZE`, several queries on the
+  Gate's single control connection, one at a time. Separately, `character(n)` result columns
+  (sysbench `c`, `pad`) were not in the list of result types whose text form depends only on
+  reported parameters, so their fills were all rejected.
+- Impact: cost only. Measured on Aurora PostgreSQL 17 with sysbench `oltp_read_only`: 120 548 of
+  123 191 cold misses had their fill rejected, and the miss path ran at ~2 ms per miss, serialized
+  across all sessions (~520 QPS at 1 to 32 threads; 9 165 QPS with prepared statements).
+- Decision: the Edge analyzes a statement with constants through its literal shape
+  (`pressagio_sql::literal_shape`: the libpg_query normalization, every constant replaced by a
+  `$n` parameter), shared by every statement that differs only in its constants, exactly as a
+  prepared statement's text is analyzed once for all its parameter values. The shape must
+  recognize as a cacheable query with the same tables as the statement; a shape the Gate cannot
+  analyze (an untyped `$n` in the target list, `date $1`) falls back to the statement itself.
+  Only the analysis is shared: the cache key and the tokens `T(q)` are still computed from the
+  statement with its literal values, and the serve and fill rules are unchanged. What the shape's
+  generic plan validates is what the prepared path validates for any parameter values: custom
+  plans for particular values read the same relations or fewer (partition pruning) and are not
+  re-checked on that path either. Sessions that miss the same statement at once share one
+  `ANALYZE` request (single flight per catalog, search path and text). `bpchar` (1042) joins the
+  result types: its text and binary forms are the stored characters in the client encoding, like
+  `text` and `varchar`.
+- Guarded by: `literal_shapes` in `crates/pressagio-sql/src/lib.rs` (shapes keep tables and
+  ordinals); `simple_protocol_literal_reads_fill_and_hit` in
+  `crates/pressagio-edge/tests/simple_protocol.rs` (simple-protocol literal reads fill, share one
+  analysis per shape, hit, and see a write through the Gate); counters `fill_rejected_<reason>`,
+  `analyze_by_shape` and `analyze_shape_failed` on the Edge's metrics endpoint.
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.

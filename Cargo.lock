@@ -1911,6 +1911,7 @@ dependencies = [
  "quick_cache",
  "sha2",
  "tokio",
+ "tokio-postgres",
 ]
 
 [[package]]

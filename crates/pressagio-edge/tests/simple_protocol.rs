@@ -1,0 +1,214 @@
+//! Reads sent with the simple query protocol and literal values (what `psql`, sysbench with
+//! `--db-ps-mode=disable` and many drivers send) fill the cache and are then served from it,
+//! like prepared statements: statements that differ only in their literals share one `ANALYZE`
+//! (their literal shape), `character(n)` results are cacheable, and a write is seen by the next
+//! read. Needs a PostgreSQL with `sql/install.sql`:
+//! `PRESSAGIO_TEST_PG="host=127.0.0.1 port=55432 user=postgres password=pressagio dbname=bench"`
+//! (skipped when unset), and the `pressagio-gate` binary next to `pressagio-edge` (built by
+//! `cargo test --workspace`; skipped otherwise).
+
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::path::Path;
+use std::process::{Child, Command, Stdio};
+use std::time::Duration;
+
+use tokio_postgres::{NoTls, SimpleQueryMessage};
+
+struct Kill(Child);
+impl Drop for Kill {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
+fn free_port() -> u16 {
+    TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port()
+}
+
+fn param(url: &str, key: &str) -> Option<String> {
+    url.split_whitespace()
+        .find_map(|kv| kv.strip_prefix(&format!("{key}=")).map(str::to_string))
+}
+
+/// One counter of the Edge's metrics endpoint.
+fn metric(port: u16, name: &str) -> u64 {
+    let Ok(mut s) = TcpStream::connect(("127.0.0.1", port)) else {
+        return 0;
+    };
+    let _ = s.write_all(b"GET /metrics HTTP/1.0\r\nHost: localhost\r\n\r\n");
+    let mut body = String::new();
+    let _ = s.read_to_string(&mut body);
+    body.lines()
+        .find_map(|l| l.strip_prefix(&format!("pressagio_edge_{name} ")))
+        .and_then(|v| v.trim().parse().ok())
+        .unwrap_or(0)
+}
+
+/// The rows of a simple-protocol query, as text.
+async fn rows(c: &tokio_postgres::Client, sql: &str) -> Vec<Vec<Option<String>>> {
+    c.simple_query(sql)
+        .await
+        .unwrap_or_else(|e| panic!("{sql}: {e}"))
+        .into_iter()
+        .filter_map(|m| match m {
+            SimpleQueryMessage::Row(r) => {
+                Some((0..r.len()).map(|i| r.get(i).map(str::to_string)).collect())
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+async fn connect(url: &str) -> tokio_postgres::Client {
+    for _ in 0..200 {
+        if let Ok((c, conn)) = tokio_postgres::connect(url, NoTls).await {
+            tokio::spawn(conn);
+            return c;
+        }
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+    panic!("cannot connect to {url}");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn simple_protocol_literal_reads_fill_and_hit() {
+    let Ok(pg) = std::env::var("PRESSAGIO_TEST_PG") else {
+        eprintln!("PRESSAGIO_TEST_PG not set: skipped");
+        return;
+    };
+    let edge_bin = Path::new(env!("CARGO_BIN_EXE_pressagio-edge"));
+    let gate_bin = edge_bin.with_file_name("pressagio-gate");
+    if !gate_bin.exists() {
+        eprintln!("{} not built: skipped", gate_bin.display());
+        return;
+    }
+    let host = param(&pg, "host").unwrap_or("127.0.0.1".into());
+    let port = param(&pg, "port").unwrap_or("5432".into());
+    let (gp, sp, gmp, ep, emp) = (
+        free_port(),
+        free_port(),
+        free_port(),
+        free_port(),
+        free_port(),
+    );
+    let _gate = Kill(
+        Command::new(&gate_bin)
+            .env("PRESSAGIO_UPSTREAM", format!("{host}:{port}"))
+            .env("PRESSAGIO_CONTROL_URL", &pg)
+            .env("PRESSAGIO_GATE_LISTEN", format!("127.0.0.1:{gp}"))
+            .env("PRESSAGIO_STREAM_LISTEN", format!("127.0.0.1:{sp}"))
+            .env("PRESSAGIO_GATE_METRICS", format!("127.0.0.1:{gmp}"))
+            .env("PRESSAGIO_LEASE_MS", "200")
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("gate binary"),
+    );
+    let with_port = |p: u16| {
+        pg.replace(&format!("port={port}"), &format!("port={p}"))
+            .replace(&format!("host={host}"), "host=127.0.0.1")
+    };
+    // DDL and tracked writes only go through the Gate.
+    let admin = connect(&with_port(gp)).await;
+    admin
+        .batch_execute(
+            "DROP TABLE IF EXISTS prs_test_simple; \
+             CREATE TABLE prs_test_simple (id int PRIMARY KEY, k int NOT NULL, c char(12) NOT NULL); \
+             INSERT INTO prs_test_simple SELECT g, g % 7, 'row-' || g FROM generate_series(1, 200) g; \
+             SELECT pressagio.track('prs_test_simple')",
+        )
+        .await
+        .unwrap();
+    let _edge = Kill(
+        Command::new(edge_bin)
+            .env("PRESSAGIO_GATE", format!("127.0.0.1:{gp}"))
+            .env("PRESSAGIO_STREAM", format!("127.0.0.1:{sp}"))
+            .env("PRESSAGIO_EDGE_LISTEN", format!("127.0.0.1:{ep}"))
+            .env("PRESSAGIO_EDGE_METRICS", format!("127.0.0.1:{emp}"))
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .expect("edge binary"),
+    );
+    let mut tries = 0;
+    while metric(emp, "subscribed") != 1 {
+        tries += 1;
+        assert!(tries < 200, "the Edge never subscribed");
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+    let edge = connect(&with_port(ep)).await;
+    let (direct, dconn) = tokio_postgres::connect(&pg, NoTls).await.unwrap();
+    tokio::spawn(dconn);
+
+    // Three shapes, many literal values each (the sysbench read-only statements).
+    let mut queries = Vec::new();
+    for id in [3, 17, 42, 99, 150] {
+        queries.push(format!("SELECT c FROM prs_test_simple WHERE id={id}"));
+    }
+    for (a, b) in [(1, 10), (20, 29), (100, 140)] {
+        queries.push(format!(
+            "SELECT c FROM prs_test_simple WHERE id BETWEEN {a} AND {b} ORDER BY c"
+        ));
+        queries.push(format!(
+            "SELECT SUM(k) FROM prs_test_simple WHERE id BETWEEN {a} AND {b}"
+        ));
+    }
+    let analyses_before = metric(emp, "analyze_requests");
+    for q in &queries {
+        assert_eq!(rows(&edge, q).await, rows(&direct, q).await, "{q}");
+    }
+    assert_eq!(
+        metric(emp, "fill_rejected"),
+        0,
+        "a literal read was not cached"
+    );
+    assert_eq!(metric(emp, "not_cacheable"), 0);
+    assert!(
+        metric(emp, "fills") >= queries.len() as u64,
+        "every literal read fills"
+    );
+    // One analysis per shape, not per literal statement.
+    assert!(
+        metric(emp, "analyze_requests") - analyses_before <= 3,
+        "{} analyses for 3 shapes",
+        metric(emp, "analyze_requests") - analyses_before
+    );
+    assert!(metric(emp, "analyze_by_shape") >= queries.len() as u64);
+
+    // Read again: each one is served from the cache (it may wait for the stream first).
+    for q in &queries {
+        let before = metric(emp, "hits");
+        let mut tries = 0;
+        loop {
+            assert_eq!(rows(&edge, q).await, rows(&direct, q).await, "{q}");
+            if metric(emp, "hits") > before {
+                break;
+            }
+            tries += 1;
+            assert!(tries < 500, "never served from the cache: {q}");
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+    }
+
+    // A write through the Gate is seen by the next read through the Edge.
+    admin
+        .batch_execute("UPDATE prs_test_simple SET c = 'changed' WHERE id = 42")
+        .await
+        .unwrap();
+    let q = "SELECT c FROM prs_test_simple WHERE id=42";
+    assert_eq!(
+        rows(&edge, q).await,
+        vec![vec![Some("changed     ".to_string())]]
+    );
+
+    admin
+        .batch_execute("DROP TABLE prs_test_simple")
+        .await
+        .unwrap();
+}

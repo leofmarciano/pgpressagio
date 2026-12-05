@@ -89,12 +89,22 @@ pub const COUNTERS: &[&str] = &[
     "miss_coalesced",
     "miss_queued",
     "fill_rejected",
+    "fill_rejected_no_ticket",
+    "fill_rejected_catalog",
+    "fill_rejected_error",
+    "fill_rejected_reply",
+    "fill_rejected_types",
+    "fill_rejected_too_large",
+    "fill_rejected_classes",
+    "fill_rejected_ticket_stale",
     "not_cacheable",
     "forwarded",
     "lazy_begin",
     "lazy_end_local",
     "lazy_opened",
     "analyze_requests",
+    "analyze_by_shape",
+    "analyze_shape_failed",
     "probes",
     "opaque_sessions",
     "resyncs",
@@ -142,6 +152,9 @@ type FastMap<K, V> = HashMap<K, V, foldhash::fast::RandomState>;
 
 /// `(catalog version when asked, ANALYZE answer)`.
 type AnalysisMemo = (u64, Result<Arc<Vec<Relation>>, String>);
+
+/// One `ANALYZE` in flight: its answer, set once.
+type AnalysisFlight = tokio::sync::OnceCell<Result<Arc<Vec<Relation>>, String>>;
 
 /// Where the answer to a pending `ANALYZE` goes.
 type AnalysisReply = oneshot::Sender<Result<Vec<Relation>, String>>;
@@ -205,6 +218,8 @@ pub struct EdgeState {
     /// By search path, then by query (looked up without building a key).
     analysis: Mutex<FastMap<String, FastMap<String, AnalysisMemo>>>,
     pending_analysis: Mutex<HashMap<u64, AnalysisReply>>,
+    /// `ANALYZE` requests in flight, shared by the sessions that need the same answer.
+    analysis_flights: Mutex<FastMap<(u64, String, String), Arc<AnalysisFlight>>>,
     next_id: AtomicU64,
     out: Mutex<Option<mpsc::UnboundedSender<Vec<u8>>>>,
     /// The writers of the live upstreams of the subscription (pings go round robin).
@@ -413,6 +428,7 @@ impl EdgeState {
             cache: quick_cache::sync::Cache::with_weighter(100_000, cap, Weighter),
             analysis: Mutex::new(FastMap::default()),
             pending_analysis: Mutex::new(HashMap::new()),
+            analysis_flights: Mutex::new(FastMap::default()),
             next_id: AtomicU64::new(1),
             out: Mutex::new(None),
             up_writers: Mutex::new(None),
@@ -954,9 +970,35 @@ impl EdgeState {
         c
     }
 
-    /// `ANALYZE`, memoized per (query, search_path); a result is only used
-    /// while its catalog is current.
+    /// `ANALYZE` of a cacheable query: through its literal shape
+    /// ([`pressagio_sql::literal_shape`]) when it has constants, so that statements that differ
+    /// only in their literal values (the simple protocol) share one analysis, exactly as the
+    /// executions of a prepared statement share the analysis of its `$n` text. The shape must
+    /// name the same tables; a shape the Gate cannot analyze (an untyped parameter, say) falls
+    /// back to the statement itself.
     pub async fn analyze(
+        &self,
+        sql: &str,
+        search_path: &str,
+    ) -> Result<Arc<Vec<Relation>>, String> {
+        if let Some(shape) = pressagio_sql::literal_shape(sql)
+            && let (Some(s), Some(q)) = (self.cacheable(&shape), self.cacheable(sql))
+            && s.tables == q.tables
+        {
+            match self.analyze_exact(&shape, search_path).await {
+                Ok(r) => {
+                    self.counters.inc("analyze_by_shape");
+                    return Ok(r);
+                }
+                Err(_) => self.counters.inc("analyze_shape_failed"),
+            }
+        }
+        self.analyze_exact(sql, search_path).await
+    }
+
+    /// `ANALYZE` of exactly `sql`, memoized per (query, search_path); a result is only used
+    /// while its catalog is current.
+    async fn analyze_exact(
         &self,
         sql: &str,
         search_path: &str,
@@ -985,6 +1027,35 @@ impl EdgeState {
         {
             return r.clone();
         }
+        // One request per (catalog, search path, query) at a time: the sessions that miss the
+        // same statement together wait for the first one's answer instead of queueing as many
+        // analyses at the Gate.
+        let key = (asked_at, search_path.to_string(), sql.to_string());
+        let flight = self
+            .analysis_flights
+            .lock()
+            .expect("flights")
+            .entry(key.clone())
+            .or_default()
+            .clone();
+        let r = flight
+            .get_or_init(|| self.request_analysis(sql, search_path, asked_at))
+            .await
+            .clone();
+        let mut flights = self.analysis_flights.lock().expect("flights");
+        if flights.get(&key).is_some_and(|f| Arc::ptr_eq(f, &flight)) {
+            flights.remove(&key);
+        }
+        r
+    }
+
+    /// Send one `ANALYZE` to the Gate and remember its answer (transport failures excepted).
+    async fn request_analysis(
+        &self,
+        sql: &str,
+        search_path: &str,
+        asked_at: u64,
+    ) -> Result<Arc<Vec<Relation>>, String> {
         self.counters.inc("analyze_requests");
         let id = self.next_id.fetch_add(1, Ordering::Relaxed);
         let (tx, rx) = oneshot::channel();

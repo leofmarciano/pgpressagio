@@ -209,7 +209,8 @@ pub fn output_types_ok(types: &[u32], formats: &[i16]) -> bool {
             fs => fs.get(i).copied().unwrap_or(0),
         };
         match t {
-            16 | 20 | 21 | 23 | 25 | 1043 | 2950 | 1700 | 1082 | 1114 | 1184 | 114 | 3802 => true,
+            16 | 20 | 21 | 23 | 25 | 1042 | 1043 | 2950 | 1700 | 1082 | 1114 | 1184 | 114
+            | 3802 => true,
             700 | 701 | 17 => fmt == 1,
             _ => false,
         }
@@ -1801,11 +1802,11 @@ impl Session {
         let fill_start = self.st.clock.read().raw;
         // The ticket (applied_through) must be read before the query is sent.
         let Some(ticket) = self.st.begin_fill() else {
-            self.st.counters.inc("fill_rejected");
+            self.reject_fill("fill_rejected_no_ticket");
             return self.forward(g).await;
         };
         if rels.iter().any(|r| r.catalog != ticket.catalog) {
-            self.st.counters.inc("fill_rejected");
+            self.reject_fill("fill_rejected_catalog");
             return self.forward(g).await;
         }
         let replay = self.replay_of(&g);
@@ -1845,14 +1846,19 @@ impl Session {
             .and_then(row_desc_types)
             .is_some_and(|t| output_types_ok(&t, &c.result_formats));
         let _ = c.has_describe;
-        if prefix_failed
-            || o.error.is_some()
-            || o.uncacheable
-            || o.status != b'I'
-            || !types_ok
-            || o.recorded.len() > self.st.cfg.max_entry
-        {
-            self.st.counters.inc("fill_rejected");
+        let reply_rejected = if prefix_failed || o.error.is_some() {
+            Some("fill_rejected_error")
+        } else if o.uncacheable || o.status != b'I' {
+            Some("fill_rejected_reply")
+        } else if !types_ok {
+            Some("fill_rejected_types")
+        } else if o.recorded.len() > self.st.cfg.max_entry {
+            Some("fill_rejected_too_large")
+        } else {
+            None
+        };
+        if let Some(why) = reply_rejected {
+            self.reject_fill(why);
             self.draft_unverifiable(o.error.is_some() || prefix_failed);
             return Ok(());
         }
@@ -1860,7 +1866,7 @@ impl Session {
         // The entry depends on the class of every table it reads, from the
         // Gate's class map of the ticket's catalog (checked equal to the relations' above).
         let Some(classes) = relation_classes(&rels) else {
-            self.st.counters.inc("fill_rejected");
+            self.reject_fill("fill_rejected_classes");
             self.draft_unverifiable(false);
             return Ok(());
         };
@@ -1886,10 +1892,19 @@ impl Session {
                 );
             }
             None => {
-                self.st.counters.inc("fill_rejected");
+                self.reject_fill("fill_rejected_ticket_stale");
                 self.draft_unverifiable(false);
             }
         }
         Ok(())
+    }
+
+    /// A fill whose answer does not become an entry: the total and the reason.
+    fn reject_fill(&self, why: &'static str) {
+        self.st.counters.inc("fill_rejected");
+        self.st.counters.inc(why);
+        if self.st.debug {
+            eprintln!("pressagio-edge: {why}");
+        }
     }
 }
