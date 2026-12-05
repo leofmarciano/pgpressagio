@@ -503,6 +503,28 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   after an open pipeline segment and after an error in one they go to the server); counter
   `lone_sync_local`.
 
+## Class map load after a tracking change
+
+- Problem: the Gate loads the class map from `pressagio.tracked` in a poller (every 200 ms after
+  the catalog moves, and every 2 s). A changed map is installed with a catalog bump, so a table
+  tracked by a DDL transaction moves the catalog twice: at the DDL's resolution, then again at
+  the next poll. A fill whose `ANALYZE` answer and ticket fall on the two sides of the second bump
+  is rejected by the catalog check (`fill_rejected_catalog`), as it must be: its classes come
+  from another map than its ticket's. The poller also marked a load as done for the catalog read
+  *after* its query, so a tracking change resolved while the query ran was taken as loaded and
+  waited for the 2 s reload.
+- Impact: cost only. The map is constant per catalog either way; a fill rejected across the bump
+  is a miss, and a late map leaves the new table in class 0 on both the write and the read side
+  for up to 2 s. Tests that waited only for the Edge's subscription after tracking a table could
+  see one such rejection (`named_statement_described_once_fills_and_hits`, under CPU load).
+- Decision: a load counts for the catalog read before its query, so any tracking change resolved
+  during the query is loaded again at the next poll. The Gate reports
+  `pressagio_gate_class_map_current` (1: the map was loaded at the current catalog, no install is
+  pending) and the Edge `pressagio_edge_catalog`. The serve and fill rules are unchanged.
+- Guarded by: the Edge integration tests (`named_statements.rs`, `simple_protocol.rs`) wait for
+  that readiness (class map current, the Edge at the Gate's catalog, `applied_through ≥ floor`)
+  before their first read and assert that no fill is rejected.
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.

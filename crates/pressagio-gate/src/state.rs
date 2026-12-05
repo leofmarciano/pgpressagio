@@ -104,6 +104,9 @@ pub struct Gate {
     waiters: Mutex<HashMap<RegId, tokio::sync::oneshot::Sender<()>>>,
     /// `TABLE(R)` token → class of `R` (`pressagio.tracked.lead_class`).
     classes: Mutex<HashMap<Token, ClassId>>,
+    /// The catalog read before the class map was last loaded (`u64::MAX`: never): the map
+    /// holds every tracking change resolved before the catalog reached it.
+    class_map_catalog: AtomicU64,
     /// Fleet slack histogram of each lead class since its last tuning step.
     slack: Mutex<Vec<Vec<u64>>>,
     /// Per class: the next tuning step discards its samples (they straddle a lead change).
@@ -165,6 +168,7 @@ impl Gate {
             memo: Mutex::new(HashMap::default()),
             waiters: Mutex::new(HashMap::new()),
             classes: Mutex::new(HashMap::new()),
+            class_map_catalog: AtomicU64::new(u64::MAX),
             slack: Mutex::new(vec![
                 vec![0; pressagio_proto::SLACK_BUCKETS];
                 pressagio_core::MAX_CLASSES
@@ -550,6 +554,11 @@ impl Gate {
         self.seq.lock().expect("sequencer lock").catalog()
     }
 
+    /// The class map was loaded from `pressagio.tracked` after the catalog was read as `cat`.
+    pub fn class_map_loaded_at(&self, cat: u64) {
+        self.class_map_catalog.store(cat, Ordering::Release);
+    }
+
     pub fn must_change_epoch(&self) -> bool {
         self.seq
             .lock()
@@ -920,7 +929,14 @@ impl Gate {
             self.pending_count()
         ));
         s.push_str(&format!("pressagio_gate_epoch {}\n", self.epoch().0));
-        s.push_str(&format!("pressagio_gate_catalog {}\n", self.catalog()));
+        let catalog = self.catalog();
+        s.push_str(&format!("pressagio_gate_catalog {catalog}\n"));
+        // 1: the class map was loaded at the current catalog (no tracking change is waiting
+        // for the next load, which would install a new map with a catalog bump).
+        s.push_str(&format!(
+            "pressagio_gate_class_map_current {}\n",
+            (self.class_map_catalog.load(Ordering::Acquire) == catalog) as u8
+        ));
         for (i, l) in self.class_leads().iter().enumerate() {
             s.push_str(&format!("pressagio_gate_class_lead{{class=\"{i}\"}} {l}\n"));
             s.push_str(&format!(

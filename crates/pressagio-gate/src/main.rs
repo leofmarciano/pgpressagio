@@ -510,7 +510,9 @@ async fn main() {
 
     // Classes of the tracked tables (`pressagio.tracked.lead_class`), reloaded when the
     // catalog counter moves and every 2 s. Installing a different map bumps the catalog under
-    // the Sequencer lock, so the map is constant per catalog value.
+    // the Sequencer lock, so the map is constant per catalog value. A load counts for the
+    // catalog read before its query: a tracking change resolved while the query runs moves
+    // the catalog past it, and the next poll loads again.
     {
         let gate = gate.clone();
         let c = connect_retry(&gate.cfg.control_url).await;
@@ -524,7 +526,8 @@ async fn main() {
                     match control::tracked_classes(&c).await {
                         Ok(m) => {
                             gate.set_classes(m);
-                            seen = Some(gate.catalog());
+                            seen = Some(cat);
+                            gate.class_map_loaded_at(cat);
                         }
                         Err(e) => eprintln!("pressagio-gate: loading table classes: {e}"),
                     }

@@ -36,8 +36,8 @@ fn param(url: &str, key: &str) -> Option<String> {
         .find_map(|kv| kv.strip_prefix(&format!("{key}=")).map(str::to_string))
 }
 
-/// One counter of the Edge's metrics endpoint.
-fn metric(port: u16, name: &str) -> u64 {
+/// One counter of a metrics endpoint (`prefix`: `pressagio_edge` or `pressagio_gate`).
+fn counter(port: u16, prefix: &str, name: &str) -> u64 {
     let Ok(mut s) = TcpStream::connect(("127.0.0.1", port)) else {
         return 0;
     };
@@ -45,9 +45,61 @@ fn metric(port: u16, name: &str) -> u64 {
     let mut body = String::new();
     let _ = s.read_to_string(&mut body);
     body.lines()
-        .find_map(|l| l.strip_prefix(&format!("pressagio_edge_{name} ")))
+        .find_map(|l| l.strip_prefix(&format!("{prefix}_{name} ")))
         .and_then(|v| v.trim().parse().ok())
         .unwrap_or(0)
+}
+
+/// One counter of the Edge's metrics endpoint.
+fn metric(port: u16, name: &str) -> u64 {
+    counter(port, "pressagio_edge", name)
+}
+
+/// The Edge's fill rejections, by reason.
+fn rejections(edge_metrics: u16) -> String {
+    const REASONS: &[&str] = &[
+        "no_ticket",
+        "catalog",
+        "error",
+        "reply",
+        "types",
+        "types_unknown",
+        "too_large",
+        "classes",
+        "ticket_stale",
+    ];
+    REASONS
+        .iter()
+        .map(|r| {
+            format!(
+                "{r}={} ",
+                metric(edge_metrics, &format!("fill_rejected_{r}"))
+            )
+        })
+        .collect()
+}
+
+/// Wait until fills through the Edge become entries, and keep doing so while no DDL runs: the
+/// Gate's class map was loaded at its current catalog (a table the setup tracked is in it, and
+/// no load is pending that would install a new map with a catalog bump, failing the catalog
+/// check of the fills in flight), the Edge holds that catalog, and its `applied_through` has
+/// reached its floor (it takes fill tickets).
+async fn wait_fillable(gate_metrics: u16, edge_metrics: u16) {
+    let gate = |name| counter(gate_metrics, "pressagio_gate", name);
+    let mut tries = 0;
+    loop {
+        let catalog = gate("catalog");
+        if gate("class_map_current") == 1
+            && metric(edge_metrics, "catalog") == catalog
+            && metric(edge_metrics, "applied_through") >= metric(edge_metrics, "floor")
+            && gate("catalog") == catalog
+        {
+            return;
+        }
+        tries += 1;
+        assert!(tries < 1000, "the Edge never became able to fill");
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
 }
 
 /// The rows of a simple-protocol query, as text.
@@ -136,12 +188,7 @@ async fn simple_protocol_literal_reads_fill_and_hit() {
             .spawn()
             .expect("edge binary"),
     );
-    let mut tries = 0;
-    while metric(emp, "subscribed") != 1 {
-        tries += 1;
-        assert!(tries < 200, "the Edge never subscribed");
-        tokio::time::sleep(Duration::from_millis(50)).await;
-    }
+    wait_fillable(gmp, emp).await;
     let edge = connect(&with_port(ep)).await;
     let (direct, dconn) = tokio_postgres::connect(&pg, NoTls).await.unwrap();
     tokio::spawn(dconn);
@@ -166,7 +213,8 @@ async fn simple_protocol_literal_reads_fill_and_hit() {
     assert_eq!(
         metric(emp, "fill_rejected"),
         0,
-        "a literal read was not cached"
+        "a literal read was not cached: {}",
+        rejections(emp)
     );
     assert_eq!(metric(emp, "not_cacheable"), 0);
     assert!(

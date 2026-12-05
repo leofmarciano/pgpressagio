@@ -1111,7 +1111,7 @@ impl EdgeState {
         let mut s = self.counters.render("pressagio_edge");
         let c = self.core();
         s.push_str(&format!(
-            "pressagio_edge_fill_cost_ns {}\npressagio_edge_subscribed {}\npressagio_edge_epoch {}\npressagio_edge_closed {}\npressagio_edge_applied_through {}\npressagio_edge_floor {}\npressagio_edge_cache_entries {}\npressagio_edge_cache_bytes {}\n",
+            "pressagio_edge_fill_cost_ns {}\npressagio_edge_subscribed {}\npressagio_edge_epoch {}\npressagio_edge_catalog {}\npressagio_edge_closed {}\npressagio_edge_applied_through {}\npressagio_edge_floor {}\npressagio_edge_cache_entries {}\npressagio_edge_cache_bytes {}\n",
             self.miss_cost.load(Ordering::Relaxed),
             if self.is_pod() {
                 self.epoch_catalog().is_some() as u8
@@ -1119,6 +1119,7 @@ impl EdgeState {
                 c.subscribed() as u8
             },
             c.epoch().map_or(0, |e| e.0),
+            c.catalog().unwrap_or(0),
             c.closed().map_or(0, |t| t.0),
             c.applied_through().map_or(0, |t| t.0),
             c.floor().map_or(0, |t| t.0),

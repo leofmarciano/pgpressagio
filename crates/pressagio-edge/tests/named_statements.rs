@@ -69,6 +69,29 @@ fn metric(port: u16, name: &str) -> u64 {
     counter(port, "pressagio_edge", name)
 }
 
+/// Wait until fills through the Edge become entries, and keep doing so while no DDL runs: the
+/// Gate's class map was loaded at its current catalog (a table the setup tracked is in it, and
+/// no load is pending that would install a new map with a catalog bump, failing the catalog
+/// check of the fills in flight), the Edge holds that catalog, and its `applied_through` has
+/// reached its floor (it takes fill tickets).
+fn wait_fillable(gate_metrics: u16, edge_metrics: u16) {
+    let gate = |name| counter(gate_metrics, "pressagio_gate", name);
+    let mut tries = 0;
+    loop {
+        let catalog = gate("catalog");
+        if gate("class_map_current") == 1
+            && metric(edge_metrics, "catalog") == catalog
+            && metric(edge_metrics, "applied_through") >= metric(edge_metrics, "floor")
+            && gate("catalog") == catalog
+        {
+            return;
+        }
+        tries += 1;
+        assert!(tries < 1000, "the Edge never became able to fill");
+        std::thread::sleep(Duration::from_millis(10));
+    }
+}
+
 /// A frontend speaking the wire protocol message by message, as a driver does.
 struct Wire {
     s: TcpStream,
@@ -290,7 +313,7 @@ struct Stack {
 
 impl Stack {
     /// Start the Gate, run `setup` through it (DDL and tracked writes only go through the
-    /// Gate), then the Edge, and wait until it is subscribed. `None`: skipped.
+    /// Gate), then the Edge, and wait until it can fill. `None`: skipped.
     fn start(setup: &str) -> Option<Stack> {
         let Ok(pg) = std::env::var("PRESSAGIO_TEST_PG") else {
             eprintln!("PRESSAGIO_TEST_PG not set: skipped");
@@ -340,12 +363,7 @@ impl Stack {
                 .spawn()
                 .expect("edge binary"),
         );
-        let mut tries = 0;
-        while metric(emp, "subscribed") != 1 {
-            tries += 1;
-            assert!(tries < 200, "the Edge never subscribed");
-            std::thread::sleep(Duration::from_millis(50));
-        }
+        wait_fillable(gmp, emp);
         Some(Stack {
             _edge: edge,
             _gate: gate,
