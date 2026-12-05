@@ -1,0 +1,2 @@
+[13707.783852] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-63.scope,task=properties-fce6,pid=10136,uid=1000
+[13707.783918] Out of memory: Killed process 10136 (properties-fce6) total-vm:129735856kB, anon-rss:128263048kB, file-rss:1352kB, shmem-rss:0kB, UID:1000 pgtables:251284kB oom_score_adj:0

@@ -1,0 +1,43 @@
+{
+ "achieved_ops": 2000.0,
+ "checked_reads": 79237,
+ "conns": 32,
+ "dist": "zipf:0.99",
+ "dropped": 0,
+ "errors": 0,
+ "first_stale": null,
+ "future_reads": 0,
+ "keys": 100000,
+ "label": "read-latency rtt=2ms direct wr=0.01 zipf:0.99 L=12 run 1",
+ "mode": "prepared",
+ "proxy_metrics_delta": {},
+ "read_errors": 0,
+ "reads": {
+  "count": 59422,
+  "max_us": 2594.8,
+  "mean_us": 2157.6,
+  "p50_us": 2158.6,
+  "p90_us": 2175.0,
+  "p999_us": 2215.9,
+  "p99_us": 2197.5
+ },
+ "seconds": 30.0,
+ "stale_reads": 0,
+ "target_rate": 2000.0,
+ "timeouts": 0,
+ "ttl_ms": null,
+ "write_errors": 0,
+ "write_ratio": 0.01,
+ "writes": {
+  "count": 578,
+  "max_us": 3741.7,
+  "mean_us": 3238.4,
+  "p50_us": 3235.8,
+  "p90_us": 3301.4,
+  "p999_us": 3741.7,
+  "p99_us": 3399.7
+ },
+ "db_cpu_busy_pct": 2.1,
+ "db_xacts": 80527,
+ "exit": 0
+}

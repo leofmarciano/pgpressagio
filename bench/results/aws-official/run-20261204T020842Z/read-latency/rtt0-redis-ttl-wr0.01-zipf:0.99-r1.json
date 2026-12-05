@@ -1,0 +1,43 @@
+{
+ "achieved_ops": 2000.0,
+ "checked_reads": 79237,
+ "conns": 32,
+ "dist": "zipf:0.99",
+ "dropped": 0,
+ "errors": 0,
+ "first_stale": "key 5: read version 87 via host=172.31.39.230 port=5432 user=postgres password=pressagio dbname=base, but 88 was acknowledged before the read started",
+ "future_reads": 0,
+ "keys": 100000,
+ "label": "read-latency rtt=0ms redis-ttl wr=0.01 zipf:0.99 L=8 run 1",
+ "mode": "redis-cache-aside-ttl",
+ "proxy_metrics_delta": {},
+ "read_errors": 0,
+ "reads": {
+  "count": 59423,
+  "max_us": 7082.0,
+  "mean_us": 163.1,
+  "p50_us": 212.5,
+  "p90_us": 262.1,
+  "p999_us": 414.7,
+  "p99_us": 297.5
+ },
+ "seconds": 30.0,
+ "stale_reads": 5318,
+ "target_rate": 2000.0,
+ "timeouts": 0,
+ "ttl_ms": 1000,
+ "write_errors": 0,
+ "write_ratio": 0.01,
+ "writes": {
+  "count": 577,
+  "max_us": 2044.9,
+  "mean_us": 1252.7,
+  "p50_us": 1246.2,
+  "p90_us": 1308.7,
+  "p999_us": 2044.9,
+  "p99_us": 1639.4
+ },
+ "db_cpu_busy_pct": 4.6,
+ "db_xacts": 44383,
+ "exit": 1
+}

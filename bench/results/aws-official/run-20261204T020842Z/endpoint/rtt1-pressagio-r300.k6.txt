@@ -1,0 +1,22 @@
+
+     ✓ read 200
+     ✓ write 200
+
+     checks.........................: 100.00% 18000 out of 18000
+     data_received..................: 35 MB   583 kB/s
+     data_sent......................: 1.8 MB  29 kB/s
+     http_req_blocked...............: avg=7.65µs  min=1.59µs   med=2.72µs  p(90)=3.45µs  p(99)=390.84µs p(99.9)=446.78µs max=552.37µs
+     http_req_connecting............: avg=4.17µs  min=0s       med=0s      p(90)=0s      p(99)=351.65µs p(99.9)=401.71µs max=445.35µs
+     http_req_duration..............: avg=1.36ms  min=984.47µs med=1.16ms  p(90)=1.32ms  p(99)=5.16ms   p(99.9)=5.86ms   max=25.5ms  
+       { expected_response:true }...: avg=1.36ms  min=984.47µs med=1.16ms  p(90)=1.32ms  p(99)=5.16ms   p(99.9)=5.86ms   max=25.5ms  
+     http_req_failed................: 0.00%   0 out of 18000
+     http_req_receiving.............: avg=23.46µs min=11.05µs  med=22.94µs p(90)=28.2µs  p(99)=35.43µs  p(99.9)=47.97µs  max=275.49µs
+     http_req_sending...............: avg=12.69µs min=4.43µs   med=12.03µs p(90)=14.11µs p(99)=27.82µs  p(99.9)=46.35µs  max=180.01µs
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s      p(90)=0s      p(99)=0s       p(99.9)=0s       max=0s      
+     http_req_waiting...............: avg=1.32ms  min=944.05µs med=1.12ms  p(90)=1.28ms  p(99)=5.13ms   p(99.9)=5.82ms   max=25.43ms 
+     http_reqs......................: 18000   299.997455/s
+     iteration_duration.............: avg=1.44ms  min=1.05ms   med=1.24ms  p(90)=1.43ms  p(99)=5.28ms   p(99.9)=6.15ms   max=25.61ms 
+     iterations.....................: 18000   299.997455/s
+     vus............................: 1       min=0              max=4  
+     vus_max........................: 200     min=200            max=200
+

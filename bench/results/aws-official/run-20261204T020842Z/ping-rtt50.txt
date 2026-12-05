@@ -1,0 +1,6 @@
+PING 172.31.39.230 (172.31.39.230) 56(84) bytes of data.
+
+--- 172.31.39.230 ping statistics ---
+100 packets transmitted, 100 received, 0% packet loss, time 1191ms
+rtt min/avg/max/mdev = 50.117/50.134/50.179/0.009 ms, pipe 5
+
