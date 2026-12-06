@@ -102,6 +102,7 @@ preset_tests! {
     draft_bounded, draft_exhaustive => presets::draft();
     first_touch_bounded, first_touch_exhaustive => presets::first_touch();
     first_touch_exc_bounded, first_touch_exc_exhaustive => presets::first_touch_exc();
+    predicted_bounded, predicted_exhaustive => presets::predicted();
     far_edge_bounded, far_edge_exhaustive => presets::far_edge();
     refresh_bounded, refresh_exhaustive => presets::refresh();
 }

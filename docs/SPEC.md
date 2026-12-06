@@ -132,6 +132,12 @@ where to pay it (the read/write trade-off, section 4).
   outside the list): inject `BEGIN`, forward the command and the seal in the same send, follow
   the empty-footprint rule or the registered commit and hide from the client what was injected.
   Commands that require or forbid a transaction block pass through untouched.
+- **Predicted announcement** (autocommit writes, optional). Before sending an autocommit write,
+  the Gate may register any footprint `P` it predicts for it. At the seal it registers
+  `F \ P` (nothing if empty), waits for the release of both omens and resolves both after the
+  `COMMIT`. If `F` is empty it forwards the `COMMIT` at once and resolves `P` after it. On error
+  or rollback `P` is resolved like any omen of the transaction. Nothing depends on `P` being
+  right: a wrong prediction costs a spurious invalidation and the remainder's wait.
 - **Coarse path** — footprint `{ALL}`, wait for `RELEASE`, forward, report the end only at
   `ReadyForQuery`: `CALL`/`DO`, a message with transaction control in the middle, 2PC, a
   transaction with a `WITH HOLD` cursor, `RESET ALL`/`DISCARD` inside a transaction,

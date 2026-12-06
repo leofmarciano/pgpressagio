@@ -21,6 +21,7 @@ use tokio::net::tcp::{OwnedReadHalf, OwnedWriteHalf};
 use tokio::sync::mpsc;
 use tokio_postgres::Client;
 
+use crate::predict;
 use crate::state::{Classified, Gate, Reg};
 
 /// Name of the Gate's own portal, and of its one-flight statement: a statement outside
@@ -1184,9 +1185,9 @@ impl Session {
                 self.push_hidden(&[BEGIN_SQL, ARM_LOCAL_SQL], simple);
                 self.seg_wrapped = true;
                 self.seg_open = true;
-                self.wrapped(&g, &execs).await?;
+                self.wrapped(&g, &execs, true).await?;
             }
-            Plan::Wrapped => self.wrapped(&g, &execs).await?,
+            Plan::Wrapped => self.wrapped(&g, &execs, false).await?,
             Plan::Refuse(_) => unreachable!("handled above"),
         }
         if redo {
@@ -1384,33 +1385,82 @@ impl Session {
     /// An autocommit write. `BEGIN` (and the arm) went in front of the client's first group (a
     /// pipeline segment, or the whole group); with the client's `Sync`, the seal goes in the
     /// same flight. Then register, wait for the release, and `COMMIT` (hidden).
-    async fn wrapped(&mut self, g: &Group, execs: &[Class]) -> std::io::Result<()> {
+    async fn wrapped(&mut self, g: &Group, execs: &[Class], fresh: bool) -> std::io::Result<()> {
         if !g.ends_with_ready() {
             self.gate.counters.inc("wrapped_segments");
             return self.send_group(g, execs).await;
         }
         // From the first segment of a pipelined write, which ran its statements already.
         let t_start = self.wrap_started.take().unwrap_or_else(|| self.gate.now());
-        g.push_to(&mut self.up_w);
+        // A write the Gate can predict: its predicted footprint is registered while the
+        // statement runs (the registration and the flight proceed together).
+        let shape = if fresh && self.gate.cfg.predict {
+            self.predictable(g)
+        } else {
+            None
+        };
+        let predicted = shape.as_ref().and_then(|(st, vals, fmts)| {
+            self.gate
+                .predictor
+                .predict(st, &predict::params(vals, fmts))
+        });
+        let announce = {
+            let gate = self.gate.clone();
+            let owner = self.owner();
+            let view = self.view.clone();
+            let held = self.held_lanes.clone();
+            let p = predicted.clone();
+            async move {
+                let p = p?;
+                Some(if gate.lanes.get().is_some() {
+                    match view {
+                        Some(v) => gate.register_quorum(p, owner, None, &held, &v).await,
+                        None => Err(pressagio_core::sequencer::SeqError::LeaseExpired),
+                    }
+                } else {
+                    gate.register(p, owner, None).await
+                })
+            }
+        };
         let seal = self.hidden_sync(&[SEAL_SQL]);
-        self.push_up(&seal);
-        flush_reading(&mut self.up_w, &mut self.up_r).await?;
-        self.drain().await?;
-        // An error reported while draining (the client's or our BEGIN's) already reached the
-        // client.
-        let failed_before = self.seg_error;
-        let o = self
-            .relay(Mode::Forward {
-                hold_z: true,
-                record: false,
-            })
-            .await?;
-        let s = self.relay(Mode::Capture).await?;
+        let run = async {
+            g.push_to(&mut self.up_w);
+            self.push_up(&seal);
+            flush_reading(&mut self.up_w, &mut self.up_r).await?;
+            self.drain().await?;
+            // An error reported while draining (the client's or our BEGIN's) already reached
+            // the client.
+            let failed_before = self.seg_error;
+            let o = self
+                .relay(Mode::Forward {
+                    hold_z: true,
+                    record: false,
+                })
+                .await?;
+            let s = self.relay(Mode::Capture).await?;
+            Ok::<_, std::io::Error>((failed_before, o, s))
+        };
+        let (announced, ran) = tokio::join!(announce, run);
+        let early = match announced {
+            Some(Ok(r)) => {
+                self.live_regs.push(r);
+                Some(r)
+            }
+            Some(Err(_)) => {
+                self.gate.counters.inc("predict_skipped");
+                None
+            }
+            None => None,
+        };
+        let (failed_before, o, s) = ran?;
         if o.status == b'I' {
             // The client's group ended the transaction: nothing of it can have committed
             // without passing here (transaction statements are refused), but report loudly.
             self.gate.counters.inc("unexpected_commit");
             eprintln!("pressagio-gate: wrapped group left the transaction");
+            if let Some(r) = early {
+                self.resolve_when_gone(r);
+            }
             self.client.push(&ready(o.status));
             self.client.flush().await?;
             self.on_status(o.status);
@@ -1421,6 +1471,9 @@ impl Session {
             let r = self
                 .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
                 .await?;
+            if let Some(e) = early {
+                self.resolve(e);
+            }
             if !failed_before
                 && o.error.is_none()
                 && let Some(e) = s.error
@@ -1434,19 +1487,50 @@ impl Session {
             return Ok(());
         }
         let t_sealed = self.gate.now();
-        let fp = footprint(&s);
+        let mut fp = footprint(&s);
         let xid = s.rows.first().and_then(xid_of);
+        if let Some((st, vals, fmts)) = &shape {
+            let judged = early.and(predicted.as_deref());
+            let outcome =
+                self.gate
+                    .predictor
+                    .observe(st, &predict::params(vals, fmts), judged, &fp);
+            match outcome {
+                Some(predict::Outcome::Covered) => self.gate.counters.inc("predict_covered"),
+                Some(predict::Outcome::Partial) => self.gate.counters.inc("predict_partial"),
+                Some(predict::Outcome::Missed) => self.gate.counters.inc("predict_missed"),
+                None => {}
+            }
+        }
+        if early.is_some()
+            && let Some(p) = &predicted
+        {
+            // The predicted omen covers its tokens; register what it does not. A footprint
+            // with nothing left needs no other omen, and an empty one (nothing tracked was
+            // written) needs no wait at all.
+            if fp.is_empty() {
+                self.gate.counters.inc("commit_direct");
+                return self
+                    .commit_wrapped(Vec::new(), early, t_start, t_sealed)
+                    .await;
+            }
+            fp.retain(|t| !p.contains(t));
+        }
         let reg = if fp.is_empty() {
-            self.gate.counters.inc("commit_direct");
+            if early.is_none() {
+                self.gate.counters.inc("commit_direct");
+            }
             None
         } else {
-            self.gate.counters.inc("commit_registered");
             match self.register(fp, self.owner(), xid).await {
                 Ok(r) => Some(r),
                 Err(e) => {
                     let r = self
                         .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
                         .await?;
+                    if let Some(e) = early {
+                        self.resolve(e);
+                    }
                     self.client.push(&error_message(
                         "ERROR",
                         "57P03",
@@ -1459,23 +1543,43 @@ impl Session {
                 }
             }
         };
-        if let Some(r) = reg
-            && self.gate.await_release(r).await.is_err()
-        {
-            let o = self
-                .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
-                .await?;
-            self.resolve(r);
-            self.client.push(&error_message(
-                "ERROR",
-                "40001",
-                "pressagio: release not granted",
-            ));
-            self.client.push(&ready(o.status));
-            self.client.flush().await?;
-            self.on_status(o.status);
-            return Ok(());
+        let regs: Vec<Reg> = early.into_iter().chain(reg).collect();
+        if !regs.is_empty() {
+            self.gate.counters.inc("commit_registered");
         }
+        for r in &regs {
+            if self.gate.await_release(*r).await.is_err() {
+                let o = self
+                    .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
+                    .await?;
+                for r in &regs {
+                    self.resolve(*r);
+                }
+                self.client.push(&error_message(
+                    "ERROR",
+                    "40001",
+                    "pressagio: release not granted",
+                ));
+                self.client.push(&ready(o.status));
+                self.client.flush().await?;
+                self.on_status(o.status);
+                return Ok(());
+            }
+        }
+        self.commit_wrapped(regs, None, t_start, t_sealed).await
+    }
+
+    /// The `COMMIT` of an autocommit write, once every omen in `regs` is released; `idle` is an
+    /// omen that needs no release (its transaction wrote nothing tracked). All are resolved
+    /// after the commit.
+    async fn commit_wrapped(
+        &mut self,
+        regs: Vec<Reg>,
+        idle: Option<Reg>,
+        t_start: u64,
+        t_sealed: u64,
+    ) -> std::io::Result<()> {
+        let regs: Vec<Reg> = regs.into_iter().chain(idle).collect();
         let t_released = self.gate.now();
         let c = self
             .flight(&self.hidden_sync(&[COMMIT_SQL]), Mode::Hide)
@@ -1488,8 +1592,8 @@ impl Session {
                 let r = self
                     .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
                     .await?;
-                if let Some(reg) = reg {
-                    self.resolve(reg);
+                for r in regs {
+                    self.resolve(r);
                 }
                 if missing {
                     self.client.push(&own_missing_error());
@@ -1502,7 +1606,7 @@ impl Session {
                 Ok(())
             }
             Ok(c) => {
-                if let Some(r) = reg {
+                for r in regs {
                     self.resolve(r);
                 }
                 let t_end = self.gate.now();
@@ -1521,12 +1625,48 @@ impl Session {
                 Ok(())
             }
             Err(e) => {
-                if let Some(r) = reg {
+                for r in regs {
                     self.resolve_when_gone(r);
                 }
                 Err(e)
             }
         }
+    }
+
+    /// The statement and parameters of a group that runs one prepared statement once (one
+    /// `Bind`, one `Execute`), if the Gate knows the statement.
+    fn predictable(&self, g: &Group) -> Option<Predictable> {
+        let Group::Extended { msgs, .. } = g else {
+            return None;
+        };
+        let mut bind = None;
+        let mut executes = 0;
+        for m in msgs {
+            match m.tag {
+                b'B' => {
+                    if bind.is_some() {
+                        return None;
+                    }
+                    bind = Some(m);
+                }
+                b'E' => executes += 1,
+                _ => {}
+            }
+        }
+        if executes != 1 {
+            return None;
+        }
+        let Ok(Frontend::Bind {
+            statement,
+            params,
+            param_formats,
+            ..
+        }) = Frontend::decode(bind?)
+        else {
+            return None;
+        };
+        let st = self.stmts.get(&statement)?.predict.clone();
+        Some((st, params, param_formats))
     }
 
     /// The connection broke around a `COMMIT`; resolve only once the backend is gone.
@@ -1553,6 +1693,9 @@ impl Session {
         }
     }
 }
+
+/// A predictable write: its statement, its parameters and their format codes.
+type Predictable = (Arc<predict::Statement>, Vec<Option<Bytes>>, Vec<i16>);
 
 /// The transaction id (second column of the seal), `None` while none is assigned.
 fn xid_of(row: &Bytes) -> Option<u64> {

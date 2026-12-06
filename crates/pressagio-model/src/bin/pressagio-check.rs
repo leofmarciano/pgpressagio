@@ -28,6 +28,7 @@ fn preset(name: &str) -> Option<ModelCfg> {
         "draft" => presets::draft(),
         "first_touch" => presets::first_touch(),
         "first_touch_exc" => presets::first_touch_exc(),
+        "predicted" => presets::predicted(),
         "far_edge" => presets::far_edge(),
         "full" => presets::full(),
         _ => return None,

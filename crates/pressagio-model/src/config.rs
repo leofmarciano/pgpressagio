@@ -216,6 +216,9 @@ pub struct ModelCfg {
     /// First-touch announcement: a write transaction may register the footprint of its first
     /// statement before running the rest.
     pub first_touch: bool,
+    /// Predicted announcement (with `first_touch`): the early omen carries a predicted
+    /// footprint, any non-empty set of keys, right or wrong, instead of the first statement's.
+    pub predicted: bool,
     /// Far Edges with bounded wall clocks instead of pings.
     pub wall: Option<WallModel>,
     /// Case split of an exhaustive check (`None` = no split): the first epoch change begins at
@@ -274,6 +277,7 @@ impl ModelCfg {
             block_ahead: 2,
             draft: false,
             first_touch: false,
+            predicted: false,
             wall: None,
             epoch_begin_at: None,
             #[cfg(feature = "mutations")]
@@ -578,6 +582,17 @@ pub mod presets {
             reads_per_edge: 2,
             t_max: 8 * 5,
             ..ModelCfg::base("first_touch")
+        }
+    }
+
+    /// Predicted announcement: the Gate registers a predicted footprint before the write runs
+    /// (any set of keys: right, partial, larger or disjoint); the commit registers what it
+    /// does not cover and waits for both releases.
+    pub fn predicted() -> ModelCfg {
+        ModelCfg {
+            name: "predicted",
+            predicted: true,
+            ..first_touch()
         }
     }
 

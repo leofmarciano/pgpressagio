@@ -59,6 +59,10 @@ pub struct Config {
     /// First-touch announcement (`PRESSAGIO_FIRST_TOUCH`, default on): register the
     /// footprint of a transaction's first write statement when it completes.
     pub first_touch: bool,
+    /// Predicted announcement (`PRESSAGIO_PREDICT`, default on; off with the tripwire, which
+    /// matches commits to omens by transaction id): register an autocommit write's predicted
+    /// footprint before sending it.
+    pub predict: bool,
     /// Tripwire (`PRESSAGIO_TRIPWIRE`, default off; needs `wal_level = logical`): compare
     /// the commits decoded from a logical slot with the announced omens.
     pub tripwire: bool,
@@ -181,6 +185,8 @@ impl Config {
             },
             block_ahead: env_u64("PRESSAGIO_EXC_BLOCK_AHEAD", ticks(100_000)),
             first_touch: env("PRESSAGIO_FIRST_TOUCH", "on") == "on",
+            predict: env("PRESSAGIO_PREDICT", "on") == "on"
+                && env("PRESSAGIO_TRIPWIRE", "off") != "on",
             tripwire: env("PRESSAGIO_TRIPWIRE", "off") == "on",
             tripwire_period: Duration::from_millis(env_u64("PRESSAGIO_TRIPWIRE_MS", 100)),
             tripwire_slot: env("PRESSAGIO_TRIPWIRE_SLOT", "pressagio_tripwire"),
