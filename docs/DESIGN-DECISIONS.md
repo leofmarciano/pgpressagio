@@ -609,6 +609,48 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   (`a_sequencer_that_stops_reading_closes_the_link`, `a_release_after_the_resolution_is_dropped`,
   `a_reply_nobody_waits_for_is_resolved`).
 
+## Time bound from the latest ping only
+
+- Problem: the Edge's `U_E` was anchored on the latest answered ping. A ping answered late
+  (queueing at either end, a scheduler pause) gives a loose bound, `G` well above the Sequencer
+  clock at `s`, and it replaced an earlier, tighter one.
+- Impact: cost only. A looser `U_E` raises the read's `target`; reads wait or miss more often,
+  and the lead tuning, which measures the slack with each Edge's real `U_E`, raises the lead
+  every write of the class pays.
+- Decision: the Edge keeps the recent answered pings (at most 8) and `U_E` is the smallest of
+  their valid bounds. Each is an upper bound on its own, so the smallest is too. Bounds of
+  different pings grow at the same rate, so their order never changes; a ping at least as tight
+  as an older one replaces it, and what stays is tighter the older it is (it also expires first,
+  at `P_max`). With exact clocks, as in the model, a single anchor stays, as before.
+- Guarded by: unit tests `smallest_bound_of_recent_pings` and
+  `time_bound_upper_bounds_sequencer_clock` in `pressagio_core::time_bound`; the model, which
+  uses the same `TimeBound`.
+
+## Tick length
+
+- Problem: a write waits until `g ≥ k·τ`, and `k` is at least the next tick plus the lead, which
+  must cover the heartbeat period and `ε`. With `τ = h = 250 µs` that wait alone was about
+  0.6 ms of every registered write.
+- Impact: cost only; safety does not depend on `τ`, `h` or `L`.
+- Measured: local PostgreSQL 18, Gate and Edge on one machine, 1 000 ops/s, 20 % writes, Zipf
+  0.99 over 20 000 keys, automatic lead, two interleaved runs per value:
+
+  | `τ = h` | release wait (mean) | write p50 | Gate CPU, loaded / idle | Edge CPU idle | forced epoch change |
+  |---|---|---|---|---|---|
+  | 250 µs | 572–633 µs | 1.14–1.39 ms | 9 % / 9 % of a core | 4.5 % | every ~12 days |
+  | 100 µs | 197–239 µs | 0.78–0.85 ms | 15 % / 14 % | 5.1 % | every ~5 days |
+  | 50 µs | 132–134 µs | 0.84 ms | 25 % / 24 % | 9.1 % | every ~2.5 days |
+  | 25 µs | 87–96 µs | 0.80–0.82 ms | 48 % / — | — | every ~1.2 days |
+
+  At 25 µs the write p999 rose to 47–67 ms (the heartbeat thread competes for the CPU).
+- Decision: the default stays `τ = 250 µs`. Ticks are stored relative to the epoch start in 4
+  bytes (see [touch-table slot overflow](#touch-table-slot-overflow)), so a shorter tick brings
+  the forced epoch change, which drops every session through the Gate, proportionally closer.
+  Deployments where write latency matters more than that and the heartbeat CPU can set
+  `PRESSAGIO_TAU_US=100`. The settings counted in ticks (lead, maximum lead, exception block,
+  heartbeat period) default to durations, so changing `τ` alone keeps them the same in time.
+- Guarded by: `crates/pressagio-gate/src/config.rs` (defaults derived from `τ`).
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.

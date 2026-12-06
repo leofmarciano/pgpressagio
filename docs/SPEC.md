@@ -147,9 +147,10 @@ where to pay it (the read/write trade-off, section 4).
   Only then publishes `closed_c`/`closed`/`applied_through` of the next `HB`. `RES` changes
   nothing.
 - **Ping time bound.** Ping to the upper level: sent at local instant `s`, receives `G` (upper
-  bound of the Sequencer clock at that level). `U_E(t) = G + (t − s)(1 + ρ)`. No valid ping for
-  more than `P_max` (50 ms), or a jump between `CLOCK_BOOTTIME` and the clock in use ⇒
-  fenced: serves nothing locally.
+  bound of the Sequencer clock at that level). Each answered ping gives
+  `G + (t − s)(1 + ρ)`; `U_E(t)` is the smallest of these over the recent answered pings still
+  valid. No valid ping for more than `P_max` (50 ms), or a jump between `CLOCK_BOOTTIME` and the
+  clock in use ⇒ fenced: serves nothing locally.
 - **Serve rule.** Reads the local clock `t₀` after the request arrived;
   `target = tick(U_E(t₀))`. Serves `V` if and only if:
   1. not fenced, epoch and catalog match, and the session is clean;
@@ -246,7 +247,8 @@ Each theorem has a proof in `docs/PROOFS.md`, a property in the model checker an
   closed′ + 1) ≤ tick(g_h) + L_max`, because `g′ ≤ g_h`.
 - **Time bound.** `U_E(t) ≥ g(t)`. *Proof:* `G` bounds from above the Sequencer clock at some
   instant `≥ s`; by the clock-rate hypothesis it advances at most `(t − s)(1 + ρ)` since then;
-  induction over levels.
+  so each answered ping's bound holds on its own, and so does the smallest of them; induction
+  over levels.
 - **Entry invariant `I(e)`.** For every `W` that ever becomes visible with
   `F_W ∩ (T ∪ {ALL}) ≠ ∅`: `W ∈ S_V` or `k_W > c`, where `S_V = Vis(t_snap)` is the state that
   produced `V`.
