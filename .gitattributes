@@ -1,0 +1,14 @@
+# Normalize line endings: text files are stored with LF and checked out with LF everywhere.
+* text=auto eol=lf
+
+# Binary files are never converted.
+*.png binary
+*.gz binary
+*.tar.gz binary
+
+# Benchmark results are evidence, not source: keep them out of the language statistics.
+bench/results/** linguist-documentation
+
+# Generated lock files do not need a textual diff in reviews.
+Cargo.lock linguist-generated
+**/package-lock.json linguist-generated
