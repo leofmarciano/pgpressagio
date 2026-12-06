@@ -76,26 +76,41 @@ INSERT INTO pressagio.lane_config (version, members) VALUES (1, '{0,1,2}') ON CO
 INSERT INTO pressagio.lane_membership (seq, version, phase) VALUES (1, 1, 'stable')
     ON CONFLICT DO NOTHING;
 
+-- Token helpers. They run several times per written row, so they are built to be inlined by
+-- the planner into the trigger's expressions: plain SQL, every name schema-qualified (so they
+-- need no `SET search_path`, which would forbid inlining and cost a configuration save and
+-- restore per call), and STABLE (`convert_to` is STABLE; an IMMUTABLE function with a STABLE
+-- body is never inlined). They are left out of the `search_path` pinning at the end of this
+-- file for that reason; keep every name in their bodies qualified.
+
 -- 8 bytes of SHA-256, as 16 lowercase hex digits.
 CREATE OR REPLACE FUNCTION pressagio.token(preimage text) RETURNS text
-LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
-    SELECT encode(substr(sha256(convert_to(preimage, 'UTF8')), 1, 8), 'hex')
+LANGUAGE sql STABLE STRICT PARALLEL SAFE AS $$
+    SELECT pg_catalog.encode(
+        pg_catalog.substr(pg_catalog.sha256(pg_catalog.convert_to(preimage, 'UTF8')), 1, 8), 'hex')
 $$;
 
 CREATE OR REPLACE FUNCTION pressagio.token_all() RETURNS text
-LANGUAGE sql IMMUTABLE PARALLEL SAFE AS $$ SELECT pressagio.token('pressagio:ALL') $$;
+LANGUAGE sql STABLE PARALLEL SAFE AS $$ SELECT pressagio.token('pressagio:ALL') $$;
 
 CREATE OR REPLACE FUNCTION pressagio.token_table(root integer) RETURNS text
-LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$ SELECT pressagio.token('pressagio:T:' || root) $$;
+LANGUAGE sql STABLE STRICT PARALLEL SAFE AS $$
+    SELECT pressagio.token('pressagio:T:' OPERATOR(pg_catalog.||) root::pg_catalog.text)
+$$;
 
 CREATE OR REPLACE FUNCTION pressagio.token_pk(root integer, canonical text) RETURNS text
-LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
-    SELECT pressagio.token('pressagio:P:' || root || ':' || canonical)
+LANGUAGE sql STABLE STRICT PARALLEL SAFE AS $$
+    SELECT pressagio.token('pressagio:P:' OPERATOR(pg_catalog.||) root::pg_catalog.text
+                           OPERATOR(pg_catalog.||) ':' OPERATOR(pg_catalog.||) canonical)
 $$;
 
 CREATE OR REPLACE FUNCTION pressagio.token_col(root integer, col text, canonical text) RETURNS text
-LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
-    SELECT pressagio.token('pressagio:C:' || root || ':' || octet_length(col) || ':' || col || ':' || canonical)
+LANGUAGE sql STABLE STRICT PARALLEL SAFE AS $$
+    SELECT pressagio.token('pressagio:C:' OPERATOR(pg_catalog.||) root::pg_catalog.text
+                           OPERATOR(pg_catalog.||) ':'
+                           OPERATOR(pg_catalog.||) pg_catalog.octet_length(col)::pg_catalog.text
+                           OPERATOR(pg_catalog.||) ':' OPERATOR(pg_catalog.||) col
+                           OPERATOR(pg_catalog.||) ':' OPERATOR(pg_catalog.||) canonical)
 $$;
 
 -- Types with fine-grained tokens. jsonb's text form of these types is exactly the
@@ -131,74 +146,86 @@ BEGIN
 END
 $$;
 
--- Tokens of one row version.
-CREATE OR REPLACE FUNCTION pressagio.row_tokens(t pressagio.tracked, r jsonb) RETURNS text
-LANGUAGE plpgsql AS $$
-DECLARE
-    out text := pressagio.token_table(t.id);
-    c   name;
-    v   text;
-BEGIN
-    IF r IS NULL THEN
-        RETURN '';
-    END IF;
-    IF t.pk_fine THEN
-        v := r ->> t.pk_column;
-        IF v IS NOT NULL THEN
-            out := out || pressagio.token_pk(t.id, v);
-        END IF;
-    END IF;
-    FOREACH c IN ARRAY t.columns LOOP
-        v := r ->> c;
-        IF v IS NOT NULL THEN
-            out := out || pressagio.token_col(t.id, c, v);
-        END IF;
-    END LOOP;
-    FOREACH c IN ARRAY t.ranges LOOP
-        v := r ->> c;
-        IF v IS NOT NULL THEN
-            out := out || pressagio.range_tokens(t.id, c, v::bigint);
-        END IF;
-    END LOOP;
-    RETURN out;
-END
-$$;
-
 -- Row trigger. TG_ARGV[0] = root id (the same id on every partition).
 -- After 64 rows of the same root in one transaction it records TABLE(R) and sets
 -- pressagio.full_<id>, which the trigger's WHEN clause reads to stop calling it.
+-- It runs on every written row, so it is one PL/pgSQL body: the token helpers are inlined
+-- into its expressions, and the checks of `append_footprint` are repeated here instead of
+-- called. An UPDATE that leaves the key and the tracked columns unchanged produces the same
+-- tokens for both row versions; they are appended once.
 CREATE OR REPLACE FUNCTION pressagio.capture() RETURNS trigger
 LANGUAGE plpgsql AS $$
 DECLARE
-    rid  integer := TG_ARGV[0]::integer;
-    t    pressagio.tracked;
-    n    integer;
-    toks text;
+    rid      integer := TG_ARGV[0]::integer;
+    t        pressagio.tracked;
+    n        integer;
+    versions jsonb[] := '{}';
+    r        jsonb;
+    one      text;
+    prev     text;
+    toks     text := '';
+    c        name;
+    v        text;
 BEGIN
+    IF coalesce(current_setting('pressagio.gate', true), '') = '' THEN
+        RAISE EXCEPTION 'pressagio: write to a tracked table outside the Gate'
+            USING ERRCODE = 'insufficient_privilege';
+    END IF;
+    IF coalesce(current_setting('pressagio.armed', true), '') <> 'on' THEN
+        RAISE EXCEPTION 'pressagio: write to a tracked table in a statement the Gate classified as read-only'
+            USING ERRCODE = 'insufficient_privilege',
+                  HINT = 'A view, operator or function shadowing a builtin writes data; call it in a statement the Gate classifies as a write.';
+    END IF;
     SELECT * INTO t FROM pressagio.tracked WHERE id = rid;
     IF NOT FOUND THEN
         -- Tracking was removed but the trigger survived: fail closed.
-        PERFORM pressagio.append_footprint(pressagio.token_all());
-        RETURN NULL;
+        toks := pressagio.token_all();
+    ELSE
+        n := coalesce(nullif(current_setting('pressagio.n_' || rid, true), '')::integer, 0) + 1;
+        PERFORM set_config('pressagio.n_' || rid, n::text, true);
+        IF n > 64 THEN
+            toks := pressagio.token_table(rid);
+            PERFORM set_config('pressagio.full_' || rid, '1', true);
+        ELSE
+            IF TG_OP <> 'INSERT' THEN
+                versions := array_append(versions, to_jsonb(OLD));
+            END IF;
+            IF TG_OP <> 'DELETE' THEN
+                versions := array_append(versions, to_jsonb(NEW));
+            END IF;
+            FOREACH r IN ARRAY versions LOOP
+                one := pressagio.token_table(rid);
+                IF t.pk_fine THEN
+                    v := r ->> t.pk_column;
+                    IF v IS NOT NULL THEN
+                        one := one || pressagio.token_pk(rid, v);
+                    END IF;
+                END IF;
+                FOREACH c IN ARRAY t.columns LOOP
+                    v := r ->> c;
+                    IF v IS NOT NULL THEN
+                        one := one || pressagio.token_col(rid, c, v);
+                    END IF;
+                END LOOP;
+                FOREACH c IN ARRAY t.ranges LOOP
+                    v := r ->> c;
+                    IF v IS NOT NULL THEN
+                        one := one || pressagio.range_tokens(rid, c, v::bigint);
+                    END IF;
+                END LOOP;
+                IF one IS DISTINCT FROM prev THEN
+                    toks := toks || one;
+                END IF;
+                prev := one;
+            END LOOP;
+        END IF;
     END IF;
-    n := coalesce(nullif(current_setting('pressagio.n_' || rid, true), '')::integer, 0) + 1;
-    PERFORM set_config('pressagio.n_' || rid, n::text, true);
-    IF n > 64 THEN
-        PERFORM pressagio.append_footprint(pressagio.token_table(rid));
-        PERFORM set_config('pressagio.full_' || rid, '1', true);
-        RETURN NULL;
-    END IF;
-    toks := '';
-    IF TG_OP IN ('UPDATE', 'DELETE') THEN
-        toks := toks || pressagio.row_tokens(t, to_jsonb(OLD));
-    END IF;
-    IF TG_OP IN ('UPDATE', 'INSERT') THEN
-        toks := toks || pressagio.row_tokens(t, to_jsonb(NEW));
-    END IF;
-    PERFORM pressagio.append_footprint(toks);
+    PERFORM set_config('pressagio.fp', coalesce(current_setting('pressagio.fp', true), '') || toks, true);
     RETURN NULL;
 END
 $$;
+-- Replaced by the body of `capture` (older installations).
+DROP FUNCTION IF EXISTS pressagio.row_tokens(pressagio.tracked, jsonb);
 
 CREATE OR REPLACE FUNCTION pressagio.capture_truncate() RETURNS trigger
 LANGUAGE plpgsql AS $$
@@ -240,9 +267,13 @@ $$;
 -- would be the whole table, which TABLE(R) already covers).
 CREATE OR REPLACE FUNCTION pressagio.token_range(root integer, col text, level integer, prefix numeric)
 RETURNS text
-LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
-    SELECT pressagio.token('pressagio:R:' || root || ':' || octet_length(col) || ':' || col
-                           || ':' || level || ':' || prefix)
+LANGUAGE sql STABLE STRICT PARALLEL SAFE AS $$
+    SELECT pressagio.token('pressagio:R:' OPERATOR(pg_catalog.||) root::pg_catalog.text
+                           OPERATOR(pg_catalog.||) ':'
+                           OPERATOR(pg_catalog.||) pg_catalog.octet_length(col)::pg_catalog.text
+                           OPERATOR(pg_catalog.||) ':' OPERATOR(pg_catalog.||) col
+                           OPERATOR(pg_catalog.||) ':' OPERATOR(pg_catalog.||) level::pg_catalog.text
+                           OPERATOR(pg_catalog.||) ':' OPERATOR(pg_catalog.||) prefix::pg_catalog.text)
 $$;
 
 CREATE OR REPLACE FUNCTION pressagio.range_tokens(root integer, col text, v bigint) RETURNS text
@@ -424,7 +455,11 @@ DO $$
 DECLARE
     f regprocedure;
 BEGIN
-    FOR f IN SELECT p.oid::regprocedure FROM pg_proc p WHERE p.pronamespace = 'pressagio'::regnamespace LOOP
+    FOR f IN SELECT p.oid::regprocedure FROM pg_proc p
+             WHERE p.pronamespace = 'pressagio'::regnamespace
+               -- The inlined token helpers qualify every name instead (see their definition).
+               AND p.proname NOT IN ('token', 'token_all', 'token_table', 'token_pk', 'token_col',
+                                     'token_range') LOOP
         EXECUTE format('ALTER FUNCTION %s SET search_path = pg_catalog, pressagio, pg_temp', f);
     END LOOP;
 END

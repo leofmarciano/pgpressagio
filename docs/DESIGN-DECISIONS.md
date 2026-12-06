@@ -525,6 +525,28 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   that readiness (class map current, the Edge at the Gate's catalog, `applied_through ≥ floor`)
   before their first read and assert that no fill is rejected.
 
+## Cost of the capture trigger
+
+- Problem: every written row of a tracked table runs `pressagio.capture()`. Its token helpers
+  were SQL functions carrying the `SET search_path` that protects Pressagio's functions from the
+  caller's `search_path`; a `SET` clause forbids inlining and saves and restores the
+  configuration on every call, so each token cost a full function call (about 3–5 µs), six or more
+  per updated row, plus two nested PL/pgSQL calls (`row_tokens`, `append_footprint`) with the same
+  clause. An UPDATE that changed neither the key nor a tracked column also appended every token
+  twice (old and new row versions).
+- Impact: cost only. A single-row UPDATE on a table tracked on one column spent about 30–55 µs in
+  the trigger on a local PostgreSQL 18, more than the UPDATE itself.
+- Decision: the token helpers qualify every name (`pg_catalog.*`, `OPERATOR(pg_catalog.||)`,
+  `pg_catalog.text`), carry no `SET` clause and are STABLE (their `convert_to` is STABLE, and an
+  IMMUTABLE function with a STABLE body is never inlined), so the planner inlines them into the
+  trigger's expressions; `capture()` is one PL/pgSQL body with the checks of `append_footprint`
+  repeated, and appends the tokens of a row version only when they differ from the previous
+  version's. The trigger costs about half (interleaved runs: 30 → 15 µs and 55 → 30 µs per row).
+  Tokens are unchanged.
+- Guarded by: `sql/test.sql` (the pinned token vectors shared with `pressagio_core::token`; the
+  footprint of an UPDATE that leaves the key and the tracked columns unchanged; no token helper
+  with a `SET` clause or declared IMMUTABLE).
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.
