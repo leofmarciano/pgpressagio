@@ -1,23 +1,31 @@
 name: Release
 
 # Builds the Linux binaries of a tagged version and attaches them to its GitHub Release.
-# Run it by hand (workflow_dispatch) to check the build without publishing anything.
+# Run it by hand (workflow_dispatch) without a tag to check the build without publishing
+# anything, or with an existing tag to build that tag and attach the binaries to its release.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build and attach binaries to (empty builds the selected ref and publishes nothing)
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref }}
   cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
   RUST_TOOLCHAIN: "1.96.0"
+  # The tag being released: the pushed tag, or the one given by hand. Empty for a trial build.
+  RELEASE_TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || '' }}
 
 jobs:
   build:
@@ -35,6 +43,8 @@ jobs:
             target: aarch64-unknown-linux-gnu
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.RELEASE_TAG || github.sha }}
       - name: Install libclang (PostgreSQL parser bindings)
         run: |
           sudo apt-get update
@@ -56,10 +66,8 @@ jobs:
       - name: Package
         env:
           TARGET: ${{ matrix.target }}
-          REF_NAME: ${{ github.ref_name }}
         run: |
-          version="${REF_NAME#v}"
-          case "$REF_NAME" in v*) ;; *) version="dev-${GITHUB_SHA::7}" ;; esac
+          if [ -n "$RELEASE_TAG" ]; then version="${RELEASE_TAG#v}"; else version="dev-${GITHUB_SHA::7}"; fi
           name="pressagio-${version}-${TARGET}"
           mkdir -p "dist/${name}/sql"
           for bin in pressagio-gate pressagio-relay pressagio-edge pressagio pressagio-bench; do
@@ -69,7 +77,6 @@ jobs:
           cp sql/install.sql "dist/${name}/sql/"
           tar -C dist -czf "dist/${name}.tar.gz" "${name}"
           (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
-          "dist/${name}/pressagio-gate" --version 2>/dev/null || true
           ls -l dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -82,7 +89,7 @@ jobs:
 
   publish:
     name: attach to the GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: inputs.tag != '' || startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -104,8 +111,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
         run: |
+          TAG="$RELEASE_TAG"
           # The release notes are written by the maintainers; create a bare release only when
           # the tag was pushed without one.
           if ! gh release view "$TAG" >/dev/null 2>&1; then
