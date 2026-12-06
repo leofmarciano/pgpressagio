@@ -537,8 +537,8 @@ Core tuning lives in [`deploy/k8s/base/config.yaml`](deploy/k8s/base/config.yaml
 
 | Variable | Default in manifests | Meaning |
 |---|---:|---|
-| `PRESSAGIO_TAU_US` | `250` | Duration of one protocol tick, in microseconds. |
-| `PRESSAGIO_LEAD` | `8` | Default write-announcement lead, in ticks. |
+| `PRESSAGIO_TAU_US` | `250` | Duration of one protocol tick, in microseconds. Shorter ticks shorten the wait of every write, at the cost of more heartbeats and more frequent forced epoch changes ([tick length](docs/DESIGN-DECISIONS.md#tick-length)). |
+| `PRESSAGIO_LEAD` | `8` | Default write-announcement lead, in ticks. Unset, it is 2 ms worth of ticks; set it again when changing `PRESSAGIO_TAU_US`. |
 | `PRESSAGIO_LEASE_MS` | `1000` | Sequencer lease period used for active/standby failover. |
 | `PRESSAGIO_RHO_PPM` | `500` | Clock-rate error bound used by the protocol's time model. |
 | `PRESSAGIO_SEQUENCER` | both StatefulSet pods | Sequencer endpoints followed by Gates and Relays. |
