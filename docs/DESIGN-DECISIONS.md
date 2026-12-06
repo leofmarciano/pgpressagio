@@ -595,10 +595,19 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   operation dropped, 0 stale reads, and no pending omen at any lane after the run. The release
   still waits for a majority of the lanes the omen was registered at when the wait started, so
   a lane paused after registering can still delay it.
+- Not waiting for a lane also stops bounding what is queued for it. An announcer that stops
+  reading without closing its connection would make the Gate buffer every message for it.
+  The link closes once 16 MiB are queued, so its omens go to the announcer's cleanup on
+  disconnect, as on any drop. A `RELEASE` is kept only for a registration that was handed to a
+  session and is not resolved yet; one arriving after the resolution is dropped. A reply that
+  no session takes any more (its wait timed out at either end of the hand-over) is resolved at
+  once.
 - Guarded by: the quorum rule in `SPEC.md` (release from a majority of every configuration of
   the view; resolution at every lane registered); the quorum model, where a transaction may
   decide with registrations missing and a registration may land after the decision or the
-  abort, then is resolved.
+  abort, then is resolved; unit tests in `crates/pressagio-gate/src/link.rs`
+  (`a_sequencer_that_stops_reading_closes_the_link`, `a_release_after_the_resolution_is_dropped`,
+  `a_reply_nobody_waits_for_is_resolved`).
 
 ## Not issues
 

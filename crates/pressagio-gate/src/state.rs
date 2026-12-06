@@ -59,6 +59,7 @@ pub const COUNTERS: &[&str] = &[
     "tripwire_errors",
     "link_drops",
     "link_late_registrations",
+    "link_congested",
     "gate_links",
     "gate_link_orphans",
     "lane_epoch_mismatch",

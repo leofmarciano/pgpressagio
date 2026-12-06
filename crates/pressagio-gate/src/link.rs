@@ -9,9 +9,9 @@
 //! Sequencer side ([`serve_gate`]): one task per link, called from the stream listener when a
 //! connection opens with `GATE_HELLO`.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicU32, AtomicU64, AtomicUsize, Ordering};
 use std::time::Duration;
 
 use pressagio_core::sequencer::SeqError;
@@ -28,14 +28,25 @@ use crate::state::{Gate, Reg, ReleaseError};
 
 type Reply = Result<(Epoch, RegId), String>;
 
+/// Bytes queued for the Sequencer beyond which the link is closed: a Sequencer that stopped
+/// reading without closing must not make the Gate buffer without bound. Closing hands this
+/// link's omens to the Sequencer's cleanup, as any drop does.
+const MAX_QUEUED: usize = 16 << 20;
+
 /// Gate side of the link.
 #[derive(Default)]
 pub struct Link {
     out: std::sync::Mutex<Option<mpsc::UnboundedSender<Vec<u8>>>>,
     reqs: std::sync::Mutex<HashMap<u64, oneshot::Sender<Reply>>>,
     waiters: std::sync::Mutex<HashMap<(u64, u64), oneshot::Sender<()>>>,
-    released: std::sync::Mutex<HashSet<(u64, u64)>>,
+    /// Registrations handed to a session and not resolved yet, `(epoch, id)` → released.
+    /// Guarded with `waiters` by this lock: a `RELEASE` of anything else is dropped.
+    released: std::sync::Mutex<HashMap<(u64, u64), bool>>,
     next_req: AtomicU64,
+    /// Bytes handed to the writer and not yet written to the socket.
+    queued: Arc<AtomicUsize>,
+    /// Closes the link (more than [`MAX_QUEUED`] bytes queued).
+    congested: tokio::sync::Notify,
     /// Owner id the Sequencer gave this link (0 while unlinked).
     pub gate_id: AtomicU32,
     /// The linked Sequencer's epoch (0 while unlinked).
@@ -67,11 +78,23 @@ impl Link {
     fn send(&self, m: &Msg) -> bool {
         let mut b = Vec::new();
         encode_msg(m, &mut b);
-        self.out
-            .lock()
-            .expect("link out")
-            .as_ref()
-            .is_some_and(|tx| tx.send(b).is_ok())
+        let mut out = self.out.lock().expect("link out");
+        if out.is_none() {
+            return false;
+        }
+        let n = b.len();
+        if self.queued.fetch_add(n, Ordering::AcqRel) + n > MAX_QUEUED {
+            self.queued.fetch_sub(n, Ordering::AcqRel);
+            // Fail closed: nothing more goes out, and the link is closed.
+            *out = None;
+            self.congested.notify_one();
+            return false;
+        }
+        let sent = out.as_ref().is_some_and(|tx| tx.send(b).is_ok());
+        if !sent {
+            self.queued.fetch_sub(n, Ordering::AcqRel);
+        }
+        sent
     }
 
     /// Registers the omen at the Sequencer and waits for its reply; fails closed when the link
@@ -111,7 +134,7 @@ impl Link {
         let key = (r.epoch.0, r.id.0);
         let rx = {
             let released = self.released.lock().expect("link released");
-            if released.contains(&key) {
+            if released.get(&key) == Some(&true) {
                 return Ok(());
             }
             if self.out.lock().expect("link out").is_none() {
@@ -150,6 +173,34 @@ impl Link {
         self.send(&Msg::CoarseOpen { key, lsn });
     }
 
+    /// A registration's reply arrived: hand it to its session, or resolve it if the session
+    /// stopped waiting (its `COMMIT` is never forwarded, so the omen is resolved at once, as on
+    /// abort; as if it were `ALL`: an extra catalog bump is harmless).
+    /// Returns whether it was resolved that way.
+    fn on_registered(&self, waiting: Option<oneshot::Sender<Reply>>, result: Reply) -> bool {
+        let Ok((epoch, id)) = result else {
+            if let Some(tx) = waiting {
+                let _ = tx.send(result);
+            }
+            return false;
+        };
+        if let Some(tx) = waiting {
+            self.released
+                .lock()
+                .expect("link released")
+                .insert((epoch.0, id.0), false);
+            if tx.send(Ok((epoch, id))).is_ok() {
+                return false;
+            }
+        }
+        self.resolve(Reg {
+            id,
+            all: true,
+            epoch,
+        });
+        true
+    }
+
     /// Fail everything in flight (fail closed).
     fn down(&self) {
         *self.out.lock().expect("link out") = None;
@@ -168,16 +219,20 @@ impl Link {
         if let Some(tx) = self.waiters.lock().expect("link waiters").remove(&key) {
             let _ = tx.send(());
         }
-        released.insert(key);
+        // Only for a registration still live: one resolved already is never waited for again.
+        if let Some(r) = released.get_mut(&key) {
+            *r = true;
+        }
     }
 
     /// The epoch changed at the Sequencer: omens of older epochs are gone.
     fn on_epoch(&self, e: Epoch) {
-        let _r = self.released.lock().expect("link released");
+        let mut released = self.released.lock().expect("link released");
         self.waiters
             .lock()
             .expect("link waiters")
             .retain(|(ep, _), _| *ep >= e.0);
+        released.retain(|(ep, _), _| *ep >= e.0);
     }
 }
 
@@ -218,7 +273,9 @@ async fn once(gate: &Arc<Gate>, link: &Arc<Link>, addr: &str) -> std::io::Result
     link.set_epoch(gate, epoch);
     link.gate_id.store(gate_id, Ordering::Release);
     let (tx, mut rx) = mpsc::unbounded_channel::<Vec<u8>>();
+    link.queued.store(0, Ordering::Release);
     *link.out.lock().expect("link out") = Some(tx);
+    let queued = link.queued.clone();
     eprintln!(
         "pressagio-gate: linked to the Sequencer at {addr} (epoch {}, owner id {gate_id})",
         epoch.0
@@ -233,30 +290,17 @@ async fn once(gate: &Arc<Gate>, link: &Arc<Link>, addr: &str) -> std::io::Result
             if w.write_all(&batch).await.is_err() {
                 return;
             }
+            queued.fetch_sub(batch.len(), Ordering::AcqRel);
             batch.clear();
         }
     });
-    let res = async {
+    let read = async {
         loop {
             match read_msg(&mut r, &mut buf).await? {
                 Msg::Registered { req, result } => {
                     let waiting = link.reqs.lock().expect("link reqs").remove(&req);
-                    match (waiting, result) {
-                        (Some(tx), result) => {
-                            let _ = tx.send(result);
-                        }
-                        // The session stopped waiting (timeout): its `COMMIT` is never
-                        // forwarded, so the omen is resolved at once (as on abort); as if
-                        // it were `ALL` (an extra catalog bump is harmless).
-                        (None, Ok((epoch, id))) => {
-                            gate.counters.inc("link_late_registrations");
-                            link.resolve(Reg {
-                                id,
-                                all: true,
-                                epoch,
-                            });
-                        }
-                        (None, Err(_)) => {}
+                    if link.on_registered(waiting, result) {
+                        gate.counters.inc("link_late_registrations");
                     }
                 }
                 Msg::Release { epoch, id } => link.on_release(epoch, id),
@@ -267,8 +311,14 @@ async fn once(gate: &Arc<Gate>, link: &Arc<Link>, addr: &str) -> std::io::Result
                 _ => return Err(io_err("unexpected message on the Gate link")),
             }
         }
-    }
-    .await;
+    };
+    let res = tokio::select! {
+        r = read => r,
+        () = link.congested.notified() => {
+            gate.counters.inc("link_congested");
+            Err(io_err("the Sequencer stopped reading"))
+        }
+    };
     writer.abort();
     res
 }
@@ -442,4 +492,78 @@ pub async fn serve_gate(
         });
     }
     res
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn linked() -> (Link, mpsc::UnboundedReceiver<Vec<u8>>) {
+        let link = Link::default();
+        let (tx, rx) = mpsc::unbounded_channel();
+        *link.out.lock().unwrap() = Some(tx);
+        (link, rx)
+    }
+
+    fn reply(link: &Link) -> oneshot::Receiver<Reply> {
+        let (tx, rx) = oneshot::channel();
+        assert!(!link.on_registered(Some(tx), Ok((Epoch(3), RegId(7)))));
+        rx
+    }
+
+    #[test]
+    fn a_release_after_the_resolution_is_dropped() {
+        let (link, _out) = linked();
+        let _rx = reply(&link);
+        link.on_release(Epoch(3), RegId(7));
+        assert_eq!(link.released.lock().unwrap().get(&(3, 7)), Some(&true));
+        link.resolve(Reg {
+            id: RegId(7),
+            all: false,
+            epoch: Epoch(3),
+        });
+        // `RELEASE` sent before the Sequencer saw the `RESOLVE`, and one for an unknown omen.
+        link.on_release(Epoch(3), RegId(7));
+        link.on_release(Epoch(3), RegId(8));
+        assert!(link.released.lock().unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_reply_nobody_waits_for_is_resolved() {
+        let (link, mut out) = linked();
+        // The session timed out before the reply was taken.
+        assert!(link.on_registered(None, Ok((Epoch(3), RegId(7)))));
+        assert!(out.try_recv().is_ok(), "RESOLVE sent");
+        // The session timed out after the reply was taken, before reading it.
+        let (tx, rx) = oneshot::channel();
+        drop(rx);
+        assert!(link.on_registered(Some(tx), Ok((Epoch(3), RegId(8)))));
+        assert!(out.try_recv().is_ok(), "RESOLVE sent");
+        assert!(link.released.lock().unwrap().is_empty());
+    }
+
+    #[tokio::test]
+    async fn a_sequencer_that_stops_reading_closes_the_link() {
+        let (link, _out) = linked();
+        let big = Msg::Register {
+            req: 1,
+            backend: BackendId {
+                pid: 1,
+                backend_start: 1,
+            },
+            xid: 0,
+            footprint: vec![Token::table(1); 100_000],
+        };
+        let mut sent = 0;
+        while link.send(&big) {
+            sent += 1;
+            assert!(sent < 1_000, "never refused");
+        }
+        assert!(link.queued.load(Ordering::Acquire) <= MAX_QUEUED);
+        assert!(!link.is_up());
+        tokio::time::timeout(Duration::from_secs(1), link.congested.notified())
+            .await
+            .expect("the link is told to close");
+        assert!(!link.send(&big), "nothing more goes out");
+    }
 }
