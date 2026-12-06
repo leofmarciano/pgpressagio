@@ -202,6 +202,36 @@ DO $$ BEGIN
 END $$;
 COMMIT;
 
+-- The seal runs deferred constraint triggers before it reads the footprint: rows they write
+-- are in it.
+BEGIN;
+SET LOCAL pressagio.gate = 'setup';
+SET LOCAL pressagio.armed = 'on';
+CREATE TABLE pressagio_test_seal (id int PRIMARY KEY);
+SELECT pressagio.track('pressagio_test_seal') IS NOT NULL AS tracked;
+CREATE FUNCTION pg_temp.seal_probe() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    INSERT INTO pressagio_test_seal VALUES (NEW.id + 1000);
+    RETURN NULL;
+END $$;
+CREATE CONSTRAINT TRIGGER seal_probe AFTER INSERT ON pressagio_test_seal
+    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN (NEW.id < 1000)
+    EXECUTE FUNCTION pg_temp.seal_probe();
+SELECT set_config('pressagio.fp', '', true) IS NOT NULL AS cleared;
+INSERT INTO pressagio_test_seal VALUES (7);
+DO $$
+DECLARE
+    r  integer := (SELECT id FROM pressagio.tracked WHERE root = 'pressagio_test_seal'::regclass);
+    s  record;
+BEGIN
+    ASSERT position(pressagio.token_pk(r, '1007') IN current_setting('pressagio.fp')) = 0,
+        'deferred trigger ran early';
+    SELECT * INTO s FROM pressagio.seal();
+    ASSERT position(pressagio.token_pk(r, '1007') IN s.fp) > 0, 'seal: deferred write missing';
+    ASSERT s.xid IS NOT NULL, 'seal: no transaction id';
+END $$;
+ROLLBACK;
+
 RESET pressagio.gate;
 RESET pressagio.armed;
 SELECT 'pressagio sql tests: OK' AS result;

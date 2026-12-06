@@ -116,9 +116,11 @@ where to pay it (the read/write trade-off, section 4).
 - **Classification.** Classify each command (`Query` and `Parse`) with `libpg_query`: pure read /
   write / transaction control / DDL / not wrappable / unknown (treated as write).
 - **Seal** before every `COMMIT` of a transaction that is not provably read-only, in a single
-  send: `SET CONSTRAINTS ALL IMMEDIATE` → `SELECT coalesce(current_setting('pressagio.fp', true), '')`.
-  Error ⇒ `ROLLBACK`. After the seal the Gate only sends `COMMIT`. (The first command fires the
-  deferred triggers now, so that what they write enters the footprint.)
+  send: `SELECT fp, xid FROM pressagio.seal()`, which runs `SET CONSTRAINTS ALL IMMEDIATE` and
+  then reads `coalesce(current_setting('pressagio.fp', true), '')` and the transaction id.
+  Error ⇒ `ROLLBACK`. After the seal the Gate only sends `COMMIT`. (Deferred triggers fire inside
+  the seal, so that what they write enters the footprint; they resolve names with the client's
+  `search_path`, as at `COMMIT`.)
 - **Empty footprint.** Empty footprint ⇒ forward the `COMMIT` immediately.
 - **Registered commit.** Non-empty footprint ⇒ register → wait for `RELEASE` → forward `COMMIT`
   → report the end. (With the embedded Sequencer, an omen already releasable when registered —

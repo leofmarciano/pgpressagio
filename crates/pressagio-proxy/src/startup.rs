@@ -120,6 +120,49 @@ pub fn frontend(f: Frontend) -> Message {
     f.encode().expect("encodable")
 }
 
+/// Messages that (re)create a statement of the proxy's own under `statement`, prepared once
+/// and then run with [`own_prepared`].
+pub fn own_prepare(statement: &str, sql: &str) -> Vec<Message> {
+    vec![
+        frontend(Frontend::Close {
+            kind: b'S',
+            name: statement.into(),
+        }),
+        frontend(Frontend::Parse {
+            statement: statement.into(),
+            sql: sql.into(),
+            param_types: vec![],
+        }),
+    ]
+}
+
+/// One run of a statement prepared with [`own_prepare`], through the proxy's own `portal`.
+/// The portal is closed before (a flight that failed half-way inside a transaction leaves it
+/// behind until the transaction ends) and after. Four terminal responses.
+pub fn own_prepared(portal: &str, statement: &str) -> Vec<Message> {
+    let close = || {
+        frontend(Frontend::Close {
+            kind: b'P',
+            name: portal.into(),
+        })
+    };
+    vec![
+        close(),
+        frontend(Frontend::Bind {
+            portal: portal.into(),
+            statement: statement.into(),
+            param_formats: vec![],
+            params: vec![],
+            result_formats: vec![],
+        }),
+        frontend(Frontend::Execute {
+            portal: portal.into(),
+            max_rows: 0,
+        }),
+        close(),
+    ]
+}
+
 /// One statement of the proxy's own, under the statement and portal `name`: created, run and
 /// closed in one flight, so nothing of it stays in `pg_prepared_statements`.
 pub fn own_flight(name: &str, sql: &str, params: Vec<Option<Bytes>>) -> Vec<Message> {
