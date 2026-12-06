@@ -15,7 +15,7 @@ categories.workspace = true
 tokio.workspace = true
 tokio-postgres.workspace = true
 hdrhistogram = "7.5"
-redis = { version = "0.32", default-features = false, features = ["tokio-comp", "aio"] }
+redis = { version = "1.8", default-features = false, features = ["tokio-comp", "aio"] }
 serde_json.workspace = true
 pressagio-core = { workspace = true, features = ["os-clock"] }
 async-channel = "2"
