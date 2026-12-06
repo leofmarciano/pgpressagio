@@ -562,14 +562,20 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   A client group that may drop prepared statements (`DISCARD`, `DEALLOCATE ALL`) makes the
   session use one-flight statements for that group, since the Gate's statements after it in the
   same flight would find nothing, and the next session setup prepares them again; `DEALLOCATE`
-  of a `__prs_` name is already refused. The seal is one function, `pressagio.seal()`, which
+  of a `__prs_` name is already refused. A function or trigger can still run `DEALLOCATE ALL`
+  during a write. The seal or the `COMMIT` then fails with `26000` on a `__prs_` name, the
+  transaction is rolled back and the client gets `40001` (retry), and the session stops using
+  the prepared statements until its next setup. `ROLLBACK` is never prepared, so the rollback
+  does not depend on them. The first-touch read in a separate flight is never prepared either,
+  since its failure would abort a transaction whose client already has its `ReadyForQuery`. The seal is one function, `pressagio.seal()`, which
   runs `SET CONSTRAINTS ALL IMMEDIATE` and returns the footprint and the transaction id. It
   carries no `SET search_path`: the client's deferred triggers run inside it and must resolve
   names as they would at `COMMIT`, so every name in its body is qualified instead. A database
   whose `install.sql` predates the function refuses the session setup, with the server's message.
 - Guarded by: `crates/pressagio-gate/tests/prepared_statements.rs` (`DEALLOCATE ALL` and
   `DISCARD ALL` alone, in the flight of an autocommit write, inside a transaction and in the
-  flight of its `COMMIT`); `sql/test.sql` (a deferred constraint trigger with an unqualified
+  flight of its `COMMIT`; a function running `DEALLOCATE ALL` in an autocommit write and in an
+  explicit transaction); `sql/test.sql` (a deferred constraint trigger with an unqualified
   table name writes a row, and the seal's footprint holds it).
 
 ## Not issues

@@ -1,6 +1,7 @@
 //! The Gate prepares the statements it runs around writes once per session. A client that drops
 //! prepared statements (`DEALLOCATE ALL`, `DISCARD ALL`), even in the same message flight as a
-//! write, must not break the write, and the Gate prepares them again. Needs a PostgreSQL with
+//! write, must not break the write, and the Gate prepares them again. A function that drops them
+//! during a write rolls the write back with an error the client can retry. Needs a PostgreSQL with
 //! `sql/install.sql`:
 //! `PRESSAGIO_TEST_PG="host=127.0.0.1 port=55432 user=postgres password=pressagio dbname=bench"`
 //! (skipped when unset).
@@ -103,7 +104,7 @@ async fn writes_survive_dropped_prepared_statements() {
     assert_eq!(value(&direct).await, 1);
     assert_eq!(
         own_prepared(&c).await,
-        8,
+        7,
         "the Gate's statements are prepared"
     );
 
@@ -118,7 +119,7 @@ async fn writes_survive_dropped_prepared_statements() {
     assert_eq!(value(&direct).await, 3);
     assert_eq!(
         own_prepared(&c).await,
-        8,
+        7,
         "prepared again after DEALLOCATE ALL"
     );
 
@@ -128,7 +129,7 @@ async fn writes_survive_dropped_prepared_statements() {
     assert_eq!(value(&direct).await, 4);
     assert_eq!(
         own_prepared(&c).await,
-        8,
+        7,
         "prepared again after DISCARD ALL"
     );
 
@@ -146,5 +147,43 @@ async fn writes_survive_dropped_prepared_statements() {
     assert_eq!(value(&direct).await, 6);
     c.execute(update, &[]).await.unwrap();
     assert_eq!(value(&direct).await, 7);
-    assert_eq!(own_prepared(&c).await, 8);
+    assert_eq!(own_prepared(&c).await, 7);
+
+    // Dropped by a function, where the Gate cannot see it: the write is rolled back with a
+    // serialization failure the client can retry, and the session goes on.
+    c.batch_execute(
+        "CREATE OR REPLACE FUNCTION prs_test_dealloc() RETURNS int LANGUAGE plpgsql AS $$ \
+         BEGIN UPDATE prs_test_prepared SET v = v + 1 WHERE id = 1; \
+         EXECUTE 'DEALLOCATE ALL'; RETURN 1; END $$",
+    )
+    .await
+    .unwrap();
+    let err = c
+        .query_one("SELECT prs_test_dealloc()", &[])
+        .await
+        .expect_err("rolled back");
+    assert_eq!(
+        err.code(),
+        Some(&tokio_postgres::error::SqlState::T_R_SERIALIZATION_FAILURE)
+    );
+    assert_eq!(value(&direct).await, 7);
+    c.execute(update, &[]).await.unwrap();
+    assert_eq!(value(&direct).await, 8);
+    assert_eq!(
+        own_prepared(&c).await,
+        7,
+        "prepared again after the failure"
+    );
+
+    // The same inside a transaction: the client's COMMIT reports the failure.
+    c.batch_execute("BEGIN").await.unwrap();
+    c.query_one("SELECT prs_test_dealloc()", &[]).await.unwrap();
+    let err = c.batch_execute("COMMIT").await.expect_err("rolled back");
+    assert_eq!(
+        err.code(),
+        Some(&tokio_postgres::error::SqlState::T_R_SERIALIZATION_FAILURE)
+    );
+    assert_eq!(value(&direct).await, 8);
+    c.execute(update, &[]).await.unwrap();
+    assert_eq!(value(&direct).await, 9);
 }

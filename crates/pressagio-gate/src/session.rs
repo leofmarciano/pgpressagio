@@ -73,7 +73,6 @@ const PREPARED: &[(&str, &str)] = &[
     (SEAL_SQL, "__prs_o_seal"),
     (FOOTPRINT_SQL, "__prs_o_footprint"),
     (COMMIT_SQL, "__prs_o_commit"),
-    (ROLLBACK_SQL, "__prs_o_rollback"),
     (ARM_SESSION_SQL, "__prs_o_arm_session"),
     (DISARM_SQL, "__prs_o_disarm"),
 ];
@@ -82,6 +81,34 @@ const PREPARED_TERMINALS: usize = 4;
 
 fn prepared_name(sql: &str) -> Option<&'static str> {
     PREPARED.iter().find(|(s, _)| *s == sql).map(|(_, n)| *n)
+}
+
+/// Whether `e` reports a statement of the Gate's own as missing: something dropped them
+/// behind the Gate's back (`DEALLOCATE ALL` run by a function or a trigger).
+fn own_missing(e: &Message) -> bool {
+    let Ok(pressagio_pgwire::backend::Backend::ErrorResponse { fields }) =
+        pressagio_pgwire::backend::Backend::decode(e)
+    else {
+        return false;
+    };
+    let field = |c: u8| {
+        fields
+            .iter()
+            .find(|(k, _)| *k == c)
+            .map(|(_, v)| v.as_str())
+    };
+    field(b'C') == Some("26000") && field(b'M').is_some_and(|m| m.contains(RESERVED_PREFIX))
+}
+
+/// What the client sees when its transaction was aborted because the Gate's statements were
+/// dropped while it ran.
+fn own_missing_error() -> Message {
+    error_message(
+        "ERROR",
+        "40001",
+        "pressagio: the transaction dropped the Gate's prepared statements (DEALLOCATE inside a \
+         function or trigger) and was aborted; retry it",
+    )
 }
 
 fn sync() -> Message {
@@ -298,6 +325,19 @@ async fn start(gate: Arc<Gate>, control: Arc<Client>, sock: TcpStream) -> std::i
 }
 
 impl Session {
+    /// Note an error of `e`: if it reports the Gate's statements missing, stop using them
+    /// until the next session setup prepares them again. Returns whether it did.
+    fn note_own_missing(&mut self, e: Option<&Message>) -> bool {
+        let missing = e.is_some_and(own_missing);
+        if missing {
+            self.prepared = false;
+            self.needs_setup = true;
+            self.locks_lost = true;
+            self.gate.counters.inc("own_statements_missing");
+        }
+        missing
+    }
+
     fn owner(&self) -> Owner {
         Owner {
             gate: self.gate.cfg.gate_id,
@@ -562,7 +602,10 @@ impl Session {
         }
         match m.tag {
             // Also the error of a hidden statement: the client's next messages are skipped.
-            b'E' => self.seg_error = true,
+            b'E' => {
+                self.seg_error = true;
+                self.note_own_missing(Some(&m));
+            }
             b'Z' => self.on_status(m.body.first().copied().unwrap_or(b'I')),
             _ => {}
         }
@@ -907,9 +950,11 @@ impl Session {
         {
             return Ok(());
         }
-        let o = self
-            .flight(&self.hidden_sync(&[FOOTPRINT_SQL]), Mode::Capture)
-            .await?;
+        // One-flight: the client's group may have dropped the Gate's prepared statements (a
+        // function running `DEALLOCATE ALL`), and the client already has its `ReadyForQuery`.
+        let mut probe = own(FOOTPRINT_SQL, vec![]);
+        probe.push(sync());
+        let o = self.flight(&probe, Mode::Capture).await?;
         self.on_status(o.status);
         let fp = o
             .rows
@@ -1258,7 +1303,14 @@ impl Session {
     async fn commit(&mut self, g: &Group, execs: &[Class]) -> std::io::Result<()> {
         let (mut fp, xid) = match self.seal().await? {
             Ok(x) => x,
-            Err(e) => return self.abort_commit(g, e).await,
+            Err(e) => {
+                let e = if self.note_own_missing(Some(&e)) {
+                    own_missing_error()
+                } else {
+                    e
+                };
+                return self.abort_commit(g, e).await;
+            }
         };
         if self.txn_coarse {
             fp.push(Token::all());
@@ -1365,6 +1417,7 @@ impl Session {
             return Ok(());
         }
         if failed_before || o.error.is_some() || o.status == b'E' || s.error.is_some() {
+            let missing = self.note_own_missing(s.error.as_ref());
             let r = self
                 .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
                 .await?;
@@ -1372,7 +1425,8 @@ impl Session {
                 && o.error.is_none()
                 && let Some(e) = s.error
             {
-                self.client.push(&e);
+                self.client
+                    .push(&if missing { own_missing_error() } else { e });
             }
             self.client.push(&ready(r.status));
             self.client.flush().await?;
@@ -1427,6 +1481,26 @@ impl Session {
             .flight(&self.hidden_sync(&[COMMIT_SQL]), Mode::Hide)
             .await;
         match c {
+            Ok(c) if c.status == b'E' => {
+                // The `COMMIT` did not run (its statement was dropped during the seal): the
+                // transaction is still open and failed.
+                let missing = self.note_own_missing(c.error.as_ref());
+                let r = self
+                    .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
+                    .await?;
+                if let Some(reg) = reg {
+                    self.resolve(reg);
+                }
+                if missing {
+                    self.client.push(&own_missing_error());
+                } else if let Some(e) = c.error {
+                    self.client.push(&e);
+                }
+                self.client.push(&ready(r.status));
+                self.client.flush().await?;
+                self.on_status(r.status);
+                Ok(())
+            }
             Ok(c) => {
                 if let Some(r) = reg {
                     self.resolve(r);
