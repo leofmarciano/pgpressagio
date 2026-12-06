@@ -26,7 +26,8 @@ issue.
   `apt-get install clang libclang-dev`.
 - Docker with Compose, for the development database (PostgreSQL 18 with `wal_level = logical`).
 - `psql`, to apply `sql/install.sql`.
-- Node.js 20 or newer, for the SDK in `sdk/node`.
+- Node.js 22 or newer to run the tests of the SDK in `sdk/node` (the SDK itself supports
+  Node.js 20).
 
 ## Build
 

@@ -127,7 +127,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["20", "24"]
+        # `npm test` passes a glob to `node --test`, which Node.js expands from version 21 on.
+        node: ["22", "24"]
     defaults:
       run:
         working-directory: sdk/node
