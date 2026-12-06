@@ -697,6 +697,39 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   `predicted_no_remainder_serves_stale_read`; unit tests in `crates/pressagio-gate/src/predict.rs`;
   the online checker and `pressagio-bench chaos`, whose writes are prepared.
 
+## Write-path options measured and not taken
+
+Options for the write path that were evaluated against the measurements above and not
+implemented, with the reason, so that they are not reopened without new data.
+
+- One-flight `COMMIT` behind a database guard. After the seal, the Gate would send `COMMIT` as
+  soon as the predicted omen is released, without waiting for the seal's answer, behind a
+  function that aborts the transaction unless the footprint is inside the prediction. The
+  second flight is still a large part of the remaining cost (locally, a round trip of 191 µs
+  out of ~810 µs over a direct write). But the `COMMIT` can only leave after the release. The
+  gain is the time by which the release precedes the seal's answer, capped at one round trip.
+  With the automatic lead at 2 ticks the release comes 500–750 µs after the registration, while
+  the statement and the seal answer in ~470 µs. Covered predictions still wait ~150 µs after the
+  seal on average, so the gain is about zero. The cost would be holding every response until the
+  commit, and re-running the client's statement when the guard fails, which is visible through
+  sequences and anything non-transactional. Not taken.
+- Release by acknowledgement. The Sequencer would release an omen when every subscribed Edge has
+  acknowledged applying it, or at `k·τ`, whichever comes first. That is never later than today,
+  but write time then depends on the Edges, which the writer-independence theorem excludes, and
+  the join and lead lemmas would need new proofs. The acknowledgement is one Edge-to-Sequencer
+  round trip, which is what the measured `ε` already is, and it must wait for the slowest
+  subscribed Edge, the one the lead is tuned for. The gain is at most the tick rounding of the
+  lead (up to `τ`), which a shorter `τ` also gives. Not taken.
+- An announcer as a synchronous standby. With a PostgreSQL the operator controls, an announcer
+  could be a synchronous logical replication subscriber. It would decode each commit's changes
+  into tokens, register the omen, and acknowledge the commit record after the release. A
+  committing backend becomes visible only after that wait, so writes would need no Gate. Two
+  facts rule it out as a replacement. A canceled wait, or a restart of the primary, makes the
+  transaction visible without the acknowledgement, which would be a stale read the system cannot
+  prevent. And Aurora, RDS and Supabase do not let the user name a synchronous standby. It
+  remains a possible mode for self-managed PostgreSQL, if the cancel and restart cases can be
+  fenced.
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.
