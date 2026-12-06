@@ -7,6 +7,11 @@ version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"
 rust-version = "1.90"
+authors = ["Marciano Theory SI"]
+repository = "https://github.com/leofmarciano/pressagio"
+homepage = "https://marcianotheory.com"
+keywords = ["postgresql", "cache", "consistency", "proxy", "database"]
+categories = ["database", "caching", "network-programming"]
 
 [workspace.dependencies]
 bytes = "1"

@@ -3,6 +3,16 @@
   "version": "0.1.0",
   "description": "The Pressagio Edge in process (napi-rs): prebuilt native binding used by @pressagio/node for the in-process pg path.",
   "license": "Apache-2.0",
+  "author": "Marciano Theory SI (https://marcianotheory.com)",
+  "homepage": "https://github.com/leofmarciano/pressagio/tree/main/crates/pressagio-node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leofmarciano/pressagio.git",
+    "directory": "crates/pressagio-node"
+  },
+  "bugs": {
+    "url": "https://github.com/leofmarciano/pressagio/issues"
+  },
   "main": "index.js",
   "types": "index.d.ts",
   "files": [

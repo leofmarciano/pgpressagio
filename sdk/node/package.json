@@ -3,6 +3,16 @@
   "version": "0.1.0",
   "description": "Node.js SDK for Pressagio: draft-mode speculative reads, backpack cookies and session marking over the PostgreSQL wire protocol, with Express and Fastify integrations.",
   "license": "Apache-2.0",
+  "author": "Marciano Theory SI (https://marcianotheory.com)",
+  "homepage": "https://github.com/leofmarciano/pressagio/tree/main/sdk/node#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leofmarciano/pressagio.git",
+    "directory": "sdk/node"
+  },
+  "bugs": {
+    "url": "https://github.com/leofmarciano/pressagio/issues"
+  },
   "type": "commonjs",
   "main": "./src/index.js",
   "exports": {
