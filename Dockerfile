@@ -13,3 +13,4 @@ FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates postgresql-client && rm -rf /var/lib/apt/lists/*
 COPY --from=build /out/ /usr/local/bin/
 COPY sql /opt/pressagio/sql
+COPY LICENSE NOTICE /usr/share/doc/pressagio/
