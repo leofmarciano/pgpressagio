@@ -1,0 +1,142 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  # The toolchain the gates are verified with. Bump it deliberately, together with any new
+  # lints it brings; the minimum supported version is `rust-version` in Cargo.toml.
+  RUST_TOOLCHAIN: "1.96.0"
+
+jobs:
+  fmt:
+    name: fmt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component rustfmt
+          rustup default "$RUST_TOOLCHAIN"
+      - run: cargo fmt --all --check
+
+  clippy:
+    name: clippy (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: default
+            flags: ""
+          - name: mutations
+            flags: "--features pressagio-model/mutations"
+          - name: chaos
+            flags: "--features chaos"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install libclang (PostgreSQL parser bindings)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang libclang-dev
+          # .cargo/config.toml points LIBCLANG_PATH at Homebrew for macOS; the environment wins.
+          echo "LIBCLANG_PATH=$(dirname "$(find /usr/lib -path '*/llvm-*/lib/libclang.so' | sort -V | tail -n 1)")" >> "$GITHUB_ENV"
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal --component clippy
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: clippy-${{ matrix.name }}
+      - run: cargo clippy --workspace --all-targets --locked ${{ matrix.flags }} -- -D warnings
+
+  test:
+    name: test (workspace, PostgreSQL 18)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PRESSAGIO_TEST_PG: host=127.0.0.1 port=55432 user=postgres password=pressagio dbname=bench
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install libclang (PostgreSQL parser bindings)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang libclang-dev
+          echo "LIBCLANG_PATH=$(dirname "$(find /usr/lib -path '*/llvm-*/lib/libclang.so' | sort -V | tail -n 1)")" >> "$GITHUB_ENV"
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: test-release
+      # The development database of the repository: PostgreSQL 18 with wal_level = logical and
+      # replication slots for the tripwire, on 127.0.0.1:55432. Using the Compose file keeps CI
+      # and local development on the same configuration.
+      - name: Start PostgreSQL
+        run: docker compose -f deploy/dev/compose.yml up -d --wait postgres
+      - name: Apply sql/install.sql
+        run: docker compose -f deploy/dev/compose.yml run --rm install
+      - name: Build tests
+        run: cargo test --release --workspace --locked --no-run
+      - name: Run tests
+        run: cargo test --release --workspace --locked
+      - name: PostgreSQL log
+        if: failure()
+        run: docker compose -f deploy/dev/compose.yml logs --tail 200 postgres
+
+  model-mutations:
+    name: model mutations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install libclang (PostgreSQL parser bindings)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang libclang-dev
+          echo "LIBCLANG_PATH=$(dirname "$(find /usr/lib -path '*/llvm-*/lib/libclang.so' | sort -V | tail -n 1)")" >> "$GITHUB_ENV"
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: model-mutations
+      # Every deliberately broken rule must produce a counterexample.
+      - run: cargo test --release --locked -p pressagio-model --features mutations
+
+  node-sdk:
+    name: node sdk (Node.js ${{ matrix.node }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "24"]
+    defaults:
+      run:
+        working-directory: sdk/node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: sdk/node/package-lock.json
+      - run: npm ci
+      - run: npm test
