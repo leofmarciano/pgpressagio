@@ -62,7 +62,7 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement, the maintainers
 of Pressagio at Marciano Theory SI, through GitHub: use the private reporting
 form of the repository
-(<https://github.com/leofmarciano/pressagio/security/advisories/new>), which
+(<https://github.com/leofmarciano/pgpressagio/security/advisories/new>), which
 only the maintainers can read, and say that the report concerns the Code of
 Conduct. Content on GitHub can also be reported to GitHub with the "Report
 content" option next to it.

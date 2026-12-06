@@ -10,7 +10,7 @@ body:
 
         **Do not report security problems here.** A stale read (a cached result served after an
         acknowledged write) is treated as a security problem: report it privately as described
-        in [SECURITY.md](https://github.com/leofmarciano/pressagio/blob/main/SECURITY.md).
+        in [SECURITY.md](https://github.com/leofmarciano/pgpressagio/blob/main/SECURITY.md).
   - type: dropdown
     id: component
     attributes:

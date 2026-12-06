@@ -116,5 +116,5 @@ Found by the managed-database benchmark and fixed before this release:
 - Release binaries are built for Linux x86_64 and aarch64 only. The npm packages and the
   crates are not published to a registry.
 
-[Unreleased]: https://github.com/leofmarciano/pressagio/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/leofmarciano/pressagio/releases/tag/v0.1.0
+[Unreleased]: https://github.com/leofmarciano/pgpressagio/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/leofmarciano/pgpressagio/releases/tag/v0.1.0

@@ -10,8 +10,8 @@ prove that the result is still current. If it cannot prove freshness, it falls b
 PostgreSQL. Uncertainty costs latency — never correctness.
 
 <p>
-  <a href="https://github.com/leofmarciano/pressagio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/leofmarciano/pressagio/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/leofmarciano/pressagio/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/leofmarciano/pressagio?sort=semver"></a>
+  <a href="https://github.com/leofmarciano/pgpressagio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/leofmarciano/pgpressagio/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/leofmarciano/pgpressagio/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/leofmarciano/pgpressagio?sort=semver"></a>
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
   <a href="#development"><img alt="Rust 1.90+" src="https://img.shields.io/badge/rust-1.90%2B-orange.svg"></a>
   <a href="docs/COMPATIBILITY.md"><img alt="PostgreSQL 16+" src="https://img.shields.io/badge/postgresql-16%2B-336791.svg"></a>
