@@ -148,14 +148,21 @@ impl TimeBound {
     }
 
     /// The ping anchor with the smallest valid bound at `t`, or why none is valid (the reason
-    /// of the latest ping).
+    /// of the latest ping). Pings sent after `t` do not apply to it. Any applicable ping that
+    /// sees the clock go backwards or the host suspended fails the bound, even if an older one
+    /// does not: an older ping's own sample may hide the jump (a boot clock read late after the
+    /// raw one), and relying on it would undo the check of the newer one.
     fn best_ping(&self, t: ClockReading) -> Result<(Nanos, Anchor), Fenced> {
         let mut best: Option<(Nanos, Anchor)> = None;
-        for a in &self.pings {
-            if let Ok(u) = upper_at(&self.cfg, Some((a.g, a.s)), t)
-                && best.is_none_or(|(b, _)| u < b)
-            {
-                best = Some((u, *a));
+        for a in self.pings.iter().filter(|a| a.s.raw <= t.raw) {
+            match upper_at(&self.cfg, Some((a.g, a.s)), t) {
+                Ok(u) => {
+                    if best.is_none_or(|(b, _)| u < b) {
+                        best = Some((u, *a));
+                    }
+                }
+                Err(Fenced::PingTooOld) => {}
+                Err(e) => return Err(e),
             }
         }
         match best {
@@ -166,10 +173,10 @@ impl TimeBound {
         }
     }
 
-    /// Round trip of the ping that gives the tightest bound (the measured `ε`: observability
-    /// and lead tuning), if recorded: the oldest kept anchor (see [`key`]).
-    pub fn anchor_rtt(&self) -> Option<Nanos> {
-        self.pings.front().and_then(|a| a.rtt)
+    /// Round trip of the ping that gives the tightest bound at `t` (the measured `ε`:
+    /// observability and lead tuning), if recorded.
+    pub fn anchor_rtt(&self, t: ClockReading) -> Option<Nanos> {
+        self.best_ping(t).ok().and_then(|(_, a)| a.rtt)
     }
 
     /// Forget everything (used when a heartbeat shows the clock-rate bound was violated).
@@ -357,6 +364,27 @@ mod tests {
             boot: Some(16),
         };
         assert_eq!(tb.upper(slept), Err(Fenced::SuspensionDetected));
+    }
+
+    #[test]
+    fn a_newer_ping_that_sees_a_suspension_fails_the_bound() {
+        let at = |raw, boot| ClockReading {
+            raw,
+            boot: Some(boot),
+        };
+        let mut tb = TimeBound::new(cfg());
+        // Ping a was sampled with its boot clock read late (8 after the raw one); b is exact
+        // and looser, so both are kept.
+        let a = tb.start_ping(at(0, 8));
+        assert!(tb.on_pong(a, 8));
+        let b = tb.start_ping(at(14, 14));
+        assert!(tb.on_pong(b, 40));
+        assert_eq!(tb.pings.len(), 2);
+        // A read before b was sent: only a applies.
+        assert_eq!(tb.upper(at(10, 18)), Ok(8 + 10 + 4));
+        // The host slept 12: b sees it, a's skewed sample hides it. The bound fails.
+        assert_eq!(tb.upper(at(31, 43)), Err(Fenced::SuspensionDetected));
+        assert_eq!(tb.anchor_rtt(at(31, 43)), None);
     }
 
     /// If the Sequencer clock advances at most (1+rho) times the local clock between pings,

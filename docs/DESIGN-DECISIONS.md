@@ -621,8 +621,14 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   their valid bounds. Each is an upper bound on its own, so the smallest is too. Bounds of
   different pings grow at the same rate, so their order never changes; a ping at least as tight
   as an older one replaces it, and what stays is tighter the older it is (it also expires first,
-  at `P_max`). With exact clocks, as in the model, a single anchor stays, as before.
-- Guarded by: unit tests `smallest_bound_of_recent_pings` and
+  at `P_max`). With exact clocks, as in the model, a single anchor stays, as before. A ping
+  sent after the instant asked about does not apply to it. Any applicable ping that sees the
+  clock go backwards or the host suspended fails the bound, even if an older ping does not:
+  each ping detects a suspension from its own sample of the two clocks, a late sample can hide
+  the jump, and falling back to an older ping would undo the check the latest ping makes. The
+  measured `ε` is the round trip of the ping that gives the bound now, never one past `P_max`.
+- Guarded by: unit tests `smallest_bound_of_recent_pings`,
+  `a_newer_ping_that_sees_a_suspension_fails_the_bound` and
   `time_bound_upper_bounds_sequencer_clock` in `pressagio_core::time_bound`; the model, which
   uses the same `TimeBound`.
 
