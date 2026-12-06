@@ -578,6 +578,28 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   explicit transaction); `sql/test.sql` (a deferred constraint trigger with an unqualified
   table name writes a row, and the seal's footprint holds it).
 
+## Quorum registration waited for every lane
+
+- Problem: in quorum mode the Gate registered an omen at every lane it holds and waited for all
+  of them to answer before waiting for the releases, though the release only needs a majority
+  of each configuration of its view. One slow or paused announcer held every write for as long
+  as it was away (up to the release timeout).
+- Impact: liveness and latency, not safety: the omen was on a majority either way. Locally, with
+  one of three announcers paused for 1 s every 4 s (16 connections, 1 500 ops/s, 20 % writes),
+  write p99 was 972 ms, the longest gap between acknowledged writes 1 009 ms, and the load
+  generator dropped about 3 250 operations per 30 s run.
+- Decision: the Gate returns from registration as soon as the lanes that answered form a quorum
+  of the view. Registrations still in flight are collected in the background: each joins the
+  omen, or is resolved at once at its lane if the omen was already resolved, so no omen stays
+  behind at any lane. Same runs: write p99 500 ms and 5.5 ms, longest gap 647 ms and 30 ms, no
+  operation dropped, 0 stale reads, and no pending omen at any lane after the run. The release
+  still waits for a majority of the lanes the omen was registered at when the wait started, so
+  a lane paused after registering can still delay it.
+- Guarded by: the quorum rule in `SPEC.md` (release from a majority of every configuration of
+  the view; resolution at every lane registered); the quorum model, where a transaction may
+  decide with registrations missing and a registration may land after the decision or the
+  abort, then is resolved.
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.
