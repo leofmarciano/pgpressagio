@@ -397,10 +397,11 @@ fn first_touch_no_remainder_serves_stale_read() {
 }
 
 /// Predicted announcement: a prediction can miss part of the footprint, so the commit must
-/// register what it does not cover.
+/// register what it does not cover. Depth-first: with every prediction to choose from, the
+/// counterexample sits at the edge of the breadth-first budget.
 #[test]
 fn predicted_no_remainder_serves_stale_read() {
-    expect_counterexample(
+    expect_deep_counterexample(
         presets::predicted(),
         Mutation::FirstTouchNoRemainder,
         "no stale read",
