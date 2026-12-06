@@ -221,6 +221,16 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
 - Decision: at `COMMIT` the Gate registers only the remainder of the footprint and waits for the
   release of every omen of the transaction. The early omen is resolved with the commit omen, at the
   end of the transaction.
+- When the transaction is already open, the footprint is read behind the write in the write's
+  own flight, and the client's `ReadyForQuery` waits for it. That costs the client the read's
+  execution, not a round trip, and the omen is registered one round trip earlier. A read in a
+  separate flight, after the client already had its `ReadyForQuery`, delayed the client's next
+  statement by that round trip. Measured locally (PostgreSQL 18, pgbench, 4 clients, `BEGIN;
+  UPDATE kv …; \sleep 1 ms; COMMIT`, prepared protocol, two runs each): transaction latency
+  3.11 → 2.86 ms, `COMMIT` 1.29 → 1.04 ms, release wait 722–736 → 461 µs, the `UPDATE`
+  unchanged at 0.34 ms. A group that opens the transaction itself (`BEGIN; UPDATE …` in one
+  simple query) still has its footprint read in a separate flight. A separate-flight read is
+  never prepared, since it must not fail after the client already has its `ReadyForQuery`.
 - Guarded by: presets `first_touch` and `first_touch_exc`; mutation `FirstTouchNoRemainder` in
   `first_touch_no_remainder_serves_stale_read`; `FirstTouchResolveAtRelease` in
   `first_touch_resolve_at_release_breaks_applied_through` and
