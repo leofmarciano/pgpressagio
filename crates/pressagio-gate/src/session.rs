@@ -1257,6 +1257,7 @@ impl Session {
             self.gate.counters.inc("wrapped_segments");
             return self.send_group(g, execs).await;
         }
+        let t_start = self.gate.now();
         g.push_to(&mut self.up_w);
         self.push_up(&own_sync(&[SEAL1_SQL, SEAL2_SQL]));
         flush_reading(&mut self.up_w, &mut self.up_r).await?;
@@ -1294,6 +1295,7 @@ impl Session {
             self.on_status(r.status);
             return Ok(());
         }
+        let t_sealed = self.gate.now();
         let fp = footprint(&s);
         let xid = s.rows.first().and_then(xid_of);
         let reg = if fp.is_empty() {
@@ -1332,12 +1334,20 @@ impl Session {
             self.on_status(o.status);
             return Ok(());
         }
+        let t_released = self.gate.now();
         let c = self.flight(&own_sync(&[COMMIT_SQL]), Mode::Hide).await;
         match c {
             Ok(c) => {
                 if let Some(r) = reg {
                     self.resolve(r);
                 }
+                let t_end = self.gate.now();
+                let n = &self.gate.counters;
+                n.add("wrapped_execute_ns", t_sealed.saturating_sub(t_start));
+                n.add("wrapped_register_ns", t_released.saturating_sub(t_sealed));
+                n.add("wrapped_commit_ns", t_end.saturating_sub(t_released));
+                n.add("wrapped_total_ns", t_end.saturating_sub(t_start));
+                n.inc("wrapped_timed");
                 if let Some(e) = c.error {
                     self.client.push(&e);
                 }
