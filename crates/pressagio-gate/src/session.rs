@@ -149,6 +149,8 @@ pub struct Session {
     seg_error: bool,
     /// The Gate opened a transaction around an autocommit write of the current pipeline.
     seg_wrapped: bool,
+    /// When that write's first segment was sent (its stage timers start there).
+    wrap_started: Option<u64>,
     /// Registrations to resolve at the next `ReadyForQuery` (a `COMMIT` sent without `Sync`).
     seg_regs: Vec<Reg>,
     /// `pressagio.armed` is set for the session (coarse path) and must be cleared.
@@ -253,6 +255,7 @@ async fn start(gate: Arc<Gate>, control: Arc<Client>, sock: TcpStream) -> std::i
         seg_open: false,
         seg_error: false,
         seg_wrapped: false,
+        wrap_started: None,
         seg_regs: Vec::new(),
         armed_session: false,
         early_reg: None,
@@ -879,6 +882,7 @@ impl Session {
         self.seg_open = false;
         self.seg_error = false;
         self.seg_wrapped = false;
+        self.wrap_started = None;
         self.status = new;
     }
 
@@ -1058,6 +1062,7 @@ impl Session {
             Plan::Commit => self.commit(&g, &execs).await?,
             Plan::Wrap => {
                 self.gate.counters.inc("wrapped_autocommit");
+                self.wrap_started = Some(self.gate.now());
                 self.push_hidden(&[BEGIN_SQL, ARM_LOCAL_SQL], simple);
                 self.seg_wrapped = true;
                 self.seg_open = true;
@@ -1257,7 +1262,8 @@ impl Session {
             self.gate.counters.inc("wrapped_segments");
             return self.send_group(g, execs).await;
         }
-        let t_start = self.gate.now();
+        // From the first segment of a pipelined write, which ran its statements already.
+        let t_start = self.wrap_started.take().unwrap_or_else(|| self.gate.now());
         g.push_to(&mut self.up_w);
         self.push_up(&own_sync(&[SEAL1_SQL, SEAL2_SQL]));
         flush_reading(&mut self.up_w, &mut self.up_r).await?;
