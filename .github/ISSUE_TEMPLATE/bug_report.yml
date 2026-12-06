@@ -1,0 +1,69 @@
+name: Bug report
+description: Something behaves differently from PostgreSQL or from the documentation.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report.
+
+        **Do not report security problems here.** A stale read (a cached result served after an
+        acknowledged write) is treated as a security problem: report it privately as described
+        in [SECURITY.md](https://github.com/leofmarciano/pressagio/blob/main/SECURITY.md).
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Gate
+        - Edge (sidecar)
+        - Edge (in process, Node.js)
+        - Relay
+        - Node.js SDK
+        - sql/install.sql
+        - pressagio CLI
+        - pressagio-bench
+        - Model checker
+        - Deployment (Docker, Kubernetes)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Pressagio version or commit
+      placeholder: "v0.1.0 or a commit hash"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: PostgreSQL version and service, client driver and version, topology, operating system and architecture.
+      placeholder: |
+        PostgreSQL 17 on Aurora, node-postgres 8.x, one Gate and an Edge sidecar, Linux aarch64
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead. For a difference from PostgreSQL, show the answer of a direct connection next to the answer through the Gate or the Edge.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The smallest SQL, program or pressagio-bench command that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and metrics
+      description: Relevant log lines and the counters of GET /metrics. Remove passwords and host names first.
+      render: text

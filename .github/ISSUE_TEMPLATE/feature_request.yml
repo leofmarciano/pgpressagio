@@ -1,0 +1,28 @@
+name: Feature request
+description: Propose a capability, a compatibility improvement or a protocol change.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should Pressagio do? If it changes a rule of docs/SPEC.md, say which one and why the change keeps cached reads provably current.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Workload and evidence
+      description: The workload this matters for, and any measurement that supports the request.
