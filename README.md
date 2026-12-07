@@ -111,6 +111,22 @@ tables, including p90, p99.9 and the database counters of every cell:
 | Writer CPU during YCSB-C | 96.8% | **23.3%** | **73.5 points lower** |
 | Writer reboot under the stale-read checker | — | **782,167 checked reads, 0 stale** | zero observed |
 
+What the slower rows buy:
+
+- **Writes are slower because Pressagio refuses to serve a stale read.** Before `COMMIT` is
+  released, the Gate makes the write's footprint known to every Edge. That is what keeps every
+  cached read current. In the same run, ReadySet and Redis with a 1 s TTL wrote at about direct
+  speed and paid in correctness instead. ReadySet served 67 and 987 stale reads per cell at 1%
+  and 20% writes, and Redis 11,884 and 37,926. pgpool-II's query cache was slower on writes
+  (1.28 s p50 at 20% writes) and still served 29,664 and 60,377 stale reads. Pressagio served
+  none. The tail cost is smaller than the median one: write p99 rose 23% at 1% writes.
+- **YCSB-A is the workload Pressagio is not built for.** Half of its operations update
+  Zipf-hot keys, and its 16 terminals run in closed loop. Every terminal waits for its update
+  before sending the next request, and the updates keep invalidating the entries the reads would
+  hit (45.1% hit rate). On the same cluster, YCSB-B, with 5% updates, gained 23% throughput and
+  YCSB-C gained 26% while the writer dropped from 96.8% to 23.3% CPU.
+  sysbench `oltp_read_write`, whose transactions also write, still came out 5% ahead.
+
 **Supabase PostgreSQL 17.12** (shared project, through its Supavisor session pooler)
 
 | Benchmark | Direct PostgreSQL | Pressagio | Result |
@@ -126,6 +142,24 @@ tables, including p90, p99.9 and the database counters of every cell:
 | sysbench `oltp_read_only`, 3 threads, 4 × 100,000 rows | 1,433 QPS | **5,630 QPS** | **3.93× throughput** |
 | sysbench `oltp_read_write`, 3 threads, 4 × 100,000 rows | 1,262 QPS | 1,069 QPS | −15% |
 | Edge and Gate kills under the stale-read checker, 3 runs | — | **241,698 checked reads, 0 stale** | zero observed |
+
+What the slower rows mean:
+
+- **Read p99 measures cache misses, not the cached path.** The Supabase cells ended at 92.9% and
+  93.8% cache hits (99.1% on Aurora). The slowest 1% of reads were misses, and a miss pays the
+  same pooler round trip as a direct read. The repetition with the warmest cache had a read p99
+  of 126 µs, against a direct median of 2,752 µs. Redis with application invalidation, also a
+  cache, showed the same p99 (2,933 µs). The HTTP endpoint, which ended at a 99.7% hit rate, had
+  a p99 1.97× better than direct.
+- **Writes cross the Supavisor pooler at least twice.** A write through the Gate makes at least
+  two round trips to the database: the statement and its footprint, then `COMMIT` after the
+  announcement. On Supabase, each round trip goes through a shared, multi-tenant pooler whose
+  latency varies between repetitions (direct read p50 1.0–1.7 ms at the same load). That write
+  cost is what kept all 459,415 reads checked on Supabase at 0 stale.
+- **sysbench `oltp_read_write` ran on three connections.** Supavisor caps a project at 15
+  session-mode client connections, so these cells ran 3 client threads in closed loop. Each
+  transaction's write wait then lowers throughput directly. At the same scale and connection
+  count, read-only sysbench reached 3.93× the direct throughput through Pressagio.
 
 ### Correctness under the same workload
 
@@ -606,10 +640,18 @@ non-negotiable:
 - dashboard endpoints that perform several small lookups per request;
 - multi-region read paths where every uncached read is expensive.
 
-The trade-off is explicit: writes pass through the Gate and wait for their announcement before
-`COMMIT` is released. In the managed-database benchmark, write p50 increased by 71% on Aurora
-and 128% on Supabase at 1% writes, and YCSB-A — a 50%-update workload — was slower than direct.
-Uncached reads also still pay the database round trip.
+The trade-off is explicit, and it is the one that makes the guarantee possible. Writes pass
+through the Gate and wait for their announcement before `COMMIT` is released. In the
+managed-database benchmark, write p50 rose 71% on Aurora and 128% on Supabase at 1% writes.
+YCSB-A, a 50%-update workload in closed loop, was slower than direct. Uncached reads still pay
+the database round trip.
+
+In exchange, every read is either current or goes to PostgreSQL. In the same run, every other
+cache served stale reads in at least one cell: ReadySet up to 987 per cell and up to 199,368 per
+sysbench read-write cell, Redis with a 1 s TTL up to 37,926, pgpool-II up to 60,377, and Redis
+with application invalidation 29.
+Pressagio served 0 stale reads in 9.9 million checked reads on managed databases. Meanwhile it
+cut point-read p50 4.57× on Aurora and 12.59× on Supabase and halved Aurora's CPU at equal load.
 
 That is not an implementation accident; it is the price of moving correctness work off the read
 path. Use `pressagio advise`, track selective tables, and measure with your own read/write mix.
