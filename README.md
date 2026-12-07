@@ -80,6 +80,53 @@ about US$20.30 of AWS, itemized in [`bench/results/aws-real/COST.md`](bench/resu
 | Node.js in-process read p50 | — | **1.78 µs** | microsecond reads |
 | Stale reads in managed-database cells | — | **0 in 9,414,077 Aurora checks and 459,415 Supabase checks** | zero observed |
 
+### All managed-database results
+
+Every Pressagio cell of the managed-database run, against the same load sent directly to the
+database. Medians of three repetitions; BenchBase YCSB cells are single runs. Point-read cells
+run open loop with Zipf 0.99 keys, at 2,000 ops/s on Aurora and 300 ops/s on Supabase. Full
+tables, including p90, p99.9 and the database counters of every cell:
+[`bench/results/aws-real/REPORT.md`](bench/results/aws-real/REPORT.md).
+
+**Amazon Aurora PostgreSQL 17.11** (`db.r7g.large`, I/O-Optimized)
+
+| Benchmark | Direct PostgreSQL | Pressagio | Result |
+|---|---:|---:|---:|
+| Point-read p50, 1% writes | 379 µs | **82.9 µs** | **4.57× faster** |
+| Point-read p99, 1% writes | 1,625 µs | **217 µs** | **7.50× faster** |
+| Write p50, 1% writes | 2,257 µs | 3,856 µs | +71% |
+| Write p99, 1% writes | 6,734 µs | 8,290 µs | +23% |
+| Point-read p50, 20% writes | 398 µs | **88.6 µs** | **4.50× faster** |
+| Point-read p99, 20% writes | 2,499 µs | **1,120 µs** | **2.23× faster** |
+| Write p50, 20% writes | 2,122 µs | 4,190 µs | +97% |
+| Write p99, 20% writes | 8,823 µs | 15,180 µs | +72% |
+| HTTP endpoint p50, 8 queries/request | 3.24 ms | **1.10 ms** | **2.94× faster** |
+| HTTP endpoint p99, 8 queries/request | 22.9 ms | **4.49 ms** | **5.10× faster** |
+| Database CPU at 8,000 ops/s | 51.0% | **25.4%** | **−50%** |
+| sysbench `oltp_read_only`, 64 threads | 11,283 QPS | **19,983 QPS** | **+77%** |
+| sysbench `oltp_read_write`, 64 threads | 5,448 QPS | **5,719 QPS** | **+5%** |
+| BenchBase YCSB-A, 50% updates | 3,001 txn/s | 1,760 txn/s | −41% |
+| BenchBase YCSB-B, 5% updates | 9,624 txn/s | **11,856 txn/s** | **+23%** |
+| BenchBase YCSB-C, read-only | 17,670 txn/s | **22,196 txn/s** | **+26%** |
+| Writer CPU during YCSB-C | 96.8% | **23.3%** | **73.5 points lower** |
+| Writer reboot under the stale-read checker | — | **782,167 checked reads, 0 stale** | zero observed |
+
+**Supabase PostgreSQL 17.12** (shared project, through its Supavisor session pooler)
+
+| Benchmark | Direct PostgreSQL | Pressagio | Result |
+|---|---:|---:|---:|
+| Point-read p50, 1% writes | 1,038 µs | **82.4 µs** | **12.59× faster** |
+| Point-read p99, 1% writes | 2,752 µs | 2,851 µs | 4% slower |
+| Write p50, 1% writes | 2,961 µs | 6,746 µs | +128% |
+| Point-read p50, 20% writes | 1,048 µs | **83.5 µs** | **12.55× faster** |
+| Point-read p99, 20% writes | 2,294 µs | 2,826 µs | 23% slower |
+| Write p50, 20% writes | 2,783 µs | 6,402 µs | +130% |
+| HTTP endpoint p50, 8 queries/request | 14.7 ms | **1.08 ms** | **13.59× faster** |
+| HTTP endpoint p99, 8 queries/request | 16.9 ms | **8.61 ms** | **1.97× faster** |
+| sysbench `oltp_read_only`, 3 threads, 4 × 100,000 rows | 1,433 QPS | **5,630 QPS** | **3.93× throughput** |
+| sysbench `oltp_read_write`, 3 threads, 4 × 100,000 rows | 1,262 QPS | 1,069 QPS | −15% |
+| Edge and Gate kills under the stale-read checker, 3 runs | — | **241,698 checked reads, 0 stale** | zero observed |
+
 ### Correctness under the same workload
 
 Speed is easy when correctness is optional. This table is the interesting one: the same
@@ -539,6 +586,7 @@ Core tuning lives in [`deploy/k8s/base/config.yaml`](deploy/k8s/base/config.yaml
 |---|---:|---|
 | `PRESSAGIO_TAU_US` | `250` | Duration of one protocol tick, in microseconds. Shorter ticks shorten the wait of every write, at the cost of more heartbeats and more frequent forced epoch changes ([tick length](docs/DESIGN-DECISIONS.md#tick-length)). |
 | `PRESSAGIO_LEAD` | `8` | Default write-announcement lead, in ticks. Unset, it is 2 ms worth of ticks; set it again when changing `PRESSAGIO_TAU_US`. |
+| `PRESSAGIO_PREDICT` | `on` | Register an autocommit write's predicted footprint while its statement runs ([predicted announcement](docs/DESIGN-DECISIONS.md#predicted-announcement-of-autocommit-writes)). Off when the tripwire is on. |
 | `PRESSAGIO_LEASE_MS` | `1000` | Sequencer lease period used for active/standby failover. |
 | `PRESSAGIO_RHO_PPM` | `500` | Clock-rate error bound used by the protocol's time model. |
 | `PRESSAGIO_SEQUENCER` | both StatefulSet pods | Sequencer endpoints followed by Gates and Relays. |
