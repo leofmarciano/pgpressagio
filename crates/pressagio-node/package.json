@@ -1,6 +1,6 @@
 {
   "name": "@pressagio/edge-native",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The Pressagio Edge in process (napi-rs): prebuilt native binding used by @pressagio/node for the in-process pg path.",
   "license": "Apache-2.0",
   "author": "Marciano Theory SI (https://marcianotheory.com)",

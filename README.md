@@ -21,7 +21,7 @@ PostgreSQL. Uncertainty costs latency — never correctness.
 
 <sub>An open-source infrastructure project by <strong>Marciano Theory SI</strong>.</sub>
 
-<sub><strong>Status:</strong> 0.1.0, first public release, experimental. See <a href="#project-status">Project status</a> and the <a href="CHANGELOG.md">changelog</a>.</sub>
+<sub><strong>Status:</strong> 0.2.0, experimental. See <a href="#project-status">Project status</a> and the <a href="CHANGELOG.md">changelog</a>.</sub>
 
 <table>
   <tr>
@@ -453,8 +453,8 @@ There is no magic mutable production tag: build the exact commit you intend to r
 to your registry.
 
 ```sh
-docker build -t registry.example.com/pressagio:0.1.0 .
-docker push registry.example.com/pressagio:0.1.0
+docker build -t registry.example.com/pressagio:0.2.0 .
+docker push registry.example.com/pressagio:0.2.0
 ```
 
 Point the overlay at that immutable image by adding this override to
@@ -465,7 +465,7 @@ than editing the example in place:
 images:
   - name: pressagio
     newName: registry.example.com/pressagio
-    newTag: "0.1.0"
+    newTag: "0.2.0"
 ```
 
 Equivalently, with the optional standalone Kustomize CLI:
@@ -473,7 +473,7 @@ Equivalently, with the optional standalone Kustomize CLI:
 ```sh
 (
   cd deploy/k8s/overlays/example
-  kustomize edit set image pressagio=registry.example.com/pressagio:0.1.0
+  kustomize edit set image pressagio=registry.example.com/pressagio:0.2.0
 )
 ```
 
@@ -554,7 +554,7 @@ spec:
                   key: url
 
         - name: pressagio-edge
-          image: registry.example.com/pressagio:0.1.0
+          image: registry.example.com/pressagio:0.2.0
           command: ["pressagio-edge"]
           env:
             - name: PRESSAGIO_EDGE_MODE
