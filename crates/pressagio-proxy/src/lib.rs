@@ -15,7 +15,8 @@ pub mod stream;
 pub mod wall;
 
 pub use startup::{
-    accept_startup, connect_upstream, frontend, is_replication, own_flight, passthrough,
+    accept_startup, connect_upstream, frontend, is_replication, own_flight, own_prepare,
+    own_prepared, passthrough,
 };
 
 use bytes::{Bytes, BytesMut};

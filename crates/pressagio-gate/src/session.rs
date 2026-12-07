@@ -12,8 +12,8 @@ use pressagio_pgwire::frontend::Frontend;
 use pressagio_proxy::{
     ClientGone, Group, Mode, MsgReader, MsgWriter, Outcome, Owed, OwedQueue, PAUSE, Stop,
     accept_startup, columns_text, connect_upstream, error_message, expected_terminals,
-    flush_reading, frontend, io_err, is_replication, own_flight, passthrough, ready, relay_auth,
-    relay_until, spawn_reader_watched,
+    flush_reading, frontend, io_err, is_replication, own_flight, own_prepare, own_prepared,
+    passthrough, ready, relay_auth, relay_until, spawn_reader_watched,
 };
 use pressagio_sql::{Class, RESERVED_PREFIX, TxnKind, guarded_param_ok};
 use tokio::net::TcpStream;
@@ -23,10 +23,10 @@ use tokio_postgres::Client;
 
 use crate::state::{Classified, Gate, Reg};
 
-/// Name of the Gate's own statement and portal. Each own statement is created, run and closed
-/// in one message flight (never the client's unnamed statement or portal, and nothing of the
-/// Gate's stays in `pg_prepared_statements`). A flight that fails half-way leaves it
-/// behind; the next flight starts by closing it.
+/// Name of the Gate's own portal, and of its one-flight statement: a statement outside
+/// [`PREPARED`] (or any statement before the session has them) is created, run and closed in
+/// one message flight, never as the client's unnamed statement or portal. A flight that fails
+/// half-way leaves it behind; the next flight starts by closing it.
 const OWN: &str = "__prs_o";
 /// Terminal responses of one own statement (see [`own`]).
 const OWN_TERMINALS: usize = 7;
@@ -43,10 +43,13 @@ const SELF_SQL: &str = "SELECT pg_backend_pid(), (extract(epoch from a.backend_s
      current_setting('pressagio.gate', true) FROM pg_stat_activity a \
      WHERE a.pid = pg_backend_pid()";
 const BEGIN_SQL: &str = "BEGIN";
-const SEAL1_SQL: &str = "SET CONSTRAINTS ALL IMMEDIATE";
-/// The footprint so far, and the transaction id (tripwire: commits are matched to omens by
-/// it; `NULL` while the transaction has not written).
-const SEAL2_SQL: &str = "SELECT coalesce(current_setting('pressagio.fp', true), ''), \
+/// The seal (sql/install.sql): deferred constraint triggers run, then the footprint and the
+/// transaction id (tripwire: commits are matched to omens by it; `NULL` while the transaction
+/// has not written).
+const SEAL_SQL: &str = "SELECT fp, xid FROM pressagio.seal()";
+/// The footprint so far and the transaction id, without running deferred triggers (the first
+/// write of a transaction, announced before it commits).
+const FOOTPRINT_SQL: &str = "SELECT coalesce(current_setting('pressagio.fp', true), ''), \
      pg_current_xact_id_if_assigned()::text";
 const COMMIT_SQL: &str = "COMMIT";
 const ROLLBACK_SQL: &str = "ROLLBACK";
@@ -59,6 +62,55 @@ const ARM_LOCAL_SQL: &str = "SELECT set_config('pressagio.armed', 'on', true)";
 const ARM_SESSION_SQL: &str = "SELECT set_config('pressagio.armed', 'on', false)";
 const DISARM_SQL: &str = "SELECT set_config('pressagio.armed', '', false)";
 
+/// The Gate's statements that run on every write (and around the coarse path), prepared once
+/// per session (at the session setup) under these names and then run with Bind/Execute only:
+/// no parse and plan per write. A group that may drop prepared statements (`DISCARD`,
+/// `DEALLOCATE ALL`, `DEALLOCATE` of one of these names) makes the session use one-flight
+/// statements (see [`OWN`]) until the next session setup prepares them again.
+const PREPARED: &[(&str, &str)] = &[
+    (BEGIN_SQL, "__prs_o_begin"),
+    (ARM_LOCAL_SQL, "__prs_o_arm"),
+    (SEAL_SQL, "__prs_o_seal"),
+    (FOOTPRINT_SQL, "__prs_o_footprint"),
+    (COMMIT_SQL, "__prs_o_commit"),
+    (ARM_SESSION_SQL, "__prs_o_arm_session"),
+    (DISARM_SQL, "__prs_o_disarm"),
+];
+/// Terminal responses of one run of a prepared statement (see [`own_prepared`]).
+const PREPARED_TERMINALS: usize = 4;
+
+fn prepared_name(sql: &str) -> Option<&'static str> {
+    PREPARED.iter().find(|(s, _)| *s == sql).map(|(_, n)| *n)
+}
+
+/// Whether `e` reports a statement of the Gate's own as missing: something dropped them
+/// behind the Gate's back (`DEALLOCATE ALL` run by a function or a trigger).
+fn own_missing(e: &Message) -> bool {
+    let Ok(pressagio_pgwire::backend::Backend::ErrorResponse { fields }) =
+        pressagio_pgwire::backend::Backend::decode(e)
+    else {
+        return false;
+    };
+    let field = |c: u8| {
+        fields
+            .iter()
+            .find(|(k, _)| *k == c)
+            .map(|(_, v)| v.as_str())
+    };
+    field(b'C') == Some("26000") && field(b'M').is_some_and(|m| m.contains(RESERVED_PREFIX))
+}
+
+/// What the client sees when its transaction was aborted because the Gate's statements were
+/// dropped while it ran.
+fn own_missing_error() -> Message {
+    error_message(
+        "ERROR",
+        "40001",
+        "pressagio: the transaction dropped the Gate's prepared statements (DEALLOCATE inside a \
+         function or trigger) and was aborted; retry it",
+    )
+}
+
 fn sync() -> Message {
     frontend(Frontend::Sync)
 }
@@ -66,16 +118,6 @@ fn sync() -> Message {
 /// One own statement in one flight (see [`OWN`]).
 fn own(sql: &str, params: Vec<Option<Bytes>>) -> Vec<Message> {
     own_flight(OWN, sql, params)
-}
-
-fn own_all(sqls: &[&str]) -> Vec<Message> {
-    sqls.iter().flat_map(|s| own(s, vec![])).collect()
-}
-
-fn own_sync(sqls: &[&str]) -> Vec<Message> {
-    let mut v = own_all(sqls);
-    v.push(sync());
-    v
 }
 
 /// Statement and portal names clients may not use (the Edge's own names pass).
@@ -159,6 +201,8 @@ pub struct Session {
     /// statement completed, and its footprint. Resolved when the transaction ends; the commit
     /// registers the rest of the footprint and waits for both releases.
     early_reg: Option<(Reg, Vec<Token>)>,
+    /// The statements of [`PREPARED`] exist in the upstream session.
+    prepared: bool,
 }
 
 pub async fn handle(gate: Arc<Gate>, control: Arc<Client>, sock: TcpStream) {
@@ -259,6 +303,7 @@ async fn start(gate: Arc<Gate>, control: Arc<Client>, sock: TcpStream) -> std::i
         seg_regs: Vec::new(),
         armed_session: false,
         early_reg: None,
+        prepared: false,
     };
     if let Err(e) = s.session_setup().await {
         s.client.push(&error_message(
@@ -280,6 +325,19 @@ async fn start(gate: Arc<Gate>, control: Arc<Client>, sock: TcpStream) -> std::i
 }
 
 impl Session {
+    /// Note an error of `e`: if it reports the Gate's statements missing, stop using them
+    /// until the next session setup prepares them again. Returns whether it did.
+    fn note_own_missing(&mut self, e: Option<&Message>) -> bool {
+        let missing = e.is_some_and(own_missing);
+        if missing {
+            self.prepared = false;
+            self.needs_setup = true;
+            self.locks_lost = true;
+            self.gate.counters.inc("own_statements_missing");
+        }
+        missing
+    }
+
     fn owner(&self) -> Owner {
         Owner {
             gate: self.gate.cfg.gate_id,
@@ -493,18 +551,43 @@ impl Session {
         self.relay(mode).await
     }
 
+    /// The messages of the Gate's own statements `sqls` and their number of terminal
+    /// responses: runs of the prepared statements when the session has them, one-flight
+    /// statements otherwise.
+    fn hidden(&self, sqls: &[&str]) -> (Vec<Message>, usize) {
+        let mut msgs = Vec::new();
+        let mut terminals = 0;
+        for sql in sqls {
+            match prepared_name(sql).filter(|_| self.prepared) {
+                Some(name) => {
+                    msgs.extend(own_prepared(OWN, name));
+                    terminals += PREPARED_TERMINALS;
+                }
+                None => {
+                    msgs.extend(own(sql, vec![]));
+                    terminals += OWN_TERMINALS;
+                }
+            }
+        }
+        (msgs, terminals)
+    }
+
+    /// [`Self::hidden`] followed by `Sync`, for one flight.
+    fn hidden_sync(&self, sqls: &[&str]) -> Vec<Message> {
+        let (mut msgs, _) = self.hidden(sqls);
+        msgs.push(sync());
+        msgs
+    }
+
     /// Queue hidden own statements in front of the next client messages. A simple `Query`
     /// cannot follow extended messages safely (after an error the server would skip it
     /// until a `Sync` that never comes), so the prefix of a simple query gets its own `Sync`.
     fn push_hidden(&mut self, sqls: &[&str], simple: bool) {
-        let msgs = own_all(sqls);
+        let (msgs, n) = self.hidden(sqls);
         self.push_up(&msgs);
         // After an error the server skips everything up to the next `Sync`: nothing comes back.
         if !self.seg_error {
-            self.owed.push(Owed::Terminals {
-                hide: true,
-                n: sqls.len() * OWN_TERMINALS,
-            });
+            self.owed.push(Owed::Terminals { hide: true, n });
         }
         if simple {
             self.up_w.push(&sync());
@@ -519,7 +602,10 @@ impl Session {
         }
         match m.tag {
             // Also the error of a hidden statement: the client's next messages are skipped.
-            b'E' => self.seg_error = true,
+            b'E' => {
+                self.seg_error = true;
+                self.note_own_missing(Some(&m));
+            }
             b'Z' => self.on_status(m.body.first().copied().unwrap_or(b'I')),
             _ => {}
         }
@@ -566,7 +652,27 @@ impl Session {
                 return Err(io_err("epoch changed"));
             }
         }
-        let o = self.flight(&own_sync(&[SELF_SQL]), Mode::Capture).await?;
+        // The statements of every write are (re)created in the same flight.
+        let mut msgs: Vec<Message> = PREPARED
+            .iter()
+            .flat_map(|(sql, name)| own_prepare(name, sql))
+            .collect();
+        msgs.extend(own(SELF_SQL, vec![]));
+        msgs.push(sync());
+        let o = self.flight(&msgs, Mode::Capture).await?;
+        if let Some(e) = o.error {
+            // Most likely a database whose sql/install.sql predates this Gate.
+            let text = match pressagio_pgwire::backend::Backend::decode(&e) {
+                Ok(pressagio_pgwire::backend::Backend::ErrorResponse { fields }) => {
+                    fields.into_iter().find(|(c, _)| *c == b'M').map(|(_, m)| m)
+                }
+                _ => None,
+            };
+            return Err(io_err(format!(
+                "{} (run sql/install.sql of this release on the database)",
+                text.unwrap_or_else(|| "own statements".into())
+            )));
+        }
         let row = o.rows.first().ok_or_else(|| io_err("no backend row"))?;
         let cols = columns_text(row);
         let pid: u32 = cols
@@ -591,6 +697,7 @@ impl Session {
         };
         self.epoch = e;
         self.needs_setup = false;
+        self.prepared = true;
         Ok(())
     }
 
@@ -815,7 +922,9 @@ impl Session {
     async fn end_refused_pipeline(&mut self) -> std::io::Result<()> {
         self.drain().await?;
         if self.seg_wrapped {
-            let o = self.flight(&own_sync(&[ROLLBACK_SQL]), Mode::Hide).await?;
+            let o = self
+                .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
+                .await?;
             self.on_status(o.status);
         } else if self.seg_open {
             let o = self.flight(&[sync()], Mode::Hide).await?;
@@ -841,7 +950,11 @@ impl Session {
         {
             return Ok(());
         }
-        let o = self.flight(&own_sync(&[SEAL2_SQL]), Mode::Capture).await?;
+        // One-flight: the client's group may have dropped the Gate's prepared statements (a
+        // function running `DEALLOCATE ALL`), and the client already has its `ReadyForQuery`.
+        let mut probe = own(FOOTPRINT_SQL, vec![]);
+        probe.push(sync());
+        let o = self.flight(&probe, Mode::Capture).await?;
         self.on_status(o.status);
         let fp = o
             .rows
@@ -1020,6 +1133,11 @@ impl Session {
                 Class::Harmless { redo_setup: true } | Class::Write { redo_setup: true }
             )
         });
+        if redo {
+            // The group may drop the prepared statements before the Gate's own statements that
+            // follow it in the same flight run.
+            self.prepared = false;
+        }
         let mut plan = self.plan(&execs);
         if !matches!(plan, Plan::Forward { .. } | Plan::Refuse(_)) {
             // Settle what is owed: a pending error means the server skips this group.
@@ -1162,7 +1280,7 @@ impl Session {
     /// to report.
     async fn seal(&mut self) -> std::io::Result<Result<(Vec<Token>, Option<u64>), Message>> {
         let o = self
-            .flight(&own_sync(&[SEAL1_SQL, SEAL2_SQL]), Mode::Capture)
+            .flight(&self.hidden_sync(&[SEAL_SQL]), Mode::Capture)
             .await?;
         if let Some(e) = o.error {
             return Ok(Err(e));
@@ -1172,7 +1290,9 @@ impl Session {
 
     /// A failure around the client's `COMMIT`: roll back (hidden), report `err`.
     async fn abort_commit(&mut self, g: &Group, err: Message) -> std::io::Result<()> {
-        let o = self.flight(&own_sync(&[ROLLBACK_SQL]), Mode::Hide).await?;
+        let o = self
+            .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
+            .await?;
         self.on_status(o.status);
         self.refuse(g, err).await
     }
@@ -1183,7 +1303,14 @@ impl Session {
     async fn commit(&mut self, g: &Group, execs: &[Class]) -> std::io::Result<()> {
         let (mut fp, xid) = match self.seal().await? {
             Ok(x) => x,
-            Err(e) => return self.abort_commit(g, e).await,
+            Err(e) => {
+                let e = if self.note_own_missing(Some(&e)) {
+                    own_missing_error()
+                } else {
+                    e
+                };
+                return self.abort_commit(g, e).await;
+            }
         };
         if self.txn_coarse {
             fp.push(Token::all());
@@ -1265,7 +1392,8 @@ impl Session {
         // From the first segment of a pipelined write, which ran its statements already.
         let t_start = self.wrap_started.take().unwrap_or_else(|| self.gate.now());
         g.push_to(&mut self.up_w);
-        self.push_up(&own_sync(&[SEAL1_SQL, SEAL2_SQL]));
+        let seal = self.hidden_sync(&[SEAL_SQL]);
+        self.push_up(&seal);
         flush_reading(&mut self.up_w, &mut self.up_r).await?;
         self.drain().await?;
         // An error reported while draining (the client's or our BEGIN's) already reached the
@@ -1289,12 +1417,16 @@ impl Session {
             return Ok(());
         }
         if failed_before || o.error.is_some() || o.status == b'E' || s.error.is_some() {
-            let r = self.flight(&own_sync(&[ROLLBACK_SQL]), Mode::Hide).await?;
+            let missing = self.note_own_missing(s.error.as_ref());
+            let r = self
+                .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
+                .await?;
             if !failed_before
                 && o.error.is_none()
                 && let Some(e) = s.error
             {
-                self.client.push(&e);
+                self.client
+                    .push(&if missing { own_missing_error() } else { e });
             }
             self.client.push(&ready(r.status));
             self.client.flush().await?;
@@ -1312,7 +1444,9 @@ impl Session {
             match self.register(fp, self.owner(), xid).await {
                 Ok(r) => Some(r),
                 Err(e) => {
-                    let r = self.flight(&own_sync(&[ROLLBACK_SQL]), Mode::Hide).await?;
+                    let r = self
+                        .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
+                        .await?;
                     self.client.push(&error_message(
                         "ERROR",
                         "57P03",
@@ -1328,7 +1462,9 @@ impl Session {
         if let Some(r) = reg
             && self.gate.await_release(r).await.is_err()
         {
-            let o = self.flight(&own_sync(&[ROLLBACK_SQL]), Mode::Hide).await?;
+            let o = self
+                .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
+                .await?;
             self.resolve(r);
             self.client.push(&error_message(
                 "ERROR",
@@ -1341,8 +1477,30 @@ impl Session {
             return Ok(());
         }
         let t_released = self.gate.now();
-        let c = self.flight(&own_sync(&[COMMIT_SQL]), Mode::Hide).await;
+        let c = self
+            .flight(&self.hidden_sync(&[COMMIT_SQL]), Mode::Hide)
+            .await;
         match c {
+            Ok(c) if c.status == b'E' => {
+                // The `COMMIT` did not run (its statement was dropped during the seal): the
+                // transaction is still open and failed.
+                let missing = self.note_own_missing(c.error.as_ref());
+                let r = self
+                    .flight(&self.hidden_sync(&[ROLLBACK_SQL]), Mode::Hide)
+                    .await?;
+                if let Some(reg) = reg {
+                    self.resolve(reg);
+                }
+                if missing {
+                    self.client.push(&own_missing_error());
+                } else if let Some(e) = c.error {
+                    self.client.push(&e);
+                }
+                self.client.push(&ready(r.status));
+                self.client.flush().await?;
+                self.on_status(r.status);
+                Ok(())
+            }
             Ok(c) => {
                 if let Some(r) = reg {
                     self.resolve(r);

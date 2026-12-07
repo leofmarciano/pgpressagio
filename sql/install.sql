@@ -448,6 +448,20 @@ ALTER EVENT TRIGGER pressagio_drop ENABLE ALWAYS;
 CREATE OR REPLACE FUNCTION pressagio.check_epoch(e bigint) RETURNS boolean
 LANGUAGE sql STABLE AS $$ SELECT current = e FROM pressagio.epoch $$;
 
+-- The seal, run by the Gate right before it registers a commit: deferred constraint triggers
+-- run now (they may write, and their rows belong in the footprint), then the footprint and the
+-- transaction id are read. One statement, so the Gate pays one execution for it. The user's
+-- deferred triggers run inside it and must see the caller's search_path, as they would at
+-- COMMIT: it is left out of the search_path pinning below, and every name in it is qualified.
+CREATE OR REPLACE FUNCTION pressagio.seal(OUT fp pg_catalog.text, OUT xid pg_catalog.text)
+LANGUAGE plpgsql VOLATILE AS $$
+BEGIN
+    SET CONSTRAINTS ALL IMMEDIATE;
+    fp := coalesce(pg_catalog.current_setting('pressagio.fp', true), '');
+    xid := pg_catalog.pg_current_xact_id_if_assigned()::pg_catalog.text;
+END
+$$;
+
 -- Name resolution inside Pressagio functions must not depend on the caller: triggers run on
 -- every write and DDL, and a user object (an operator, a function, a temp table) earlier in
 -- the caller's search_path would otherwise be executed by them.
@@ -457,9 +471,10 @@ DECLARE
 BEGIN
     FOR f IN SELECT p.oid::regprocedure FROM pg_proc p
              WHERE p.pronamespace = 'pressagio'::regnamespace
-               -- The inlined token helpers qualify every name instead (see their definition).
+               -- The inlined token helpers and the seal qualify every name instead (see their
+               -- definitions).
                AND p.proname NOT IN ('token', 'token_all', 'token_table', 'token_pk', 'token_col',
-                                     'token_range') LOOP
+                                     'token_range', 'seal') LOOP
         EXECUTE format('ALTER FUNCTION %s SET search_path = pg_catalog, pressagio, pg_temp', f);
     END LOOP;
 END

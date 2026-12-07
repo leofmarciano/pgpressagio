@@ -547,6 +547,37 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   footprint of an UPDATE that leaves the key and the tracked columns unchanged; no token helper
   with a `SET` clause or declared IMMUTABLE).
 
+## Cost of the Gate's own statements
+
+- Problem: the Gate wraps every autocommit write in statements of its own (`BEGIN`, the arm, the
+  seal, `COMMIT`), and runs the seal before every client `COMMIT`. Each was created, run and
+  closed in its flight (Close, Parse, Bind, Execute, Close: seven messages), so PostgreSQL parsed
+  and planned all of them on every write. The seal was two statements (`SET CONSTRAINTS ALL
+  IMMEDIATE`, then a `SELECT` of the footprint and the transaction id).
+- Impact: cost only. In PostgreSQL alone, the wrapped sequence of one single-row UPDATE took
+  1.18–1.26 ms with every statement parsed and 0.86–0.98 ms prepared; one seal statement instead
+  of two took 0.171 ms against 0.186 ms.
+- Decision: the session setup prepares the statements of every write once (`__prs_o_*`, visible
+  in `pg_prepared_statements`), and each run is Close, Bind, Execute, Close of the Gate's portal.
+  A client group that may drop prepared statements (`DISCARD`, `DEALLOCATE ALL`) makes the
+  session use one-flight statements for that group, since the Gate's statements after it in the
+  same flight would find nothing, and the next session setup prepares them again; `DEALLOCATE`
+  of a `__prs_` name is already refused. A function or trigger can still run `DEALLOCATE ALL`
+  during a write. The seal or the `COMMIT` then fails with `26000` on a `__prs_` name, the
+  transaction is rolled back and the client gets `40001` (retry), and the session stops using
+  the prepared statements until its next setup. `ROLLBACK` is never prepared, so the rollback
+  does not depend on them. The first-touch read in a separate flight is never prepared either,
+  since its failure would abort a transaction whose client already has its `ReadyForQuery`. The seal is one function, `pressagio.seal()`, which
+  runs `SET CONSTRAINTS ALL IMMEDIATE` and returns the footprint and the transaction id. It
+  carries no `SET search_path`: the client's deferred triggers run inside it and must resolve
+  names as they would at `COMMIT`, so every name in its body is qualified instead. A database
+  whose `install.sql` predates the function refuses the session setup, with the server's message.
+- Guarded by: `crates/pressagio-gate/tests/prepared_statements.rs` (`DEALLOCATE ALL` and
+  `DISCARD ALL` alone, in the flight of an autocommit write, inside a transaction and in the
+  flight of its `COMMIT`; a function running `DEALLOCATE ALL` in an autocommit write and in an
+  explicit transaction); `sql/test.sql` (a deferred constraint trigger with an unqualified
+  table name writes a row, and the seal's footprint holds it).
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.

@@ -53,6 +53,7 @@ pub const COUNTERS: &[&str] = &[
     "wrapped_segments",
     "first_touch_announced",
     "first_touch_skipped",
+    "own_statements_missing",
     "tripwire_commits_checked",
     "tripwire_alarms",
     "tripwire_errors",
