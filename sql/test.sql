@@ -89,6 +89,24 @@ BEGIN
     END LOOP;
     ASSERT array_length(got, 1) = 4, 'unexpected tokens: ' || array_to_string(got, ',');
 END $$;
+-- An UPDATE that changes neither the key nor a tracked column appends its tokens once.
+SELECT set_config('pressagio.fp', '', true) IS NOT NULL AS cleared;
+UPDATE pressagio_test_accounts SET balance = balance + 1 WHERE id = 42;
+DO $$
+DECLARE
+    r integer := (SELECT id FROM pressagio.tracked WHERE root = 'pressagio_test_accounts'::regclass);
+BEGIN
+    ASSERT current_setting('pressagio.fp') = pressagio.token_table(r) || pressagio.token_pk(r, '42')
+                                             || pressagio.token_col(r, 'tenant_id', '8'),
+        'unchanged key and columns: ' || current_setting('pressagio.fp');
+END $$;
+-- The token helpers run several times per written row and must stay inlinable: no SET clause
+-- (it forbids inlining), not IMMUTABLE (their body is STABLE).
+DO $$ BEGIN
+    ASSERT NOT EXISTS (SELECT FROM pg_proc WHERE pronamespace = 'pressagio'::regnamespace
+                       AND proname LIKE 'token%' AND (proconfig IS NOT NULL OR provolatile = 'i')),
+        'token helpers must have no SET clause and must not be IMMUTABLE';
+END $$;
 -- Bulk: past 64 rows the trigger stops (WHEN) and TABLE(R) is in the footprint.
 INSERT INTO pressagio_test_accounts SELECT g, 1, 0 FROM generate_series(1000, 1200) g;
 DO $$ BEGIN
