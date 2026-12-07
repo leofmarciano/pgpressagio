@@ -1781,7 +1781,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-backpack"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64 0.23.1",
  "chacha20poly1305",
@@ -1793,7 +1793,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-bench"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-channel",
  "bytes",
@@ -1812,7 +1812,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "pg_query",
@@ -1826,7 +1826,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "criterion",
  "foldhash",
@@ -1837,7 +1837,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-edge"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "console-subscriber",
@@ -1860,7 +1860,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-gate"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "console-subscriber",
@@ -1878,7 +1878,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-model"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "pressagio-core",
  "pressagio-shm",
@@ -1888,7 +1888,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-node"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "napi",
  "napi-build",
@@ -1899,7 +1899,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-pgwire"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "criterion",
@@ -1907,7 +1907,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-proto"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "crc32fast",
  "criterion",
@@ -1916,7 +1916,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-proxy"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "pressagio-core",
@@ -1927,7 +1927,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-relay"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bytes",
  "pressagio-core",
@@ -1938,7 +1938,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-shm"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "criterion",
  "memmap2",
@@ -1947,7 +1947,7 @@ dependencies = [
 
 [[package]]
 name = "pressagio-sql"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "criterion",
  "pg_query",
