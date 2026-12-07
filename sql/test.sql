@@ -107,22 +107,65 @@ DO $$ BEGIN
                        AND proname LIKE 'token%' AND (proconfig IS NOT NULL OR provolatile = 'i')),
         'token helpers must have no SET clause and must not be IMMUTABLE';
 END $$;
--- Bulk: past 64 rows the trigger stops (WHEN) and coarsens the footprint to TABLE(R) plus ALL:
--- rows past the cap cannot be named, so a fine-grained read token would otherwise not intersect
--- the footprint and the entry would be served stale.
-INSERT INTO pressagio_test_accounts SELECT g, 1, 0 FROM generate_series(1000, 1200) g;
-DO $$ BEGIN
-    ASSERT current_setting('pressagio.full_' ||
-        (SELECT id FROM pressagio.tracked WHERE root = 'pressagio_test_accounts'::regclass), true) = '1', 'full marker';
-    ASSERT position(pressagio.token_all() IN current_setting('pressagio.fp')) > 0, 'ALL past the cap';
-END $$;
--- Savepoint rollback also rolls back the footprint appended inside it.
+-- Savepoint rollback also rolls back the footprint appended inside it. Checked before the bulk
+-- statements below: past the cap the trigger no longer runs, and the footprint would not grow.
 SET LOCAL pressagio_test.fp_len = '0';
 SELECT set_config('pressagio_test.fp_len', length(current_setting('pressagio.fp'))::text, true) IS NOT NULL AS saved;
 SAVEPOINT s1;
 DELETE FROM pressagio_test_accounts WHERE id = 42;
+DO $$ BEGIN
+    ASSERT length(current_setting('pressagio.fp')) > current_setting('pressagio_test.fp_len')::int,
+        'footprint grows inside the savepoint';
+END $$;
 ROLLBACK TO SAVEPOINT s1;
 DO $$ BEGIN ASSERT length(current_setting('pressagio.fp')) = current_setting('pressagio_test.fp_len')::int, 'savepoint'; END $$;
+-- Counts the 16-character tokens of the footprint equal to `x`.
+CREATE FUNCTION pg_temp.fp_count(x text) RETURNS bigint LANGUAGE sql AS $$
+    SELECT count(*) FROM generate_series(1, length(current_setting('pressagio.fp')), 16) i
+    WHERE substr(current_setting('pressagio.fp'), i, 16) = x
+$$;
+-- Bulk: past 64 rows the trigger coarsens the footprint to TABLE(R) plus ALL: rows past the cap
+-- cannot be named, so a fine-grained read token would otherwise not intersect the footprint and
+-- the entry would be served stale. The rows of one statement are all queued before its trigger
+-- calls run, so the WHEN clause does not stop the rest of that statement: the trigger returns
+-- on the marker, and the coarse tokens are appended once. 201 rows give 64 fine rows (one
+-- TABLE(R) each) and one coarse TABLE(R) plus ALL; a per-row append would give 138 ALL.
+DO $$
+DECLARE
+    r integer := (SELECT id FROM pressagio.tracked WHERE root = 'pressagio_test_accounts'::regclass);
+BEGIN
+    PERFORM set_config('pressagio.fp', '', true);
+    PERFORM set_config('pressagio.n_' || r, '', true);
+END $$;
+-- A bulk statement rolled back to a savepoint takes its marker and its coarse tokens with it.
+SAVEPOINT bulk;
+INSERT INTO pressagio_test_accounts SELECT g, 1, 0 FROM generate_series(1000, 1200) g;
+DO $$ BEGIN ASSERT pg_temp.fp_count(pressagio.token_all()) = 1, 'ALL inside the savepoint'; END $$;
+ROLLBACK TO SAVEPOINT bulk;
+DO $$ BEGIN
+    ASSERT coalesce(current_setting('pressagio.full_' ||
+        (SELECT id FROM pressagio.tracked WHERE root = 'pressagio_test_accounts'::regclass), true), '') = '',
+        'full marker rolled back';
+    ASSERT current_setting('pressagio.fp') = '', 'coarse footprint rolled back';
+END $$;
+INSERT INTO pressagio_test_accounts SELECT g, 1, 0 FROM generate_series(1000, 1200) g;
+DO $$
+DECLARE
+    r integer := (SELECT id FROM pressagio.tracked WHERE root = 'pressagio_test_accounts'::regclass);
+BEGIN
+    ASSERT current_setting('pressagio.full_' || r, true) = '1', 'full marker';
+    ASSERT pg_temp.fp_count(pressagio.token_all()) = 1,
+        'ALL once past the cap: ' || pg_temp.fp_count(pressagio.token_all());
+    ASSERT pg_temp.fp_count(pressagio.token_table(r)) = 65,
+        '64 fine rows and one coarse TABLE(R): ' || pg_temp.fp_count(pressagio.token_table(r));
+    PERFORM set_config('pressagio_test.fp_len', length(current_setting('pressagio.fp'))::text, true);
+END $$;
+-- A later statement on the same table is skipped by the WHEN clause.
+UPDATE pressagio_test_accounts SET balance = 1 WHERE id BETWEEN 1000 AND 1100;
+DO $$ BEGIN
+    ASSERT length(current_setting('pressagio.fp')) = current_setting('pressagio_test.fp_len')::int,
+        'later statement past the cap';
+END $$;
 -- TRUNCATE appends TABLE(R) and ALL; DDL appends ALL. The footprint is cleared before each, as
 -- the bulk insert above already put ALL in it.
 SELECT set_config('pressagio.fp', '', true) IS NOT NULL AS cleared;

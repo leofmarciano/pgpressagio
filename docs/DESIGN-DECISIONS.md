@@ -586,6 +586,29 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   `TRUNCATE` run by a function, are each seen by the next read of every entry pinned by primary
   key (both served stale before).
 
+## Rows of one statement past the trigger's cap
+
+- Problem: the capture trigger's `WHEN` clause reads the `pressagio.full_<id>` marker to stop
+  calling the trigger past the cap. PostgreSQL evaluates the `WHEN` of an `AFTER` row trigger
+  when the row is queued, and a statement queues all its rows before any of its trigger calls
+  run. The clause therefore skips the rows of later statements only: every row of the statement
+  that crosses the cap still called the trigger, and each one appended the coarse tokens again
+  and copied the whole `pressagio.fp` setting.
+- Impact: a bulk statement cost time quadratic in its row count, and the Gate read the grown
+  footprint at the seal. Measured locally on PostgreSQL 18, one `UPDATE` of 20,000 rows took
+  2.1 s and built a 321,024-character footprint (4.0 s and 640,000 characters once the coarse
+  footprint included `ALL`); the same statement on an untracked table took 28 ms.
+- Decision: the trigger returns at once when the marker is already set, and the row that crosses
+  the cap appends `TABLE(R)` and `ALL` once, together with the marker. Both are set with
+  `set_config(…, true)` in the same (sub)transaction, so a rollback to a savepoint removes both,
+  and a set marker always means the coarse tokens are in the footprint. The rows after it return
+  before they read `pressagio.tracked`. The same `UPDATE` takes 54 ms, with a 2,080-character
+  footprint, and one of 100,000 rows 257 ms (149 ms untracked), against 54 s before.
+  `capture_truncate` appends both tokens in one call.
+- Guarded by: `sql/test.sql` (a 201-row statement leaves exactly one `ALL` and 65 `TABLE(R)`
+  in the footprint; a bulk statement rolled back to a savepoint takes the marker and the coarse
+  tokens with it; a later statement adds nothing), run by CI on a scratch database.
+
 ## Cost of the Gate's own statements
 
 - Problem: the Gate wraps every autocommit write in statements of its own (`BEGIN`, the arm, the
