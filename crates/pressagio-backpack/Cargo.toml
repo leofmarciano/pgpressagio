@@ -12,11 +12,11 @@ keywords.workspace = true
 categories.workspace = true
 
 [dependencies]
-base64 = "0.22"
-chacha20poly1305 = "0.10"
-getrandom = "0.3"
+base64 = "0.23"
+chacha20poly1305 = { version = "0.11", features = ["zeroize"] }
+getrandom = "0.4"
 zeroize = "1"
-zstd = "0.13"
+zstd = "0.14"
 
 [dev-dependencies]
 criterion.workspace = true

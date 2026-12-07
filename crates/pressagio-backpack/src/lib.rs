@@ -86,7 +86,7 @@
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use chacha20poly1305::aead::{Aead, KeyInit, Payload};
-use chacha20poly1305::{Key, XChaCha20Poly1305, XNonce};
+use chacha20poly1305::{XChaCha20Poly1305, XNonce};
 use std::fmt;
 use std::io::Read as _;
 use zeroize::Zeroizing;
@@ -326,7 +326,7 @@ impl Keyring {
         self.keys
             .iter()
             .find(|(k, _)| *k == id)
-            .map(|(_, key)| XChaCha20Poly1305::new(Key::from_slice(&key[..])))
+            .and_then(|(_, key)| XChaCha20Poly1305::new_from_slice(&key[..]).ok())
     }
 }
 
@@ -411,9 +411,10 @@ pub fn open(kr: &Keyring, epoch: u64, app: &[u8], cookie: &str) -> Result<Vec<It
     }
     let cipher = kr.cipher(key_id).ok_or(OpenError::UnknownKeyId(key_id))?;
     let aad = build_aad(header, app);
+    let nonce = XNonce::try_from(nonce).map_err(|_| OpenError::Malformed)?;
     let compressed = cipher
         .decrypt(
-            XNonce::from_slice(nonce),
+            &nonce,
             Payload {
                 msg: ciphertext,
                 aad: &aad,
@@ -577,7 +578,7 @@ fn seal_compressed(
         .ok_or(Error::UnknownCurrentKey(kr.current))?;
     let ciphertext = cipher
         .encrypt(
-            XNonce::from_slice(&nonce),
+            &XNonce::from(nonce),
             Payload {
                 msg: compressed,
                 aad: &aad,
