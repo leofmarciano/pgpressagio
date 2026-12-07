@@ -1,12 +1,12 @@
 //! The quorum model is clean, covers its scenarios, and every quorum rule has a mutation that
 //! yields a stale-read counterexample.
 
-#[cfg(feature = "mutations")]
-use pressagio_model::quorum::check_quorum_with;
-use pressagio_model::quorum::{QuorumCfg, check_quorum};
+use pressagio_model::quorum::{QuorumCfg, check_quorum, check_quorum_with};
 
 /// States explored by the bounded run (DFS).
 const BUDGET: usize = 3_000_000;
+/// Budget of the search for a scenario the bounded run did not reach (DFS, fingerprints only).
+const COVER_BUDGET: usize = 30_000_000;
 /// BFS budget when looking for a counterexample (shortest trace; ~1.5 KB per state).
 #[cfg(feature = "mutations")]
 const FIND_BUDGET: usize = 1_500_000;
@@ -14,18 +14,30 @@ const FIND_BUDGET: usize = 1_500_000;
 #[cfg(feature = "mutations")]
 const DEEP_BUDGET: usize = 60_000_000;
 
+/// A bounded run is clean and reaches every scenario. Where a depth-first run stops at its
+/// budget depends on how many threads explored it, so a scenario it missed is looked for again
+/// by a search that stops as soon as it reaches that scenario.
+fn bounded(cfg: QuorumCfg) {
+    let r = check_quorum(cfg.clone(), Some(BUDGET), None);
+    assert!(r.violations.is_empty(), "{r}");
+    for p in &r.uncovered {
+        let b = check_quorum_with(cfg.clone(), Some(COVER_BUDGET), Some(p), true);
+        assert!(b.violations.is_empty(), "{b}");
+        assert!(
+            !b.uncovered.contains(p),
+            "{r}\nnot reached by a search for it: {b}"
+        );
+    }
+}
+
 #[test]
 fn quorum_bounded() {
-    let r = check_quorum(QuorumCfg::base(), Some(BUDGET), None);
-    assert!(r.violations.is_empty(), "{r}");
-    assert!(r.uncovered.is_empty(), "{r}");
+    bounded(QuorumCfg::base());
 }
 
 #[test]
 fn quorum_small_bounded() {
-    let r = check_quorum(QuorumCfg::small(), Some(BUDGET), None);
-    assert!(r.violations.is_empty(), "{r}");
-    assert!(r.uncovered.is_empty(), "{r}");
+    bounded(QuorumCfg::small());
 }
 
 /// A live, reachable member is replaced.
@@ -35,24 +47,18 @@ fn quorum_replace_live_bounded() {
         t_max: 20,
         ..QuorumCfg::replace_live()
     };
-    let r = check_quorum(cfg, Some(BUDGET), None);
-    assert!(r.violations.is_empty(), "{r}");
-    assert!(r.uncovered.is_empty(), "{r}");
+    bounded(cfg);
 }
 
 /// A member of `V−1 ∩ V` crashes and comes back before, during or after the change.
 #[test]
 fn quorum_replace_restart_bounded() {
-    let r = check_quorum(QuorumCfg::replace_restart(), Some(BUDGET), None);
-    assert!(r.violations.is_empty(), "{r}");
-    assert!(r.uncovered.is_empty(), "{r}");
+    bounded(QuorumCfg::replace_restart());
 }
 
 #[test]
 fn quorum_restart_bounded() {
-    let r = check_quorum(QuorumCfg::restart(), Some(BUDGET), None);
-    assert!(r.violations.is_empty(), "{r}");
-    assert!(r.uncovered.is_empty(), "{r}");
+    bounded(QuorumCfg::restart());
 }
 
 /// Exhaustive (DFS): `cargo test --release -p pressagio-model --test quorum -- --ignored`.

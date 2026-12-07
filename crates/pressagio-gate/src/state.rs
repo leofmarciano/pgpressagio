@@ -59,6 +59,7 @@ pub const COUNTERS: &[&str] = &[
     "tripwire_errors",
     "link_drops",
     "link_late_registrations",
+    "link_congested",
     "gate_links",
     "gate_link_orphans",
     "lane_epoch_mismatch",
@@ -144,7 +145,7 @@ pub struct Gate {
     pub membership: std::sync::RwLock<Option<Arc<Membership>>>,
     /// Quorum mode: registrations of the sessions, by handle: the view they were registered under
     /// and `(lane, registration at that lane)`.
-    qregs: Mutex<HashMap<u64, QuorumReg>>,
+    qregs: Arc<Mutex<HashMap<u64, QuorumReg>>>,
     /// Announcer in quorum mode: the configuration this lane announces to new subscribers (the
     /// newest `Config` frame it appended, or the one read at start with `k = 0`). Locked
     /// after the Sequencer lock.
@@ -204,7 +205,7 @@ impl Gate {
             remote: std::sync::OnceLock::new(),
             lanes: std::sync::OnceLock::new(),
             membership: std::sync::RwLock::new(None),
-            qregs: Mutex::new(HashMap::new()),
+            qregs: Arc::new(Mutex::new(HashMap::new())),
             notice: Mutex::new(None),
             next_qreg: AtomicU64::new(1),
             epoch_watch: tokio::sync::watch::channel(seq_epoch).0,
@@ -661,7 +662,11 @@ impl Gate {
             let backend = owner.backend;
             set.spawn(async move { (i, e, l.register(fp, backend, xid, timeout).await) });
         }
+        // Return as soon as the lanes registered so far make a quorum of the view: that is all
+        // the release needs. Lanes that answer later are added to the registration (or resolved
+        // at once if it is already resolved), so no omen is left behind at any lane.
         let mut got = Vec::new();
+        let mut quorum = false;
         while let Some(r) = set.join_next().await {
             let Ok((i, e, r)) = r else { continue };
             match r {
@@ -672,9 +677,13 @@ impl Gate {
                 }
                 Err(_) => self.counters.inc("lane_register_failures"),
             }
+            let lanes: Vec<u64> = got.iter().map(|(i, _)| *i as u64).collect();
+            if view.release_ok(&lanes, QuorumMutations::default()) {
+                quorum = true;
+                break;
+            }
         }
-        let lanes: Vec<u64> = got.iter().map(|(i, _)| *i as u64).collect();
-        if !view.release_ok(&lanes, QuorumMutations::default()) {
+        if !quorum {
             for (i, reg) in got {
                 links[i].resolve(reg);
             }
@@ -685,6 +694,22 @@ impl Gate {
             .lock()
             .expect("qregs")
             .insert(h, (view.clone(), got));
+        if !set.is_empty() {
+            let (qregs, links) = (self.qregs.clone(), links.clone());
+            tokio::spawn(async move {
+                while let Some(r) = set.join_next().await {
+                    let Ok((i, e, Ok(reg))) = r else { continue };
+                    let mut q = qregs.lock().expect("qregs");
+                    match q.get_mut(&h) {
+                        Some((_, regs)) if reg.epoch.0 == e => regs.push((i, reg)),
+                        _ => {
+                            drop(q);
+                            links[i].resolve(reg);
+                        }
+                    }
+                }
+            });
+        }
         Ok(Reg {
             id: RegId(h),
             all,

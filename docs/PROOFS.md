@@ -480,6 +480,8 @@ Within one configuration. A visible `W` was forwarded by a Gate holding `RELEASE
 lane with its own `c_j`, touch table and marks. Some `j` is in `R ∩ Q`; `W` was registered at `j`,
 so the base proof in lane `j` shows that the entry's snapshot includes `W` or the serve rule fails
 in `j`. Lanes outside `R` say nothing about `W`, which is why `c` and `touch` must be kept per lane.
+The Gate may decide before every registration of `W` answered; one that lands later, even after
+`W` is visible, only adds an omen to its lane, and the argument uses none of them.
 
 Lane restart. "Registered at `j`" must survive restarts of `j`. A `W` registered at epoch `e` of
 `j` either becomes visible before epoch `e+1` of `j` emits, because the lane's epoch fence waits

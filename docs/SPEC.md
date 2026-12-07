@@ -453,7 +453,9 @@ epochs and lease (`pressagio.lane_epoch`). Every base rule holds inside every la
   epoch. It registers an omen only at lanes whose lock it holds for the lane's current epoch (a
   registration answered with another epoch is resolved and not counted), forwards the `COMMIT`
   only with `RELEASE` from a majority of the lanes of every configuration of its view, and
-  resolves at every lane where it registered.
+  resolves at every lane where it registered. It stops waiting for registrations as soon as the
+  lanes that answered form such a majority; a lane that answers later joins the omen, or is
+  resolved at once if the omen already was.
 - **Quorum serve rule.** The Edge keeps `touch`, marks and time bound per lane; an entry keeps
   `c` (and epoch, catalog, generation) per lane, every ticket read before the query is sent. It
   serves only if the serve rule holds in a majority of lanes of the newest configuration it

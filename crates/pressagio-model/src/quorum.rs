@@ -533,9 +533,25 @@ impl QuorumModel {
                 if view.release_ok(&rel, c.qm()) {
                     out.push(QAction::Decide(t));
                 }
-            } else if tx.decided && !tx.visible {
-                out.push(QAction::Visible(t));
             } else {
+                // The Gate stops waiting for registrations once a quorum answered and collects
+                // the rest in the background: one may land after the decision (or the abort),
+                // and is then resolved like the others.
+                for &j in &view.lanes() {
+                    let j = j as usize;
+                    let l = &s.lanes[j];
+                    if l.alive
+                        && l.gate_link
+                        && c.reg_lanes.as_ref().is_none_or(|r| r.contains(&j))
+                        && !tx.regs.iter().any(|(r, _, _)| *r == j)
+                    {
+                        out.push(QAction::Register(t, j));
+                    }
+                }
+            }
+            if tx.decided && !tx.visible {
+                out.push(QAction::Visible(t));
+            } else if tx.decided || tx.aborted {
                 for &(j, _, inc) in &tx.regs {
                     let l = &s.lanes[j];
                     if l.alive && l.gate_link && l.inc == inc && !tx.resolved.contains(&j) {
