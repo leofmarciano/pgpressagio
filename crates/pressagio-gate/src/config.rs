@@ -120,6 +120,11 @@ impl Config {
     }
 
     fn from_env_raw() -> Config {
+        let tau_us = env_u64("PRESSAGIO_TAU_US", 250).max(1);
+        // Settings counted in ticks default to a duration, so changing `τ` alone keeps them
+        // the same in time (2 ms of lead, at most 16 ms, exception blocks 100 ms ahead, a
+        // heartbeat per tick); a value set explicitly stays in ticks.
+        let ticks = |us: u64| us.div_ceil(tau_us);
         Config {
             listen: env("PRESSAGIO_GATE_LISTEN", "0.0.0.0:6543"),
             stream_listen: env("PRESSAGIO_STREAM_LISTEN", "0.0.0.0:7432"),
@@ -130,9 +135,9 @@ impl Config {
                 "host=127.0.0.1 port=5432 user=postgres dbname=postgres",
             ),
             gate_id: env_u64("PRESSAGIO_GATE_ID", 1) as u32,
-            tau: env_u64("PRESSAGIO_TAU_US", 250) * 1000,
+            tau: tau_us * 1000,
             class_leads: {
-                let lead = env_u64("PRESSAGIO_LEAD", 8);
+                let lead = env_u64("PRESSAGIO_LEAD", ticks(2_000));
                 match std::env::var("PRESSAGIO_CLASS_LEADS") {
                     Ok(v) => {
                         let mut leads: Vec<u64> = v
@@ -149,7 +154,7 @@ impl Config {
             },
             auto_lead: env("PRESSAGIO_AUTO_LEAD", "on") == "on",
             auto_lead_classes: Vec::new(),
-            lead_max: env_u64("PRESSAGIO_LEAD_MAX", 64),
+            lead_max: env_u64("PRESSAGIO_LEAD_MAX", ticks(16_000)),
             auto_lead_quantile: env("PRESSAGIO_AUTO_LEAD_QUANTILE", "0.99")
                 .parse()
                 .unwrap_or(0.99),
@@ -164,7 +169,7 @@ impl Config {
                     _ => None,
                 },
             ),
-            heartbeat: Duration::from_micros(env_u64("PRESSAGIO_HEARTBEAT_US", 250)),
+            heartbeat: Duration::from_micros(env_u64("PRESSAGIO_HEARTBEAT_US", tau_us)),
             lease: Duration::from_millis(env_u64("PRESSAGIO_LEASE_MS", 1000)),
             rho_ppm: env_u64("PRESSAGIO_RHO_PPM", 500),
             epoch_tick_limit: env_u64("PRESSAGIO_EPOCH_TICK_LIMIT", (1u64 << 32) - (1 << 24)),
@@ -174,7 +179,7 @@ impl Config {
                 0 => None,
                 ms => Some(ms * 1_000_000),
             },
-            block_ahead: env_u64("PRESSAGIO_EXC_BLOCK_AHEAD", 400),
+            block_ahead: env_u64("PRESSAGIO_EXC_BLOCK_AHEAD", ticks(100_000)),
             first_touch: env("PRESSAGIO_FIRST_TOUCH", "on") == "on",
             tripwire: env("PRESSAGIO_TRIPWIRE", "off") == "on",
             tripwire_period: Duration::from_millis(env_u64("PRESSAGIO_TRIPWIRE_MS", 100)),

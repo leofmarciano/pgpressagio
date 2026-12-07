@@ -748,7 +748,10 @@ impl EdgeState {
         if self.pod.is_some() {
             return 0;
         }
-        self.core().time().anchor_rtt().unwrap_or(0)
+        self.core()
+            .time()
+            .anchor_rtt(self.clock.read())
+            .unwrap_or(0)
     }
 
     /// Encoded slack reports of the classes with samples (one message per class).

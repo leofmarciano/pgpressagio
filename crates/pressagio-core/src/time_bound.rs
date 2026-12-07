@@ -6,7 +6,11 @@
 //! *its own* ping (nonce): pairing an old `G` with a newer `s` would underestimate.
 //!
 //! Several pings may be in flight (the round trip can exceed the ping interval); each reply is
-//! accepted only for its own nonce, and the anchor `(G, s)` only moves to a later `s`.
+//! accepted only for its own nonce, and anchors are only added at a later `s`.
+//!
+//! Every answered ping is an upper bound on its own, so the bound is the smallest of the recent
+//! ones ([`MAX_ANCHORS`]): a ping answered slowly (queueing, a scheduler hiccup) does not loosen
+//! the bound while an earlier, faster one is still young enough.
 //!
 //! The Edge is **fenced** (serves nothing locally) when there is no valid ping younger than
 //! `p_max`, when the local clock went backwards, or when the suspension detector
@@ -19,6 +23,17 @@ use crate::types::Nanos;
 
 /// Pings remembered while waiting for their replies; older ones are forgotten.
 pub const MAX_OUTSTANDING: usize = 64;
+
+/// Answered pings kept as anchors; the bound is the smallest of their valid bounds.
+pub const MAX_ANCHORS: usize = 8;
+
+/// An answered ping: `G`, its send instant `s` and, when recorded, its round trip.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+struct Anchor {
+    g: Nanos,
+    s: ClockReading,
+    rtt: Option<Nanos>,
+}
 
 /// Configuration of the time bound.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -61,15 +76,12 @@ pub struct TimeBound {
     cfg: TimeConfig,
     next_nonce: u64,
     outstanding: VecDeque<(u64, ClockReading)>,
-    /// `(G, s)` of the last valid ping.
-    last: Option<(Nanos, ClockReading)>,
+    /// The recent answered pings, oldest first (at most [`MAX_ANCHORS`]).
+    pings: VecDeque<Anchor>,
     /// `(G, s)` derived from a heartbeat's wall stamp (see [`crate::wall`]).
     wall: Option<(Nanos, ClockReading)>,
     /// The wall source failed at its last refresh (and its anchor was dropped).
     wall_failed: bool,
-    /// Round trip of the ping `last` came from, when the reply's arrival was recorded
-    /// ([`TimeBound::on_pong_at`]): the measured `ε` (observability and lead tuning).
-    anchor_rtt: Option<Nanos>,
 }
 
 impl TimeBound {
@@ -78,10 +90,9 @@ impl TimeBound {
             cfg,
             next_nonce: 0,
             outstanding: VecDeque::new(),
-            last: None,
+            pings: VecDeque::new(),
             wall: None,
             wall_failed: false,
-            anchor_rtt: None,
         }
     }
 
@@ -104,55 +115,81 @@ impl TimeBound {
 
     /// Install the reply `G` for ping `nonce` (paired with the send instant of that very
     /// ping). Returns false if no outstanding ping has this nonce. Pings sent before
-    /// it are forgotten; the anchor only moves forward in local time.
+    /// it are forgotten; anchors are only added at a later local time.
     pub fn on_pong(&mut self, nonce: u64, g_upper: Nanos) -> bool {
+        self.answer(nonce, g_upper, None)
+    }
+
+    /// Like [`TimeBound::on_pong`], recording the round trip (`received − s`) of the ping.
+    pub fn on_pong_at(&mut self, nonce: u64, g_upper: Nanos, received: ClockReading) -> bool {
+        self.answer(nonce, g_upper, Some(received))
+    }
+
+    fn answer(&mut self, nonce: u64, g: Nanos, received: Option<ClockReading>) -> bool {
         let Some(i) = self.outstanding.iter().position(|(n, _)| *n == nonce) else {
             return false;
         };
         let (_, s) = self.outstanding[i];
         self.outstanding.drain(..=i);
-        if self.last.is_none_or(|(_, prev)| s.raw >= prev.raw) {
-            self.last = Some((g_upper, s));
+        if self.pings.back().is_none_or(|prev| s.raw >= prev.s.raw) {
+            let rtt = received.map(|r| r.raw.saturating_sub(s.raw));
+            let new = Anchor { g, s, rtt };
+            // An older anchor that is not tighter than the new one never gives the smaller
+            // bound again (it expires first): drop it. What stays is tighter the older it is.
+            let cfg = self.cfg;
+            let k = key(&cfg, &new);
+            self.pings.retain(|a| key(&cfg, a) < k);
+            if self.pings.len() == MAX_ANCHORS {
+                self.pings.pop_front();
+            }
+            self.pings.push_back(new);
         }
         true
     }
 
-    /// Like [`TimeBound::on_pong`], recording the round trip (`received − s`) of the ping when it
-    /// becomes the anchor.
-    pub fn on_pong_at(&mut self, nonce: u64, g_upper: Nanos, received: ClockReading) -> bool {
-        let s = self
-            .outstanding
-            .iter()
-            .find(|(n, _)| *n == nonce)
-            .map(|(_, s)| *s);
-        let before = self.last;
-        let ok = self.on_pong(nonce, g_upper);
-        if ok
-            && self.last != before
-            && let Some(s) = s
-        {
-            self.anchor_rtt = Some(received.raw.saturating_sub(s.raw));
+    /// The ping anchor with the smallest valid bound at `t`, or why none is valid (the reason
+    /// of the latest ping). Pings sent after `t` do not apply to it. Any applicable ping that
+    /// sees the clock go backwards or the host suspended fails the bound, even if an older one
+    /// does not: an older ping's own sample may hide the jump (a boot clock read late after the
+    /// raw one), and relying on it would undo the check of the newer one.
+    fn best_ping(&self, t: ClockReading) -> Result<(Nanos, Anchor), Fenced> {
+        let mut best: Option<(Nanos, Anchor)> = None;
+        for a in self.pings.iter().filter(|a| a.s.raw <= t.raw) {
+            match upper_at(&self.cfg, Some((a.g, a.s)), t) {
+                Ok(u) => {
+                    if best.is_none_or(|(b, _)| u < b) {
+                        best = Some((u, *a));
+                    }
+                }
+                Err(Fenced::PingTooOld) => {}
+                Err(e) => return Err(e),
+            }
         }
-        ok
+        match best {
+            Some(b) => Ok(b),
+            None => Err(upper_at(&self.cfg, self.anchor(), t)
+                .err()
+                .unwrap_or(Fenced::PingTooOld)),
+        }
     }
 
-    /// Round trip of the anchor ping (the measured `ε`), if recorded.
-    pub fn anchor_rtt(&self) -> Option<Nanos> {
-        self.anchor_rtt
+    /// Round trip of the ping that gives the tightest bound at `t` (the measured `ε`:
+    /// observability and lead tuning), if recorded.
+    pub fn anchor_rtt(&self, t: ClockReading) -> Option<Nanos> {
+        self.best_ping(t).ok().and_then(|(_, a)| a.rtt)
     }
 
     /// Forget everything (used when a heartbeat shows the clock-rate bound was violated).
     pub fn clear(&mut self) {
         self.outstanding.clear();
-        self.last = None;
+        self.pings.clear();
         self.wall = None;
         self.wall_failed = false;
-        self.anchor_rtt = None;
     }
 
-    /// The anchor `(G, s)` of the last valid ping.
+    /// The anchor `(G, s)` of the last answered ping.
     pub fn anchor(&self) -> Option<(Nanos, ClockReading)> {
-        self.last
+        self.pings.back().map(|a| (a.g, a.s))
     }
 
     /// Install `(G, s)` derived from a wall-clock reading taken after `s`. The
@@ -179,30 +216,33 @@ impl TimeBound {
     /// The anchor giving the smaller valid bound at `t` (what a node agent publishes for its
     /// pods: either anchor is a valid upper bound, so the smaller one is).
     pub fn best_anchor(&self, t: ClockReading) -> Option<(Nanos, ClockReading)> {
-        match (
-            upper_at(&self.cfg, self.last, t),
-            upper_at(&self.cfg, self.wall, t),
-        ) {
-            (Ok(a), Ok(b)) if b < a => self.wall,
-            (Ok(_), _) => self.last,
+        match (self.best_ping(t), upper_at(&self.cfg, self.wall, t)) {
+            (Ok((a, _)), Ok(b)) if b < a => self.wall,
+            (Ok((_, p)), _) => Some((p.g, p.s)),
             (Err(_), Ok(_)) => self.wall,
-            (Err(_), Err(_)) => self.last.or(self.wall),
+            (Err(_), Err(_)) => self.anchor().or(self.wall),
         }
     }
 
     /// `U_E(t)`, or why the Edge is fenced: the smaller of the valid bounds (ping, wall).
     pub fn upper(&self, t: ClockReading) -> Result<Nanos, Fenced> {
         match (
-            upper_at(&self.cfg, self.last, t),
+            self.best_ping(t).map(|(u, _)| u),
             upper_at(&self.cfg, self.wall, t),
         ) {
             (Ok(a), Ok(b)) => Ok(a.min(b)),
             (Ok(a), Err(_)) => Ok(a),
             (Err(_), Ok(b)) => Ok(b),
-            (Err(e), Err(_)) if self.last.is_some() || !self.wall_failed => Err(e),
+            (Err(e), Err(_)) if !self.pings.is_empty() || !self.wall_failed => Err(e),
             (Err(_), Err(_)) => Err(Fenced::WallClock),
         }
     }
+}
+
+/// `(G − s·(1 + ρ))·ρ_den`: the order of the anchors' bounds, the same at every `t` (they all
+/// grow at the rate `1 + ρ`).
+fn key(cfg: &TimeConfig, a: &Anchor) -> i128 {
+    a.g as i128 * cfg.rho_den as i128 - a.s.raw as i128 * (cfg.rho_den + cfg.rho_num) as i128
 }
 
 /// `U_E(t) = G + (t - s)(1 + rho)` from an anchor `(G, s)`; also used by the pods of a
@@ -284,6 +324,29 @@ mod tests {
     }
 
     #[test]
+    fn smallest_bound_of_recent_pings() {
+        let mut tb = TimeBound::new(cfg());
+        // A fast ping, then a slow one (its reply waited: G far above the clock at s).
+        let a = tb.start_ping(ClockReading::raw(10));
+        assert!(tb.on_pong(a, 1000));
+        let b = tb.start_ping(ClockReading::raw(20));
+        assert!(tb.on_pong(b, 1050));
+        // At 30: a gives 1000 + 20 + ceil(20/3) = 1027, b gives 1050 + 10 + 4 = 1064.
+        assert_eq!(tb.upper(ClockReading::raw(30)), Ok(1027));
+        assert_eq!(
+            tb.best_anchor(ClockReading::raw(30)),
+            Some((1000, ClockReading::raw(10)))
+        );
+        // Once a is too old (age > 100), b's bound is used.
+        assert_eq!(tb.upper(ClockReading::raw(111)), Ok(1050 + 91 + 31));
+        // A ping at least as tight as every older one replaces them.
+        let c = tb.start_ping(ClockReading::raw(40));
+        assert!(tb.on_pong(c, 1030));
+        assert_eq!(tb.pings.len(), 1);
+        assert_eq!(tb.upper(ClockReading::raw(40)), Ok(1030));
+    }
+
+    #[test]
     fn suspension_detector() {
         let mut tb = TimeBound::new(cfg());
         let n = tb.start_ping(ClockReading {
@@ -301,6 +364,27 @@ mod tests {
             boot: Some(16),
         };
         assert_eq!(tb.upper(slept), Err(Fenced::SuspensionDetected));
+    }
+
+    #[test]
+    fn a_newer_ping_that_sees_a_suspension_fails_the_bound() {
+        let at = |raw, boot| ClockReading {
+            raw,
+            boot: Some(boot),
+        };
+        let mut tb = TimeBound::new(cfg());
+        // Ping a was sampled with its boot clock read late (8 after the raw one); b is exact
+        // and looser, so both are kept.
+        let a = tb.start_ping(at(0, 8));
+        assert!(tb.on_pong(a, 8));
+        let b = tb.start_ping(at(14, 14));
+        assert!(tb.on_pong(b, 40));
+        assert_eq!(tb.pings.len(), 2);
+        // A read before b was sent: only a applies.
+        assert_eq!(tb.upper(at(10, 18)), Ok(8 + 10 + 4));
+        // The host slept 12: b sees it, a's skewed sample hides it. The bound fails.
+        assert_eq!(tb.upper(at(31, 43)), Err(Fenced::SuspensionDetected));
+        assert_eq!(tb.anchor_rtt(at(31, 43)), None);
     }
 
     /// If the Sequencer clock advances at most (1+rho) times the local clock between pings,
