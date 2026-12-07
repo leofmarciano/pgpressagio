@@ -15,7 +15,7 @@ version only.
 Please do not open a public issue for a security problem.
 
 Report it privately through GitHub Security Advisories:
-<https://github.com/leofmarciano/pressagio/security/advisories/new>
+<https://github.com/leofmarciano/pgpressagio/security/advisories/new>
 ("Security" tab of the repository, "Report a vulnerability").
 
 Include what you can of the following:

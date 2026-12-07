@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability or stale read
-    url: https://github.com/leofmarciano/pressagio/security/advisories/new
+    url: https://github.com/leofmarciano/pgpressagio/security/advisories/new
     about: Report security problems privately. A stale read is treated as one.
   - name: Documentation
-    url: https://github.com/leofmarciano/pressagio#documentation
+    url: https://github.com/leofmarciano/pgpressagio#documentation
     about: Specification, proofs, compatibility notes and the benchmark method.
