@@ -8,7 +8,7 @@
 --                           the configurations of lanes and the current one
 --   * pressagio.token()     token derivation, byte-identical to pressagio_core::token
 --   * pressagio.capture()   row trigger (ENABLE ALWAYS) that appends tokens to `pressagio.fp`
---   * pressagio.capture_truncate()  TRUNCATE trigger: appends TABLE(R)
+--   * pressagio.capture_truncate()  TRUNCATE trigger: appends TABLE(R) and ALL
 --   * pressagio.on_ddl()    event trigger: appends ALL; re-arms triggers on new partitions
 --   * pressagio.track()     start tracking a table
 --
@@ -147,8 +147,14 @@ END
 $$;
 
 -- Row trigger. TG_ARGV[0] = root id (the same id on every partition).
--- After 64 rows of the same root in one transaction it records TABLE(R) and sets
--- pressagio.full_<id>, which the trigger's WHEN clause reads to stop calling it.
+-- After 64 rows of the same root in one transaction it records TABLE(R) and ALL once and sets
+-- pressagio.full_<id>: the rows past the cap cannot be named, and ALL is what invalidates
+-- entries pinned by PK or column value. The trigger's WHEN clause reads the marker, but
+-- PostgreSQL evaluates the WHEN of an AFTER row trigger when the row is queued, before any
+-- of the statement's trigger calls run: the clause skips the rows of later statements only.
+-- The rows of the same statement still call the function, which returns at once on the
+-- marker, so a bulk statement costs a constant amount per row past the cap and its footprint
+-- stays bounded.
 -- It runs on every written row, so it is one PL/pgSQL body: the token helpers are inlined
 -- into its expressions, and the checks of `append_footprint` are repeated here instead of
 -- called. An UPDATE that leaves the key and the tracked columns unchanged produces the same
@@ -176,6 +182,12 @@ BEGIN
             USING ERRCODE = 'insufficient_privilege',
                   HINT = 'A view, operator or function shadowing a builtin writes data; call it in a statement the Gate classifies as a write.';
     END IF;
+    -- A row of a statement that already passed the cap, queued before the marker was set (see
+    -- the WHEN clause above). The marker and the coarse tokens are set together, in the same
+    -- (sub)transaction, so the footprint already holds TABLE(R) and ALL.
+    IF current_setting('pressagio.full_' || rid, true) = '1' THEN
+        RETURN NULL;
+    END IF;
     SELECT * INTO t FROM pressagio.tracked WHERE id = rid;
     IF NOT FOUND THEN
         -- Tracking was removed but the trigger survived: fail closed.
@@ -184,7 +196,14 @@ BEGIN
         n := coalesce(nullif(current_setting('pressagio.n_' || rid, true), '')::integer, 0) + 1;
         PERFORM set_config('pressagio.n_' || rid, n::text, true);
         IF n > 64 THEN
-            toks := pressagio.token_table(rid);
+            -- Rows past the cap cannot be named, so this footprint is coarse. `TABLE(R)` alone is
+            -- not enough: a read pinned by primary key or column value carries `PK(R,v)` or
+            -- `COL(R,c,v)`, and `pressagio_sql::cacheable::table_tokens` *replaces* `TABLE(R)`
+            -- with it, so `{TABLE(R)}` does not intersect that entry's token set and the entry
+            -- would be served stale (docs/SPEC.md §4 "Footprint correctness"). Coarsen all the
+            -- way to `ALL`, which serve-rule condition 3 checks for every entry, exactly as the
+            -- fail-closed branch above does. Appended once: the marker stops the rows after it.
+            toks := pressagio.token_table(rid) || pressagio.token_all();
             PERFORM set_config('pressagio.full_' || rid, '1', true);
         ELSE
             IF TG_OP <> 'INSERT' THEN
@@ -230,7 +249,10 @@ DROP FUNCTION IF EXISTS pressagio.row_tokens(pressagio.tracked, jsonb);
 CREATE OR REPLACE FUNCTION pressagio.capture_truncate() RETURNS trigger
 LANGUAGE plpgsql AS $$
 BEGIN
-    PERFORM pressagio.append_footprint(pressagio.token_table(TG_ARGV[0]::integer));
+    -- A cached entry pinned by primary key or column value carries `PK(R,v)` or `COL(R,c,v)`
+    -- instead of `TABLE(R)`, so `TABLE(R)` alone does not invalidate it. Emit `ALL` as well:
+    -- every serve decision checks `ALL`, so no fine-grained entry survives a truncate.
+    PERFORM pressagio.append_footprint(pressagio.token_table(TG_ARGV[0]::integer) || pressagio.token_all());
     RETURN NULL;
 END
 $$;

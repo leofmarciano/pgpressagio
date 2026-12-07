@@ -132,9 +132,15 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   announced for those rows: a stale read.
 - Decision: the classifier refuses any statement with a `SET` or `RESET` of a `pressagio…` setting
   anywhere in its parse tree; the Gate refuses startup parameters naming `pressagio`; a bound
-  `set_config($1, …)` name is checked at `Bind`.
+  `set_config($1, …)` name is checked at `Bind`. The startup check ignores case and backslashes:
+  PostgreSQL compares setting names without case and unescapes `\` in `options`, so
+  `-c PRESSAGIO.full_<id>=1` and `-c pr\essagio.full_<id>=1` both set `pressagio.full_<id>`, which
+  switches the capture trigger off for the session (its writes commit with no footprint).
 - Guarded by: classifier tests in `crates/pressagio-sql/src/lib.rs` (`set pressagio.fp`,
-  `reset pressagio.gate`, `set_config('pressagio.fp', …)`); listed in docs/COMPATIBILITY.md.
+  `reset pressagio.gate`, `set_config('pressagio.fp', …)`); `startup_parameters_naming_pressagio`
+  in `crates/pressagio-gate/src/session.rs`; `crates/pressagio-edge/tests/simple_protocol.rs`
+  (both spellings refused at startup; accepted before, and a write of such a session was served
+  stale); listed in docs/COMPATIBILITY.md.
 
 ## A coarse group that ends the transaction
 
@@ -556,6 +562,52 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
 - Guarded by: `sql/test.sql` (the pinned token vectors shared with `pressagio_core::token`; the
   footprint of an UPDATE that leaves the key and the tracked columns unchanged; no token helper
   with a `SET` clause or declared IMMUTABLE).
+
+## Coarsened footprint of the capture trigger
+
+- Problem: past 64 rows of one table in a transaction, the capture trigger stops naming rows and
+  recorded only `TABLE(R)`; `TRUNCATE` recorded only `TABLE(R)` as well. A read pinned by
+  primary key or column value carries `PK(R, v)` or `COL(R, c, v)` instead of `TABLE(R)`, so
+  that footprint did not intersect it.
+- Impact: stale read. An `UPDATE` of more than 64 rows through the Gate left the cached result of
+  `SELECT … WHERE id = v` served from the old row for every `v` past the cap. A `TRUNCATE` sent by
+  the client is on the coarse path (`ALL`) and was not affected; one run by a function or a
+  trigger inside a write was.
+- Decision: a coarsened footprint is `{TABLE(R), ALL}`, as the trigger's fail-closed branch and the
+  coarse path already are. It invalidates every entry, on every table, like `COPY … FROM` and
+  DDL. The fix is in `sql/install.sql` alone, so re-running it protects every Edge and Gate
+  already deployed.
+- Not taken (yet): a token per table that only coarsened footprints emit, carried by every pinned
+  read of the table, would confine the invalidation to `R` at one more token per entry. It
+  changes what the Edge computes for a read, so an Edge older than the trigger would stay stale
+  until upgraded; worth it if large writes through the Gate turn out frequent.
+- Guarded by: `sql/test.sql` (`ALL` past the cap; the exact footprint of `TRUNCATE`);
+  `crates/pressagio-edge/tests/simple_protocol.rs`: a 160-row `UPDATE` through the Gate, and a
+  `TRUNCATE` run by a function, are each seen by the next read of every entry pinned by primary
+  key (both served stale before).
+
+## Rows of one statement past the trigger's cap
+
+- Problem: the capture trigger's `WHEN` clause reads the `pressagio.full_<id>` marker to stop
+  calling the trigger past the cap. PostgreSQL evaluates the `WHEN` of an `AFTER` row trigger
+  when the row is queued, and a statement queues all its rows before any of its trigger calls
+  run. The clause therefore skips the rows of later statements only: every row of the statement
+  that crosses the cap still called the trigger, and each one appended the coarse tokens again
+  and copied the whole `pressagio.fp` setting.
+- Impact: a bulk statement cost time quadratic in its row count, and the Gate read the grown
+  footprint at the seal. Measured locally on PostgreSQL 18, one `UPDATE` of 20,000 rows took
+  2.1 s and built a 321,024-character footprint (4.0 s and 640,000 characters once the coarse
+  footprint included `ALL`); the same statement on an untracked table took 28 ms.
+- Decision: the trigger returns at once when the marker is already set, and the row that crosses
+  the cap appends `TABLE(R)` and `ALL` once, together with the marker. Both are set with
+  `set_config(…, true)` in the same (sub)transaction, so a rollback to a savepoint removes both,
+  and a set marker always means the coarse tokens are in the footprint. The rows after it return
+  before they read `pressagio.tracked`. The same `UPDATE` takes 54 ms, with a 2,080-character
+  footprint, and one of 100,000 rows 257 ms (149 ms untracked), against 54 s before.
+  `capture_truncate` appends both tokens in one call.
+- Guarded by: `sql/test.sql` (a 201-row statement leaves exactly one `ALL` and 65 `TABLE(R)`
+  in the footprint; a bulk statement rolled back to a savepoint takes the marker and the coarse
+  tokens with it; a later statement adds nothing), run by CI on a scratch database.
 
 ## Cost of the Gate's own statements
 

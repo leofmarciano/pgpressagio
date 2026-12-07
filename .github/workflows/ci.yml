@@ -91,6 +91,15 @@ jobs:
         run: docker compose -f deploy/dev/compose.yml up -d --wait postgres
       - name: Apply sql/install.sql
         run: docker compose -f deploy/dev/compose.yml run --rm install
+      # sql/test.sql creates and tracks its own tables: run it on a scratch database so the
+      # integration tests below see the same `bench` database as a local run.
+      - name: SQL tests (sql/test.sql)
+        run: |
+          pg() { docker compose -f deploy/dev/compose.yml exec -T postgres psql -v ON_ERROR_STOP=1 -q -U postgres "$@"; }
+          pg -c 'CREATE DATABASE sqltest'
+          pg -d sqltest -f - < sql/install.sql
+          pg -d sqltest -f - < sql/test.sql
+          pg -c 'DROP DATABASE sqltest'
       - name: Build tests
         run: cargo test --release --workspace --locked --no-run
       - name: Run tests

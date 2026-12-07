@@ -2,7 +2,7 @@
 //! `--db-ps-mode=disable` and many drivers send) fill the cache and are then served from it,
 //! like prepared statements: statements that differ only in their literals share one `ANALYZE`
 //! (their literal shape), `character(n)` results are cacheable, and a write is seen by the next
-//! read. Needs a PostgreSQL with `sql/install.sql`:
+//! read, including a write of more rows than the capture trigger names. Needs a PostgreSQL with `sql/install.sql`:
 //! `PRESSAGIO_TEST_PG="host=127.0.0.1 port=55432 user=postgres password=pressagio dbname=bench"`
 //! (skipped when unset), and the `pressagio-gate` binary next to `pressagio-edge` (built by
 //! `cargo test --workspace`; skipped otherwise).
@@ -173,6 +173,8 @@ async fn simple_protocol_literal_reads_fill_and_hit() {
             "DROP TABLE IF EXISTS prs_test_simple; \
              CREATE TABLE prs_test_simple (id int PRIMARY KEY, k int NOT NULL, c char(12) NOT NULL); \
              INSERT INTO prs_test_simple SELECT g, g % 7, 'row-' || g FROM generate_series(1, 200) g; \
+             CREATE OR REPLACE FUNCTION prs_test_simple_truncate() RETURNS void \
+                 LANGUAGE sql AS 'TRUNCATE prs_test_simple'; \
              SELECT pressagio.track('prs_test_simple')",
         )
         .await
@@ -255,8 +257,86 @@ async fn simple_protocol_literal_reads_fill_and_hit() {
         vec![vec![Some("changed     ".to_string())]]
     );
 
+    // So is a write of more rows than the capture trigger names (64 per table and
+    // transaction). Past the cap its footprint is coarse, and the entries above are pinned by
+    // primary key (`PK(R, v)`, not `TABLE(R)`): each must be invalidated all the same.
+    for q in &queries[..5] {
+        let before = metric(emp, "hits");
+        let mut tries = 0;
+        while metric(emp, "hits") == before {
+            rows(&edge, q).await;
+            tries += 1;
+            assert!(tries < 500, "never served from the cache again: {q}");
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+    }
     admin
-        .batch_execute("DROP TABLE prs_test_simple")
+        .batch_execute("UPDATE prs_test_simple SET c = 'bulk' WHERE id <= 160")
+        .await
+        .unwrap();
+    for q in &queries[..5] {
+        assert_eq!(
+            rows(&edge, q).await,
+            vec![vec![Some("bulk        ".to_string())]],
+            "stale after a write past the trigger's row cap: {q}"
+        );
+    }
+
+    // A session may not set `pressagio.*` at startup however it spells it: PostgreSQL compares
+    // setting names without case and unescapes `\` in `options`. `pressagio.full_<id>` would
+    // switch the capture trigger off for the session, whose writes then commit with no
+    // footprint (an entry of the row served stale until something else touched it).
+    let rid: i32 = direct
+        .query_one(
+            "SELECT id FROM pressagio.tracked WHERE root = 'prs_test_simple'::regclass",
+            &[],
+        )
+        .await
+        .unwrap()
+        .get(0);
+    for opts in [
+        format!("-c PRESSAGIO.full_{rid}=1"),
+        format!(r"-c pr\essagio.full_{rid}=1"),
+    ] {
+        let mut cfg: tokio_postgres::Config = with_port(gp).parse().unwrap();
+        cfg.options(&opts);
+        match cfg.connect(NoTls).await {
+            Ok(_) => panic!("startup option accepted: {opts}"),
+            Err(e) => assert_eq!(
+                e.code(),
+                Some(&tokio_postgres::error::SqlState::INSUFFICIENT_PRIVILEGE),
+                "{opts}: {e}"
+            ),
+        }
+    }
+
+    // A `TRUNCATE` sent by the client takes the coarse path (`ALL`); one run by a function
+    // inside a write statement is seen only by the truncate trigger, and must invalidate the
+    // entries pinned by primary key as well.
+    for q in &queries[..5] {
+        let before = metric(emp, "hits");
+        let mut tries = 0;
+        while metric(emp, "hits") == before {
+            rows(&edge, q).await;
+            tries += 1;
+            assert!(tries < 500, "never served from the cache again: {q}");
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+    }
+    admin
+        .batch_execute("SELECT prs_test_simple_truncate()")
+        .await
+        .unwrap();
+    for q in &queries[..5] {
+        assert_eq!(
+            rows(&edge, q).await,
+            Vec::<Vec<Option<String>>>::new(),
+            "stale after a TRUNCATE inside a function: {q}"
+        );
+    }
+
+    admin
+        .batch_execute("DROP TABLE prs_test_simple; DROP FUNCTION prs_test_simple_truncate()")
         .await
         .unwrap();
 }
