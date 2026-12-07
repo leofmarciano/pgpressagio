@@ -299,6 +299,12 @@ relevant row without a token (`range_cover_without_upper_bound_breaks_footprint`
 `token` unit tests and the trigger tests (`sql/test.sql`) check that the Rust token derivation
 and the SQL trigger agree byte for byte.
 
+The trigger's coarsened footprint (`TRUNCATE`, more than 64 rows of a table in a transaction) is
+outside both the model and `footprint_check`, whose tokens are abstract and whose writes name
+every row. It must contain `ALL` (SPEC.md §4); `sql/test.sql` checks the trigger emits it, and
+`crates/pressagio-edge/tests/simple_protocol.rs` checks end to end that a write past the cap
+invalidates entries pinned by primary key.
+
 ## Lossy touch table
 
 The lossy table never underestimates `touch(x)`. A slot holds the maximum tick of every token

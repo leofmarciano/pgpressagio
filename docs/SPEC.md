@@ -342,13 +342,20 @@ that key was a read).
 For the cacheable query class:
 `tokens(r) = {TABLE(R), PK(R, r.pk)} ∪ {COL(R, c, r.c)} ∪ {dyadic prefixes of the range
 columns}`. The trigger emits `tokens(old) ∪ tokens(new)` for every changed row version and
-`{TABLE(R)}` on `TRUNCATE` or when the per-transaction limit is exceeded. For each table `R` of
-`q`, `T_R(q)` is `{TABLE(R)}` or a set `D` such that the result only depends on rows `r` with
-`tokens(r) ∩ D ≠ ∅`. Then `F_W ∩ T(q) = ∅ ⇒ q(S ∪ {W}) = q(S)`.
+`{TABLE(R), ALL}` on `TRUNCATE` or when the per-transaction limit is exceeded: the rows past the
+limit cannot be named, so the footprint is coarsened all the way to `ALL` (condition 3 of §3.4
+always checks `ALL`). `ALL` is required, not belt-and-braces: a read pinned by primary key or
+column value has `T_R(q) = D` with `TABLE(R) ∉ D`, so a write whose footprint were `{TABLE(R)}`
+alone would not intersect `D` and would leave that entry to be served from a changed row. For
+each table `R` of `q`, `T_R(q)` is `{TABLE(R)}` or a set `D` such that the result only depends on
+rows `r` with `tokens(r) ∩ D ≠ ∅`. Then `F_W ∩ (T(q) ∪ {ALL}) = ∅ ⇒ q(S ∪ {W}) = q(S)`.
 
-*Proof.* `W` only changes `R` by replacing row versions. If no token of the old or new version is
-in `D`, neither of them is relevant, and the set of relevant rows is the same before and after.
-With `TABLE(R) ∈ T` the premise never holds for a write to `R`. ∎
+*Proof.* `W` only changes `R` by replacing row versions. If `ALL ∈ F_W`, condition 3 of §3.4
+fails for every entry and nothing is served. Otherwise `W` was not coarsened, so for every
+changed row version `tokens(old) ⊆ F_W` and `tokens(new) ⊆ F_W`. If `F_W ∩ D = ∅` then no token
+of the old or new version is in `D`, neither of them is relevant, and the set of relevant rows is
+the same before and after. `TABLE(R) ∈ tokens(r)` makes `F_W ∩ {TABLE(R)} ≠ ∅` for every write
+to `R`. ∎
 Obligations per predicate form: canonical equality ⇔ SQL equality for the allowed types; `IN`
 list; constant propagated through an inner join; range covered by prefixes (`v ∈ [a,b]` ⇒ some
 emitted prefix of `v` is in the cover of `[a,b]`).

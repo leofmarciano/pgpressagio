@@ -107,11 +107,14 @@ DO $$ BEGIN
                        AND proname LIKE 'token%' AND (proconfig IS NOT NULL OR provolatile = 'i')),
         'token helpers must have no SET clause and must not be IMMUTABLE';
 END $$;
--- Bulk: past 64 rows the trigger stops (WHEN) and TABLE(R) is in the footprint.
+-- Bulk: past 64 rows the trigger stops (WHEN) and coarsens the footprint to TABLE(R) plus ALL:
+-- rows past the cap cannot be named, so a fine-grained read token would otherwise not intersect
+-- the footprint and the entry would be served stale.
 INSERT INTO pressagio_test_accounts SELECT g, 1, 0 FROM generate_series(1000, 1200) g;
 DO $$ BEGIN
     ASSERT current_setting('pressagio.full_' ||
         (SELECT id FROM pressagio.tracked WHERE root = 'pressagio_test_accounts'::regclass), true) = '1', 'full marker';
+    ASSERT position(pressagio.token_all() IN current_setting('pressagio.fp')) > 0, 'ALL past the cap';
 END $$;
 -- Savepoint rollback also rolls back the footprint appended inside it.
 SET LOCAL pressagio_test.fp_len = '0';
@@ -120,8 +123,18 @@ SAVEPOINT s1;
 DELETE FROM pressagio_test_accounts WHERE id = 42;
 ROLLBACK TO SAVEPOINT s1;
 DO $$ BEGIN ASSERT length(current_setting('pressagio.fp')) = current_setting('pressagio_test.fp_len')::int, 'savepoint'; END $$;
--- TRUNCATE appends TABLE(R); DDL appends ALL.
+-- TRUNCATE appends TABLE(R) and ALL; DDL appends ALL. The footprint is cleared before each, as
+-- the bulk insert above already put ALL in it.
+SELECT set_config('pressagio.fp', '', true) IS NOT NULL AS cleared;
 TRUNCATE pressagio_test_accounts;
+DO $$
+DECLARE
+    r integer := (SELECT id FROM pressagio.tracked WHERE root = 'pressagio_test_accounts'::regclass);
+BEGIN
+    ASSERT current_setting('pressagio.fp') = pressagio.token_table(r) || pressagio.token_all(),
+        'TRUNCATE: ' || current_setting('pressagio.fp');
+END $$;
+SELECT set_config('pressagio.fp', '', true) IS NOT NULL AS cleared;
 ALTER TABLE pressagio_test_accounts ADD COLUMN note text;
 DO $$ BEGIN
     ASSERT position(pressagio.token_all() IN current_setting('pressagio.fp')) > 0, 'ALL after DDL';

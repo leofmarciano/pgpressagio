@@ -557,6 +557,29 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   footprint of an UPDATE that leaves the key and the tracked columns unchanged; no token helper
   with a `SET` clause or declared IMMUTABLE).
 
+## Coarsened footprint of the capture trigger
+
+- Problem: past 64 rows of one table in a transaction, the capture trigger stops naming rows and
+  recorded only `TABLE(R)`; `TRUNCATE` recorded only `TABLE(R)` as well. A read pinned by
+  primary key or column value carries `PK(R, v)` or `COL(R, c, v)` instead of `TABLE(R)`, so
+  that footprint did not intersect it.
+- Impact: stale read. An `UPDATE` of more than 64 rows through the Gate left the cached result of
+  `SELECT … WHERE id = v` served from the old row for every `v` past the cap. A `TRUNCATE` sent by
+  the client is on the coarse path (`ALL`) and was not affected; one run by a function or a
+  trigger inside a write was.
+- Decision: a coarsened footprint is `{TABLE(R), ALL}`, as the trigger's fail-closed branch and the
+  coarse path already are. It invalidates every entry, on every table, like `COPY … FROM` and
+  DDL. The fix is in `sql/install.sql` alone, so re-running it protects every Edge and Gate
+  already deployed.
+- Not taken (yet): a token per table that only coarsened footprints emit, carried by every pinned
+  read of the table, would confine the invalidation to `R` at one more token per entry. It
+  changes what the Edge computes for a read, so an Edge older than the trigger would stay stale
+  until upgraded; worth it if large writes through the Gate turn out frequent.
+- Guarded by: `sql/test.sql` (`ALL` past the cap; the exact footprint of `TRUNCATE`);
+  `crates/pressagio-edge/tests/simple_protocol.rs`: a 160-row `UPDATE` through the Gate, and a
+  `TRUNCATE` run by a function, are each seen by the next read of every entry pinned by primary
+  key (both served stale before).
+
 ## Cost of the Gate's own statements
 
 - Problem: the Gate wraps every autocommit write in statements of its own (`BEGIN`, the arm, the
