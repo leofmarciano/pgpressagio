@@ -175,8 +175,22 @@ async fn writes_survive_dropped_prepared_statements() {
         "prepared again after the failure"
     );
 
-    // The same inside a transaction: the client's COMMIT reports the failure.
+    // The same inside a transaction, as its first write: the footprint read behind it reports
+    // the failure, and the transaction can only roll back.
     c.batch_execute("BEGIN").await.unwrap();
+    let err = c
+        .query_one("SELECT prs_test_dealloc()", &[])
+        .await
+        .expect_err("aborted");
+    assert_eq!(
+        err.code(),
+        Some(&tokio_postgres::error::SqlState::T_R_SERIALIZATION_FAILURE)
+    );
+    c.batch_execute("ROLLBACK").await.unwrap();
+    assert_eq!(value(&direct).await, 8);
+    // After a first write, the client's COMMIT reports it.
+    c.batch_execute("BEGIN").await.unwrap();
+    c.execute(update, &[]).await.unwrap();
     c.query_one("SELECT prs_test_dealloc()", &[]).await.unwrap();
     let err = c.batch_execute("COMMIT").await.expect_err("rolled back");
     assert_eq!(

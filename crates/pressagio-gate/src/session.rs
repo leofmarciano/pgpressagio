@@ -957,6 +957,56 @@ impl Session {
         probe.push(sync());
         let o = self.flight(&probe, Mode::Capture).await?;
         self.on_status(o.status);
+        self.announce_first(&o).await;
+        Ok(())
+    }
+
+    /// Whether the first-touch footprint of a write group inside a transaction can be read in
+    /// the group's own flight: the transaction is already open, nothing else is in flight and
+    /// nothing is announced yet.
+    fn touch_in_flight(&self, g: &Group) -> bool {
+        self.gate.cfg.first_touch
+            && self.early_reg.is_none()
+            && g.ends_with_ready()
+            && self.status == b'T'
+            && !self.seg_open
+            && !self.seg_error
+    }
+
+    /// A write group inside a transaction, with the first-touch footprint read behind it in
+    /// the same flight. The client's `ReadyForQuery` is held until the read is back, then
+    /// carries the final status (a read that failed after a successful group is reported as the
+    /// group's error).
+    async fn send_group_touched(&mut self, g: &Group) -> std::io::Result<()> {
+        g.push_to(&mut self.up_w);
+        let probe = self.hidden_sync(&[FOOTPRINT_SQL]);
+        self.push_up(&probe);
+        flush_reading(&mut self.up_w, &mut self.up_r).await?;
+        self.drain().await?;
+        let o = self
+            .relay(Mode::Forward {
+                hold_z: true,
+                record: false,
+            })
+            .await?;
+        let f = self.relay(Mode::Capture).await?;
+        let missing = self.note_own_missing(f.error.as_ref());
+        if o.error.is_none()
+            && o.status != b'E'
+            && let Some(e) = f.error.clone()
+        {
+            self.client
+                .push(&if missing { own_missing_error() } else { e });
+        }
+        self.client.push(&ready(f.status));
+        self.client.flush().await?;
+        self.on_status(f.status);
+        self.announce_first(&f).await;
+        Ok(())
+    }
+
+    /// Register the footprint read by a first-touch probe, if it is a usable one.
+    async fn announce_first(&mut self, o: &Outcome) {
         let fp = o
             .rows
             .first()
@@ -975,7 +1025,6 @@ impl Session {
             }
             _ => self.gate.counters.inc("first_touch_skipped"),
         }
-        Ok(())
     }
 
     /// A `ReadyForQuery` from the server.
@@ -1172,9 +1221,13 @@ impl Session {
                     self.txn_wrote = true;
                     self.push_hidden(&[ARM_LOCAL_SQL], simple);
                 }
-                self.send_group(&g, &execs).await?;
-                if arm {
-                    self.first_touch(&g).await?;
+                if arm && self.touch_in_flight(&g) {
+                    self.send_group_touched(&g).await?;
+                } else {
+                    self.send_group(&g, &execs).await?;
+                    if arm {
+                        self.first_touch(&g).await?;
+                    }
                 }
             }
             Plan::Coarse { register } => self.coarse(&g, &execs, register).await?,
