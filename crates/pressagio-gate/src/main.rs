@@ -4,6 +4,7 @@
 mod config;
 mod control;
 mod link;
+mod predict;
 mod session;
 mod state;
 mod stream;

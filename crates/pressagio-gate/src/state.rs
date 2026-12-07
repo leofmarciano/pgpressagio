@@ -54,6 +54,10 @@ pub const COUNTERS: &[&str] = &[
     "first_touch_announced",
     "first_touch_skipped",
     "own_statements_missing",
+    "predict_covered",
+    "predict_partial",
+    "predict_missed",
+    "predict_skipped",
     "tripwire_commits_checked",
     "tripwire_alarms",
     "tripwire_errors",
@@ -92,6 +96,8 @@ pub struct Classified {
     pub classes: Arc<Vec<Class>>,
     /// 0-based parameters used as `set_config` names; checked at `Bind`.
     pub guards: Arc<Vec<usize>>,
+    /// What the Gate learned about its writes (shared by every session).
+    pub predict: Arc<crate::predict::Statement>,
 }
 
 /// Quorum mode: one omen of a session: the view it was registered under, and `(lane,
@@ -107,6 +113,8 @@ pub struct Gate {
     pub counters: Counters,
     /// Keyed by client SQL text: a fast hash with a per-process random seed.
     memo: Mutex<HashMap<String, Classified, foldhash::fast::RandomState>>,
+    /// Predicted footprints of autocommit writes.
+    pub predictor: crate::predict::Predictor,
     /// Sessions waiting for `RELEASE(id)`, woken by the heartbeat thread.
     waiters: Mutex<HashMap<RegId, tokio::sync::oneshot::Sender<()>>>,
     /// `TABLE(R)` token → class of `R` (`pressagio.tracked.lead_class`).
@@ -173,6 +181,7 @@ impl Gate {
             epoch,
             counters: Counters::new(COUNTERS),
             memo: Mutex::new(HashMap::default()),
+            predictor: Default::default(),
             waiters: Mutex::new(HashMap::new()),
             classes: Mutex::new(HashMap::new()),
             class_map_catalog: AtomicU64::new(u64::MAX),
@@ -222,6 +231,7 @@ impl Gate {
     /// the old one precedes the heartbeat that announces the new catalog. Returns whether the
     /// map changed.
     pub fn set_classes(&self, tracked: Vec<(u32, u32)>) -> bool {
+        self.predictor.set_roots(tracked.iter().map(|(id, _)| *id));
         let n = self.cfg.class_leads.len() as u32;
         let m: HashMap<Token, ClassId> = tracked
             .into_iter()
@@ -935,6 +945,7 @@ impl Gate {
         let c = Classified {
             classes: Arc::new(classes),
             guards: Arc::new(guards),
+            predict: Arc::default(),
         };
         let mut m = self.memo.lock().expect("memo lock");
         if m.len() > 50_000 {

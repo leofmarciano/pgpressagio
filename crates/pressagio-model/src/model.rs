@@ -32,7 +32,9 @@ pub enum Action {
     GateRegister(usize),
     GateRegisterAppend(usize),
     /// First touch: register the footprint of the first write statement.
-    GateAnnounce(usize),
+    /// Early omen of the Gate's transaction: the first statement's footprint (`0`), or, in a
+    /// predicted announcement, the keys of the mask (bit `k` = key `k`).
+    GateAnnounce(usize, u8),
     /// First touch: the rest of the transaction's statements run (then the seal).
     GateExecRest(usize),
     GateForward(usize),
@@ -1084,7 +1086,13 @@ impl PressagioModel {
                                     && same_epoch
                                     && self.lease_ok(s, gm.seq)
                                 {
-                                    out.push(Action::GateAnnounce(g));
+                                    if c.predicted {
+                                        for mask in 1..(1u8 << c.n_keys.min(2)) {
+                                            out.push(Action::GateAnnounce(g, mask));
+                                        }
+                                    } else {
+                                        out.push(Action::GateAnnounce(g, 0));
+                                    }
                                 }
                                 if tx.early.is_some() {
                                     // The client rolls back.
@@ -1473,12 +1481,22 @@ impl PressagioModel {
                     s.gates[g].txn.as_mut()?.phase = GatePhase::Registered;
                 }
             }
-            Action::GateAnnounce(g) => {
+            Action::GateAnnounce(g, mask) => {
                 let gm = &s.gates[g];
                 let si = gm.seq;
                 let t = gm.txn.as_ref()?.txn;
                 let b = gm.backend?;
-                let fp = self.first_fp(s.txns[t].kind);
+                let fp = if mask == 0 {
+                    self.first_fp(s.txns[t].kind)
+                } else {
+                    let mut fp: Vec<Token> = (0..8u8)
+                        .filter(|k| mask & (1 << k) != 0)
+                        .flat_map(|k| self.footprint(TxnKind::Key(k as _)))
+                        .collect();
+                    fp.sort_unstable();
+                    fp.dedup();
+                    fp
+                };
                 let classes = self.registered_classes(&fp, &s, si);
                 let (id, k) = s.seqs[si]
                     .core

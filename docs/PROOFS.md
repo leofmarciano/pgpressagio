@@ -434,11 +434,20 @@ Applied-through: each omen is resolved only after the end of the transaction's `
 rollback, or after its backend is gone), as the single commit omen is. The no-stale-read argument
 then applies to each token with the omen that holds it. ∎
 
+The argument never uses `F₁ ⊆ F`. It holds for any early omen, registered at any time before the
+`COMMIT` is forwarded, holding any set `P`. That covers the predicted announcement of autocommit
+writes ([Predicted announcement of autocommit
+writes](DESIGN-DECISIONS.md#predicted-announcement-of-autocommit-writes)): `P` is registered
+before the write is sent, and the seal registers `F \ P`. When `F` is empty the `COMMIT` makes
+nothing tracked visible, so it needs no release, and `P` is still resolved only after it.
+
 *Evidence.* Presets `first_touch` and `first_touch_exc` (`GatePhase::FirstWritten`: registered
 early, not waited for). Mutations `FirstTouchNoRemainder` (coverage,
 `first_touch_no_remainder_serves_stale_read`) and `FirstTouchResolveAtRelease`
 (`first_touch_resolve_at_release_breaks_applied_through`,
-`first_touch_resolve_at_release_serves_stale_read`).
+`first_touch_resolve_at_release_serves_stale_read`). Preset `predicted`: the early omen holds any
+non-empty set of keys (right, partial, larger or disjoint); `FirstTouchNoRemainder` also fails
+there (`predicted_no_remainder_serves_stale_read`).
 
 ## Sequencer handover with stateless Gates
 
@@ -678,6 +687,7 @@ state space was exhausted. `pressagio-check` runs are DFS with 10 threads; the i
 | `class_lead_change` | leads per class, class 1's lead dropped during the run | 214,520,588 | yes | `class_lead_change_exhaustive` |
 | `first_touch` | first-touch omen + remainder, 2 keys | 5,309,582 | yes | `first_touch_exhaustive` |
 | `first_touch_exc` | as above with exceptions | 21,701,688 | yes | `first_touch_exc_exhaustive` |
+| `predicted` | early omen with any set of keys + remainder, 2 keys | 5,809,803 | yes | `predicted_exhaustive` |
 | `far_edge` | wall anchors only, leads `[0, 3]` | 8,259,412 | yes | `far_edge_exhaustive` |
 | `handover`, `handover3` | deposed Sequencer still running, 2/3 Gates, `t_max = 40` | 3 M each (budget) | no | `handover_bounded`, `handover3_bounded` |
 | `handover`, `t_max = 32` | 2 Gates, all 7 cases of the case split | 967,889,370 (largest case 217,841,402) | yes | `handover_exhaustive` (DFS) |

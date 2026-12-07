@@ -657,6 +657,36 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   heartbeat period) default to durations, so changing `τ` alone keeps them the same in time.
 - Guarded by: `crates/pressagio-gate/src/config.rs` (defaults derived from `τ`).
 
+## Predicted announcement of autocommit writes
+
+- Problem: an autocommit write registered its omen only after it ran (the seal reads the
+  footprint) and then waited about a lead for the release. The statement's execution and the
+  lead ran one after the other.
+- Impact: cost only. The release wait was about half of the Gate's extra cost per write.
+- Decision: the Gate learns, per prepared statement, which bound parameter is the key it writes.
+  It renders each parameter as the capture trigger renders a key and finds the one that matches
+  the footprint's `PK` token. From then on, before sending the write it registers
+  `{TABLE(R), PK(R, v)}` plus the last footprint seen for that key, which carries its
+  tracked-column tokens. The registration and the statement proceed together. At the seal it
+  registers only `F \ P` and waits for both omens, the first-touch rule with an early footprint
+  chosen before the statement. No parsing and no catalog lookups. A statement with no key
+  parameter after 8 writes, or whose predicted key goes unwritten in more than one prediction in
+  20, stops predicting. Statements sent with literals (simple protocol) are not predicted.
+  `PRESSAGIO_PREDICT=off` turns it off. It is also off with the tripwire, which matches commits to
+  omens by transaction id, and a prediction is registered before there is one.
+- Measured: same setup as [tick length](#tick-length) (`τ = 250 µs`), two interleaved runs:
+
+  | prediction | release wait (mean) | write p50 | write p99 | covered / partial / missed |
+  |---|---|---|---|---|
+  | off | 628–629 µs | 1.39–1.47 ms | 2.25–3.10 ms | — |
+  | on | 236–243 µs | 1.09–1.10 ms | 1.96–1.98 ms | 58 % / 42 % / 0 |
+
+  Partial predictions are first writes of a key, whose tracked-column tokens are not yet known.
+  Their remainder pays the full wait.
+- Guarded by: preset `predicted` (early omen with any set of keys) and
+  `predicted_no_remainder_serves_stale_read`; unit tests in `crates/pressagio-gate/src/predict.rs`;
+  the online checker and `pressagio-bench chaos`, whose writes are prepared.
+
 ## Not issues
 
 - Epoch-fence liveness: a backend that locks during the fence sees the new epoch and exits.
