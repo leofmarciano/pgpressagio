@@ -132,9 +132,15 @@ if the decision is undone. Model counterexamples print with `PRESSAGIO_PRINT_TRA
   announced for those rows: a stale read.
 - Decision: the classifier refuses any statement with a `SET` or `RESET` of a `pressagio…` setting
   anywhere in its parse tree; the Gate refuses startup parameters naming `pressagio`; a bound
-  `set_config($1, …)` name is checked at `Bind`.
+  `set_config($1, …)` name is checked at `Bind`. The startup check ignores case and backslashes:
+  PostgreSQL compares setting names without case and unescapes `\` in `options`, so
+  `-c PRESSAGIO.full_<id>=1` and `-c pr\essagio.full_<id>=1` both set `pressagio.full_<id>`, which
+  switches the capture trigger off for the session (its writes commit with no footprint).
 - Guarded by: classifier tests in `crates/pressagio-sql/src/lib.rs` (`set pressagio.fp`,
-  `reset pressagio.gate`, `set_config('pressagio.fp', …)`); listed in docs/COMPATIBILITY.md.
+  `reset pressagio.gate`, `set_config('pressagio.fp', …)`); `startup_parameters_naming_pressagio`
+  in `crates/pressagio-gate/src/session.rs`; `crates/pressagio-edge/tests/simple_protocol.rs`
+  (both spellings refused at startup; accepted before, and a write of such a session was served
+  stale); listed in docs/COMPATIBILITY.md.
 
 ## A coarse group that ends the transaction
 

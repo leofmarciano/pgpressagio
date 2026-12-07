@@ -80,6 +80,17 @@ const PREPARED: &[(&str, &str)] = &[
 /// Terminal responses of one run of a prepared statement (see [`own_prepared`]).
 const PREPARED_TERMINALS: usize = 4;
 
+/// Whether a startup parameter (name or value) may name a `pressagio…` setting. PostgreSQL
+/// compares setting names without case, and the backend takes `\` in `options` as quoting the
+/// next character (`-c PRESSAGIO.x=1` and `-c pr\essagio.x=1` both set `pressagio.x`), so the
+/// check ignores both. `pressagio.full_<id>` alone switches the capture trigger off for the
+/// session, and its writes then commit with no footprint.
+fn names_pressagio(s: &str) -> bool {
+    s.replace('\\', "")
+        .to_ascii_lowercase()
+        .contains("pressagio")
+}
+
 fn prepared_name(sql: &str) -> Option<&'static str> {
     PREPARED.iter().find(|(s, _)| *s == sql).map(|(_, n)| *n)
 }
@@ -229,7 +240,7 @@ async fn start(gate: Arc<Gate>, control: Arc<Client>, sock: TcpStream) -> std::i
     // it; clients may not set it themselves.
     if params
         .iter()
-        .any(|(k, v)| k.starts_with("pressagio") || v.contains("pressagio"))
+        .any(|(k, v)| names_pressagio(k) || names_pressagio(v))
     {
         client.push(&error_message(
             "FATAL",
@@ -1766,4 +1777,32 @@ fn footprint(o: &Outcome) -> Vec<Token> {
         .and_then(pressagio_proxy::first_column_text)
         .and_then(|s| Token::parse_footprint(&s))
         .unwrap_or_else(|| vec![Token::all()])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::names_pressagio;
+
+    /// Every spelling PostgreSQL accepts for a `pressagio.*` setting is refused at startup.
+    #[test]
+    fn startup_parameters_naming_pressagio() {
+        for s in [
+            "pressagio.full_1",
+            "-c pressagio.full_1=1",
+            "-c PRESSAGIO.full_1=1",
+            "--Pressagio.fp=",
+            r"-c pr\essagio.full_1=1",
+            r"-c PR\ESSAGIO.armed=on",
+        ] {
+            assert!(names_pressagio(s), "{s}");
+        }
+        for s in [
+            "-c search_path=app",
+            "application_name",
+            "psql",
+            "-c work_mem=64MB",
+        ] {
+            assert!(!names_pressagio(s), "{s}");
+        }
+    }
 }

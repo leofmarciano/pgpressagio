@@ -282,6 +282,34 @@ async fn simple_protocol_literal_reads_fill_and_hit() {
         );
     }
 
+    // A session may not set `pressagio.*` at startup however it spells it: PostgreSQL compares
+    // setting names without case and unescapes `\` in `options`. `pressagio.full_<id>` would
+    // switch the capture trigger off for the session, whose writes then commit with no
+    // footprint (an entry of the row served stale until something else touched it).
+    let rid: i32 = direct
+        .query_one(
+            "SELECT id FROM pressagio.tracked WHERE root = 'prs_test_simple'::regclass",
+            &[],
+        )
+        .await
+        .unwrap()
+        .get(0);
+    for opts in [
+        format!("-c PRESSAGIO.full_{rid}=1"),
+        format!(r"-c pr\essagio.full_{rid}=1"),
+    ] {
+        let mut cfg: tokio_postgres::Config = with_port(gp).parse().unwrap();
+        cfg.options(&opts);
+        match cfg.connect(NoTls).await {
+            Ok(_) => panic!("startup option accepted: {opts}"),
+            Err(e) => assert_eq!(
+                e.code(),
+                Some(&tokio_postgres::error::SqlState::INSUFFICIENT_PRIVILEGE),
+                "{opts}: {e}"
+            ),
+        }
+    }
+
     // A `TRUNCATE` sent by the client takes the coarse path (`ALL`); one run by a function
     // inside a write statement is seen only by the truncate trigger, and must invalidate the
     // entries pinned by primary key as well.
