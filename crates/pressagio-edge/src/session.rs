@@ -1,6 +1,6 @@
 //! One client session of the Edge: serving, fills, lazy `BEGIN`, session state and cache keys.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::Arc;
 
 use bytes::{Bytes, BytesMut};
@@ -112,7 +112,7 @@ pub struct Session {
     /// Session id of the last statement (`/* prs_sid=… */`).
     sid: Option<String>,
     /// Cache keys used since the last seal (backpack statistics).
-    used_keys: Vec<[u8; 32]>,
+    used_keys: UsedKeys,
     /// SHA-256 of the session part of the key material (user, search path, every reported
     /// parameter); `None` after any of them changed. Keys hash this digest instead of the
     /// session material itself, which is most of the bytes.
@@ -185,7 +185,7 @@ async fn start(st: Arc<EdgeState>, sock: TcpStream) -> std::io::Result<()> {
         skipping: false,
         draft: None,
         sid: None,
-        used_keys: Vec::new(),
+        used_keys: UsedKeys::default(),
         ctx: None,
     };
     // Baseline of the clean session.
@@ -232,6 +232,24 @@ fn row_type(body: &Bytes) -> Option<Vec<(String, u32, i32)>> {
         out.push((name, oid, typmod));
     }
     Some(out)
+}
+
+/// Cache keys used since the last backpack seal.
+type UsedKeys = HashSet<[u8; 32], foldhash::fast::RandomState>;
+
+/// Distinct cache keys a session keeps for its next backpack seal: 16 times the keys the
+/// per-session statistics keep (`MAX_KEYS_PER_SID` in `state.rs`). That is 128 KiB of keys, and
+/// about twice that as the set allocates them, since its table grows in powers of two.
+const MAX_USED_KEYS: usize = 4096;
+
+/// Record `key` for the next backpack seal, the only reader of `used`. Nothing is recorded with
+/// the backpack off, and at most `MAX_USED_KEYS` distinct keys with it on: only a seal drains the
+/// set, and a client that never asks for one would otherwise grow it for as long as its
+/// connection lives.
+fn note_used_key(used: &mut UsedKeys, backpack: bool, key: [u8; 32]) {
+    if backpack && used.len() < MAX_USED_KEYS {
+        used.insert(key);
+    }
 }
 
 /// Do two row descriptions describe the same row type?
@@ -1906,7 +1924,7 @@ impl Session {
         catalog: u64,
         hit: &Cached,
     ) -> std::io::Result<()> {
-        self.used_keys.push(*key);
+        note_used_key(&mut self.used_keys, self.st.keyring.is_some(), *key);
         self.client.push_raw(&hit.bytes);
         self.apply_local(g);
         self.note_cached_row_desc(g, hit, catalog);
@@ -2130,9 +2148,8 @@ impl Session {
         let Some(epoch) = self.st.epoch() else {
             return String::new();
         };
-        let mut used = std::mem::take(&mut self.used_keys);
+        let mut used: Vec<_> = std::mem::take(&mut self.used_keys).into_iter().collect();
         used.sort_unstable();
-        used.dedup();
         let keys: Vec<(f64, [u8; 32])> = match &self.sid {
             Some(sid) => {
                 self.st.note_request(sid, &used);
@@ -2367,7 +2384,7 @@ impl Session {
                 if let Some(d) = &mut self.draft {
                     d.items.push(entry.clone());
                 }
-                self.used_keys.push(key);
+                note_used_key(&mut self.used_keys, self.st.keyring.is_some(), key);
                 let bytes: BytesMut = o.recorded;
                 let fill_ns = self.st.clock.read().raw.saturating_sub(fill_start);
                 self.st.store(
@@ -2398,5 +2415,46 @@ impl Session {
         if self.st.debug {
             eprintln!("pressagio-edge: {why}");
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn key(i: u32) -> [u8; 32] {
+        let mut k = [0u8; 32];
+        k[..4].copy_from_slice(&i.to_be_bytes());
+        k
+    }
+
+    /// With the backpack off nothing reads the keys, so none is kept.
+    #[test]
+    fn used_keys_not_kept_without_a_backpack() {
+        let mut used = UsedKeys::default();
+        for i in 0..10_000 {
+            note_used_key(&mut used, false, key(i % 7));
+        }
+        assert!(used.is_empty());
+        assert_eq!(used.capacity(), 0);
+    }
+
+    /// A session that never seals keeps at most `MAX_USED_KEYS` keys, and every distinct key
+    /// below the bound, however many times each is hit.
+    #[test]
+    fn used_keys_bounded_without_a_seal() {
+        let mut used = UsedKeys::default();
+        for _ in 0..50 {
+            for i in 0..1000 {
+                note_used_key(&mut used, true, key(i));
+            }
+        }
+        assert_eq!(used, (0..1000).map(key).collect());
+
+        let mut used = UsedKeys::default();
+        for i in 0..1_000_000 {
+            note_used_key(&mut used, true, key(i));
+        }
+        assert_eq!(used.len(), MAX_USED_KEYS);
     }
 }
