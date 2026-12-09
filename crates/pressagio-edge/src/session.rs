@@ -238,7 +238,8 @@ fn row_type(body: &Bytes) -> Option<Vec<(String, u32, i32)>> {
 type UsedKeys = HashSet<[u8; 32], foldhash::fast::RandomState>;
 
 /// Distinct cache keys a session keeps for its next backpack seal: 16 times the keys the
-/// per-session statistics keep (`MAX_KEYS_PER_SID` in `state.rs`), at most 128 KiB.
+/// per-session statistics keep (`MAX_KEYS_PER_SID` in `state.rs`). That is 128 KiB of keys, and
+/// about twice that as the set allocates them, since its table grows in powers of two.
 const MAX_USED_KEYS: usize = 4096;
 
 /// Record `key` for the next backpack seal, the only reader of `used`. Nothing is recorded with
